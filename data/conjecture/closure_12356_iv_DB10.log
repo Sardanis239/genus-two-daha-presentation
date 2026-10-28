@@ -1,0 +1,31 @@
+command: scratch/closure scratch/closure_rels.txt 12356 10 R4,iv =R6a_2,=ivp,=R6a_3,=R7Om_1,=R7_23,R6a_2_plus1,R6a_2_thpert,R6a_3_thpert,R6a_2_topplus1,R6a_2_d2plus1,R6a_3_topplus1,R7Om_1_topplus1,R7Om_1_d2plus1,R7_23_topplus1,ivp_topplus1
+closure.cpp: p = 268435399, letters 12356 (hexagon indices, O_1..O_6 = OA1,OB12,OA2,OB23,OA3,OB13), DB = 10
+traces of length <= DB: 384423 (by length: 1 5 19 66 221 728 2380 7753 25213 81927 266110), 0.778507 s
+generators (the commutations (i) built in): R4_1 R4_2 R4_3 R4_4 R4_7 R4_8 R4_11 R4_12 iv
+sign grading: the parity vectors inside the generators span a subgroup of order 2 of (Z/2)^6 [101010]
+hash of the generator polynomials: a0f8539bfcd5ecb2
+  rows 200000, products 545140, entries 1110799, 1.04626 s, data 40.016 MB, peak 33.1211 MB
+  30.8184 s: rows 364677, products 1068820, entries 17591068, multiplying degree 9, rows of degree < DB left 1478, data 171.266 MB, peak 162.43 MB
+  60.8277 s: rows 366879, products 1082030, entries 23912015, multiplying degree 9, rows of degree < DB left 157, data 203.266 MB, peak 210.805 MB
+closed: no row of degree < DB is left to multiply, 1083600 products
+dim W = 367138 (by degree: 0 0 0 8 67 370 1626 6293 22574 77422 258778), traces not leading: 17285 (by length: 1 5 19 58 154 358 754 1460 2639 4505 7332)
+entries 23968641, 62.2262 s, data 203.266 MB, peak 211.18 MB
+1: does not reduce, leading trace empty  [must not reduce: 1]
+R6a_2: reduces to 0  [must reduce: 1]
+ivp: reduces to 0  [must reduce: 1]
+R6a_3: reduces to 0  [must reduce: 1]
+R7Om_1: reduces to 0  [must reduce: 1]
+R7_23: reduces to 0  [must reduce: 1]
+R6a_2_plus1: does not reduce, leading trace empty (not homogeneous for the grading)  [must not reduce: 1]
+R6a_2_thpert: does not reduce, leading trace 3  [must not reduce: 1]
+R6a_3_thpert: does not reduce, leading trace 5  [must not reduce: 1]
+R6a_2_topplus1: does not reduce, leading trace 6156  [must not reduce: 1]
+R6a_2_d2plus1: does not reduce, leading trace 15  [must not reduce: 1]
+R6a_3_topplus1: does not reduce, leading trace 2132  [must not reduce: 1]
+R7Om_1_topplus1: does not reduce, leading trace 3232  [must not reduce: 1]
+R7Om_1_d2plus1: does not reduce, leading trace 22  [must not reduce: 1]
+R7_23_topplus1: does not reduce, leading trace 3232  [must not reduce: 1]
+ivp_topplus1: does not reduce, leading trace 561616161  [must not reduce: 1]
+tags as expected: 16 of 16
+total 62.2267 s, peak 211.18 MB
+exit 0, wall 62.3 s

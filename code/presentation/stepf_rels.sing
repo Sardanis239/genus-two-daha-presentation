@@ -1,0 +1,149 @@
+// stepf_rels.sing: the relations of glued-daha.tex for step (f) of Theorem thm:pieces (subsection
+// sssec:pres), in Singular's letterplace free algebra. Read by stepf.sing and stepf_export.sing with < "stepf_rels.sing"; from the current folder, so they run from this folder.
+// Not meant to be run on its own.
+// Letters: o1..o6 = O_1..O_6 = OA1, OB12, OA2, OB23, OA3, OB13 (the hexagon of sssec:hexagon), and h, a central letter used
+// only to make relations homogeneous. The basering must be freeAlgebra(r0, DB) with r0 = (0,Q,th),(o1,..,o6,h),dp
+// (exact: Q = q^(1/4), th = theta) or r0 = p,(o1,..,o6,h),dp with numbers Q, th defined before loading (modulo p).
+// Transcribed from the note: R1-R8 of sssec:rels (R7 in the Om form of step (f)), S_12, Arthamonov's (8b) = eq. arth-cas
+// with O_{i,i+1} = [O_i,O_{i+1}]_q and O_123, O_234, O_345 = [O_12,O_3]_q, [O_23,O_4]_q, [O_34,O_5]_q (the Setting).
+// Proc and parameter names carry the prefix sf so that they cannot collide with Singular built-ins or with globals.
+// Pitfall: Singular reads Q^2/3 as Q^(2/3) and fails, so powers are bracketed before a division.
+
+// [X,Y]_{q^j} = (Q^j XY - Q^-j YX)/(Q^2 - Q^-2)
+proc sfQc(poly sfx, poly sfy, int sfj) {
+  return(((Q^sfj)*sfx*sfy - (1/Q^sfj)*sfy*sfx)/(Q^2 - 1/Q^2)); }
+
+// the letter O_m as a polynomial, m read modulo 6 (Singular's mod keeps the sign, hence the shifts by 12 here and below)
+proc sfO(int sfm) { return(var(((sfm + 11) mod 6) + 1)); }
+
+// the word with letters given by an intvec of hexagon indices 1..6 (7 = h); the intvec 0 is the empty word
+proc sfWord(intvec sfw) { poly sfp = 1; int sfi;
+  if (sfw[1] == 0) { return(sfp); }
+  for (sfi = 1; sfi <= size(sfw); sfi++) { sfp = sfp*var(sfw[sfi]); } return(sfp); }
+
+// the word of a monomial (coefficient ignored) as an intvec of letter indices 1..7; 0 for the empty word
+proc sfLetters(poly sfm) { intvec sfe = leadexp(sfm); int sfL = deg(sfm); intvec sfw; int sfi; int sfk;
+  if (sfL <= 0) { return(intvec(0)); }
+  sfw = 0:sfL;
+  for (sfi = 1; sfi <= sfL; sfi++) { for (sfk = 1; sfk <= 7; sfk++) { if (sfe[(sfi - 1)*7 + sfk] == 1) { sfw[sfi] = sfk; } } }
+  return(sfw); }
+
+// O_m and O_n commute in the free algebra modulo R1-R3 iff m = n or they are not adjacent in the hexagon
+proc sfCommute(int sfm, int sfn) { int sfd = (sfm - sfn + 12) mod 6; return(sfd != 1 and sfd != 5); }
+
+// lexicographically smallest word in the class of a word modulo R1-R3 (its trace): repeatedly take the smallest letter
+// that commutes with all letters before it
+proc sfTrace(intvec sfw) { if (sfw[1] == 0) { return(sfw); }
+  list sfl; int sfi; int sfj; int sfb; int sfok; intvec sfo = 0:size(sfw); int sfn = 0;
+  for (sfi = 1; sfi <= size(sfw); sfi++) { sfl = insert(sfl, sfw[sfi], size(sfl)); }
+  while (size(sfl) > 0) { sfb = 0;
+    for (sfi = 1; sfi <= size(sfl); sfi++) { sfok = 1;
+      for (sfj = 1; sfj < sfi; sfj++) { if (!sfCommute(sfl[sfi], sfl[sfj])) { sfok = 0; break; } }
+      if (sfok) { if (sfb == 0) { sfb = sfi; } else { if (sfl[sfi] < sfl[sfb]) { sfb = sfi; } } } }
+    sfn++; sfo[sfn] = sfl[sfb]; sfl = delete(sfl, sfb); }
+  return(sfo); }
+
+// <w> of sssec:rels: the sum of the distinct words, up to R1-R3, in the D_6-orbit of w. D_6 acts on the hexagon indices by
+// m -> sg*m + sh (sg = 1 or -1, sh = 0..5): the rotations and the reflection m -> 4 - m (the transposition 1 <-> 2 of the
+// indices: OA1 <-> OA2, OB23 <-> OB13, OB12 and OA3 fixed)
+proc sfOrbitSum(intvec sfw) { list sfseen; int sfg; int sfsh; int sfi; int sfk; int sfnew; intvec sfv; poly sfs;
+  for (sfg = -1; sfg <= 1; sfg = sfg + 2) { for (sfsh = 0; sfsh <= 5; sfsh++) {
+    sfv = sfw; for (sfi = 1; sfi <= size(sfw); sfi++) { sfv[sfi] = ((sfg*sfw[sfi] + sfsh + 11) mod 6) + 1; }
+    sfv = sfTrace(sfv); sfnew = 1;
+    for (sfk = 1; sfk <= size(sfseen); sfk++) { if (sfseen[sfk] == sfv) { sfnew = 0; break; } }
+    if (sfnew) { sfseen = insert(sfseen, sfv, size(sfseen)); sfs = sfs + sfWord(sfv); } } }
+  return(sfs); }
+
+// the automorphism O_m -> O_{m+k} (h fixed), the lift tilde I^k of step (f)
+proc sfRot(poly sff, int sfk) { poly sfg; int sfi; int sfj; intvec sfw;
+  for (sfi = 1; sfi <= size(sff); sfi++) { sfw = sfLetters(sff[sfi]);
+    if (sfw[1] != 0) { for (sfj = 1; sfj <= size(sfw); sfj++) { if (sfw[sfj] <= 6) { sfw[sfj] = ((sfw[sfj] + sfk - 1) mod 6) + 1; } } }
+    sfg = sfg + leadcoef(sff[sfi])*sfWord(sfw); }
+  return(sfg); }
+
+// homogenise with h on the right: each term times h^(deg f - its degree)
+proc sfHmg(poly sff) { int sfd = deg(sff); poly sfg; int sfk;
+  for (sfk = 1; sfk <= size(sff); sfk++) { sfg = sfg + sff[sfk]*var(7)^(sfd - deg(sff[sfk])); } return(sfg); }
+
+// R4(A,B) = A^2B - [2]ABA + BA^2 + (q^(1/2)-q^(-1/2))^2 B
+proc sfR4(poly sfa, poly sfb) { number sfs = Q^2 - 1/Q^2; number sfb2 = Q^2 + 1/Q^2;
+  return(sfa*sfa*sfb - sfb2*sfa*sfb*sfa + sfb*sfa*sfa + sfs^2*sfb); }
+
+// Om(A,B) = [2]A^2B^2 - [3]ABAB + BABA + (q^(1/2)-q^(-1/2))^2 [2](A^2+B^2)  (step (f))
+proc sfOm(poly sfa, poly sfb) { number sfs = Q^2 - 1/Q^2; number sfb2 = Q^2 + 1/Q^2; number sfb3 = Q^4 + 1 + 1/Q^4;
+  return(sfb2*sfa*sfa*sfb*sfb - sfb3*sfa*sfb*sfa*sfb + sfb*sfa*sfb*sfa + sfs^2*sfb2*(sfa*sfa + sfb*sfb)); }
+
+// Omega(A,B) = -q^(1/4) B A c + q^(1/2) B^2 + q^(-1/2) A^2 + q^(1/2) c^2, c = [B,A]_q  (ssec:casimir)
+proc sfOmega(poly sfa, poly sfb) { poly sfc = sfQc(sfb, sfa, 1);
+  return(-Q*sfb*sfa*sfc + Q^2*sfb*sfb + (1/Q^2)*sfa*sfa + Q^2*sfc*sfc); }
+
+// OA_i and OB of the pair with third index k: sfA(i), sfX(k) = OB_ij ({i,j,k} = {1,2,3})
+proc sfA(int sfi) { if (sfi == 1) { return(var(1)); } if (sfi == 2) { return(var(3)); } return(var(5)); }
+proc sfX(int sfk) { if (sfk == 1) { return(var(4)); } if (sfk == 2) { return(var(6)); } return(var(2)); }
+
+// R1-R3: the nine commutations of non-adjacent letters
+proc sfR123() { ideal sfI; int sfm; int sfn;
+  for (sfm = 1; sfm <= 6; sfm++) { for (sfn = sfm + 2; sfn <= 6; sfn++) { if (sfn - sfm != 5) {
+    sfI = sfI + ideal(var(sfm)*var(sfn) - var(sfn)*var(sfm)); } } }
+  return(simplify(sfI, 2)); }
+
+// R4: twelve elements, R4(A,B) and R4(B,A) for the six intersecting pairs (OA_k, OB with index k)
+proc sfR4all() { ideal sfI; int sfk; int sfi;
+  for (sfk = 1; sfk <= 3; sfk++) { for (sfi = 1; sfi <= 3; sfi++) { if (sfi != sfk) {
+    sfI = sfI + ideal(sfR4(sfA(sfk), sfX(sfi)), sfR4(sfX(sfi), sfA(sfk))); } } }
+  return(simplify(sfI, 2)); }
+
+// R5a_k, R5b_k, R6a_k, R6b_k, R7_k for k = 1, 2, 3 with i < j the other two indices; kind 1..5 in this order
+proc sfRk(int sfkind, int sfk) { int sfi; int sfj;
+  if (sfk == 1) { sfi = 2; sfj = 3; } if (sfk == 2) { sfi = 1; sfj = 3; } if (sfk == 3) { sfi = 1; sfj = 2; }
+  poly Ai = sfA(sfi); poly Aj = sfA(sfj); poly Ak = sfA(sfk); poly Xi = sfX(sfi); poly Xj = sfX(sfj); poly Xk = sfX(sfk);
+  number sfs = Q^2 - 1/Q^2; number sfb2 = Q^2 + 1/Q^2;
+  if (sfkind == 1) { return(Ai*Aj*Xk - sfb2*Ai*Xk*Aj + Xk*Ai*Aj - (Xi*Xj*Ak - sfb2*Xi*Ak*Xj + Ak*Xi*Xj)); }
+  if (sfkind == 2) { return(Ai*Xk*Aj - Aj*Xk*Ai - (Xi*Ak*Xj - Xj*Ak*Xi)); }
+  if (sfkind == 3) { return(Aj*Xk*Ai*Xk - sfb2*Xk*Ai*Aj*Xk + Xk*Ai*Xk*Aj + sfs^2*(sfb2*Ai*Aj - th*Ak)); }
+  if (sfkind == 4) { return(Xj*Ak*Xi*Ak - sfb2*Ak*Xi*Xj*Ak + Ak*Xi*Ak*Xj + sfs^2*(sfb2*Xi*Xj - th*Xk)); }
+  if (sfkind == 5) { return(sfOm(Ai, Xj) - sfOm(Aj, Xi)); } }
+
+// R8 (sssec:rels), in hexagon letters: OA1 OA2 OA3 OB23 OB13 OB12 = O1 O3 O5 O4 O6 O2, and so on
+proc sfR8() { number sfs = Q^2 - 1/Q^2; number sfb2 = Q^2 + 1/Q^2; number sfb3 = Q^4 + 1 + 1/Q^4; number sfc3 = Q^6 + 1/Q^6;
+  return(6*sfb3*sfOrbitSum(intvec(1,3,5,4,6,2)) - sfb2^3*sfOrbitSum(intvec(1,3,4,5,6,2))
+    + 3*sfOrbitSum(intvec(1,6,5,4,3,2)) + sfc3*sfOrbitSum(intvec(1,6,5,4,2,3))
+    + sfs^2*(3*sfb3*sfOrbitSum(intvec(1,1,6,6)) - (2*sfc3 + 3*sfb2)*sfOrbitSum(intvec(1,6,1,6)))
+    + sfs^4*(6*sfb3*sfOrbitSum(intvec(1,1)) - 12*th^2 - 12*sfs^2)); }
+
+// S_12 (sssec:rels): L = Omega(OA1, OB13) - [2], x = OB12, OB_jk = OB23, OB_ik = OB13
+proc sfS12() { number sfs = Q^2 - 1/Q^2; number sfb2 = Q^2 + 1/Q^2;
+  poly L = sfOmega(var(1), var(6)) - sfb2; poly x = var(2);
+  return(x*x*L - (Q^4 + 1/Q^4)*x*L*x + L*x*x + (Q^4 - 1/Q^4)^2*L
+    + sfs^2*(th*var(4)*var(6)*var(2) - sfb2*(var(6)*var(6) + var(4)*var(4) + th^2 - 4))); }
+
+// (8b) = eq. arth-cas. form 1: O_123, O_234, O_345 by the first expressions of eq. arth-gen (the Setting); 2: by the second;
+// 3: their mean. sgn6 = the sign in front of the O_i^2 terms (+1 in the note), cst = a constant added (0 in the note).
+proc sf8b(int sfform, int sfsgn6, number sfcst) { int sfi; poly sfs; number q = Q^4;
+  list O2; for (sfi = 1; sfi <= 6; sfi++) { O2 = insert(O2, sfQc(sfO(sfi), sfO(sfi + 1), 1), size(O2)); }
+  // O2[i] = O_{i,i+1}, O2[6] = O_61
+  poly F1 = sfQc(O2[1], sfO(3), 1); poly F2 = sfQc(O2[2], sfO(4), 1); poly F3 = sfQc(O2[3], sfO(5), 1);
+  poly G1 = sfQc(O2[4], sfO(6), 1); poly G2 = sfQc(O2[5], sfO(1), 1); poly G3 = sfQc(O2[6], sfO(2), 1);
+  list T3;
+  if (sfform == 1) { T3 = F1, F2, F3; } if (sfform == 2) { T3 = G1, G2, G3; }
+  if (sfform == 3) { T3 = (F1 + G1)/2, (F2 + G2)/2, (F3 + G3)/2; }
+  // T3[1], T3[2], T3[3] = O_123, O_234, O_345; O_{i,i+1,i+2} = T3[((i-1) mod 3) + 1]
+  sfs = (T3[1]*T3[2]*T3[3] + T3[2]*T3[3]*T3[1] + T3[3]*T3[1]*T3[2])/3;
+  for (sfi = 1; sfi <= 6; sfi++) {
+    sfs = sfs - (q^2 + 2)/(6*Q^2)*sfO(sfi)*sfO(sfi + 3)*T3[((sfi + 1) mod 3) + 1]
+      + (2*q + 1)*th/(6*Q^3)*sfO(sfi)*sfO(sfi - 1)*O2[((sfi + 4) mod 6) + 1]
+      - (Q^2)/3*sfO(sfi)*sfO(sfi + 2)*sfO(sfi + 4)
+      - (2*q + 1)*th/(6*q)*O2[sfi]*O2[sfi]
+      + sfsgn6*(q - 1)*th/(6*q)*sfO(sfi)*sfO(sfi); }
+  return(sfs + th*(th^2 + (Q^2 - 1/Q^2)^2) + sfcst); }
+
+// the list R of step (f): R1-R8 (R7 in the Om form), each with its six rotations if rot = 1. set "R17": without R8.
+// set "K": R1-R4, the six R6 and S_12 (the generators of the ideal K of the theorem).
+proc sfRelations(string sfset, int sfrot) { ideal sfI = sfR123() + sfR4all(); ideal sfN; int sfk; int sfkind; int sfr;
+  if (sfset == "K") { for (sfk = 1; sfk <= 3; sfk++) { sfI = sfI + ideal(sfRk(3, sfk), sfRk(4, sfk)); }
+    return(sfI + ideal(sfS12())); }
+  for (sfkind = 1; sfkind <= 5; sfkind++) { for (sfk = 1; sfk <= 3; sfk++) { sfN = sfN + ideal(sfRk(sfkind, sfk)); } }
+  if (sfset == "R") { sfN = sfN + ideal(sfR8()); }
+  sfI = sfI + sfN;
+  if (sfrot) { for (sfr = 1; sfr <= 5; sfr++) { for (sfk = 1; sfk <= size(sfN); sfk++) { sfI = sfI + ideal(sfRot(sfN[sfk], sfr)); } } }
+  return(sfI); }

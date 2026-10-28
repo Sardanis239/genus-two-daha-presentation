@@ -1,0 +1,165 @@
+# error paths and wrong inputs of opcheck (the program of opcheck_test_A.log, run from the repository root on the files of test A)
+# lines ending in OK, the evaluation times and the per-file counts are omitted. scratch/opcheck_bad.txt holds the one line: bad|1|1,7
+# the files of the last six cases are made from those of test A: opcheck_empty empty, opcheck_hdr only the first line, opcheck_noctrl
+# without the CTRL lines, opcheck_cut without the end line and the last term, opcheck_cutrel without the last relation (end line kept),
+# opcheck_stepf_noctrl the step (f) export without its three controls. Each pair is the file at theta and its _th1 file.
+
+$ scratch/opcheck check 2147483629 123457 987651 scratch/opcheck_pieces_A.txt scratch/opcheck_pieces_A_th1.txt
+   (theta 987651, the default point of stepf_export.sing: no t gives it)
+command: scratch/opcheck check 2147483629 123457 987651 scratch/opcheck_pieces_A.txt scratch/opcheck_pieces_A_th1.txt
+error: no t mod p gives this theta (theta^2 - 4 is not a square mod p).
+Choose t and compute theta with: opcheck theta <p> <q^(1/4)> <t>
+exit code 2
+
+$ scratch/opcheck check 2147483628 123457 1919541246 scratch/opcheck_pieces_A.txt scratch/opcheck_pieces_A_th1.txt
+   (p not prime)
+command: scratch/opcheck check 2147483628 123457 1919541246 scratch/opcheck_pieces_A.txt scratch/opcheck_pieces_A_th1.txt
+error: p must be a prime below 2^62
+exit code 2
+
+$ scratch/opcheck check 2147483629 1 1919541246 scratch/opcheck_pieces_A.txt scratch/opcheck_pieces_A_th1.txt
+   (q^(1/4) = 1: q^(1/2) has order 1)
+command: scratch/opcheck check 2147483629 1 1919541246 scratch/opcheck_pieces_A.txt scratch/opcheck_pieces_A_th1.txt
+error: q^(1/2) has order 1 mod p, choose another q^(1/4)
+exit code 2
+
+$ scratch/opcheck check 2147483629 123457 1919541246 scratch/opcheck_bad.txt scratch/opcheck_bad.txt
+   (a letter 7 (h))
+command: scratch/opcheck check 2147483629 123457 1919541246 scratch/opcheck_bad.txt scratch/opcheck_bad.txt
+error: scratch/opcheck_bad.txt line 1: letter 7 not in 1..6
+exit code 2
+
+$ scratch/opcheck check 2147483629 123457 1919541246 scratch/opcheck_pieces_A.txt
+   (one file, no export at theta + 1)
+command: scratch/opcheck check 2147483629 123457 1919541246 scratch/opcheck_pieces_A.txt
+error: give the files in pairs: each export, then the same export at theta + 1
+usage:
+exit code 2
+
+$ scratch/opcheck check 2147483629 123457 1919541246 scratch/opcheck_pieces_A.txt scratch/opcheck_pieces_A.txt
+   (the same file as its own export at theta + 1: the header says theta)
+command: scratch/opcheck check 2147483629 123457 1919541246 scratch/opcheck_pieces_A.txt scratch/opcheck_pieces_A.txt
+error: scratch/opcheck_pieces_A.txt is not the export at theta + 1 (its first line)
+exit code 2
+
+$ scratch/opcheck check 2147483629 31337 1919541246 scratch/opcheck_pieces_A.txt scratch/opcheck_pieces_A_th1.txt
+   (another q^(1/4) than in the header)
+command: scratch/opcheck check 2147483629 31337 1919541246 scratch/opcheck_pieces_A.txt scratch/opcheck_pieces_A_th1.txt
+error: scratch/opcheck_pieces_A.txt was written for another q^(1/4) or theta (its first line)
+exit code 2
+
+$ scratch/opcheck check 2147483629 123457 1919541246 scratch/opcheck_pieces_A.txt scratch/opcheck_stepf_A_th1.txt
+   (an export of other relations as the second file)
+command: scratch/opcheck check 2147483629 123457 1919541246 scratch/opcheck_pieces_A.txt scratch/opcheck_stepf_A_th1.txt
+error: scratch/opcheck_pieces_A.txt and scratch/opcheck_stepf_A_th1.txt do not have the same labels in the same order
+note: scratch/opcheck_stepf_A_th1.txt has no header line, so it is not verified to be at theta + 1
+exit code 2
+
+$ scratch/opcheck check 2147483629 123457 1919541246 scratch/opcheck_stepf_A.txt scratch/opcheck_stepf_A.txt
+   (stepf export, no header, given twice: every relation looks theta-free, so the theta-dependent ones must give MISMATCH at the wrong t)
+command: scratch/opcheck check 2147483629 123457 1919541246 scratch/opcheck_stepf_A.txt scratch/opcheck_stepf_A.txt
+note: scratch/opcheck_stepf_A.txt has no header line, so it is not verified to be at theta + 1
+note: scratch/opcheck_stepf_A.txt has no end line, so it is not verified to be complete: compare its counts with the header of opcheck.cpp
+opcheck: p = 2147483629, q^(1/4) = 123457, theta = 1919541246
+t = 4242 and q/t = 12205113 (both give theta), wrong t = 4243 (theta 123829804)
+124 relations from 1 file(s) (each with its export at theta + 1), 5305 suffixes in the trie, 3 random points X^0 per value of t, seed 1
+R6a_1_rot0                                    5    4  0/3       0/3       3/3        0 at t, q/t and wrong t            MISMATCH
+R6a_1_rot1                                    5    4  0/3       0/3       3/3        0 at t, q/t and wrong t            MISMATCH
+R6a_1_rot2                                    5    4  0/3       0/3       3/3        0 at t, q/t and wrong t            MISMATCH
+R6a_1_rot3                                    5    4  0/3       0/3       3/3        0 at t, q/t and wrong t            MISMATCH
+R6a_1_rot4                                    5    4  0/3       0/3       3/3        0 at t, q/t and wrong t            MISMATCH
+R6a_1_rot5                                    5    4  0/3       0/3       3/3        0 at t, q/t and wrong t            MISMATCH
+R6a_2_rot0                                    5    4  0/3       0/3       3/3        0 at t, q/t and wrong t            MISMATCH
+R6a_2_rot1                                    5    4  0/3       0/3       3/3        0 at t, q/t and wrong t            MISMATCH
+R6a_2_rot2                                    5    4  0/3       0/3       3/3        0 at t, q/t and wrong t            MISMATCH
+R6a_2_rot3                                    5    4  0/3       0/3       3/3        0 at t, q/t and wrong t            MISMATCH
+R6a_2_rot4                                    5    4  0/3       0/3       3/3        0 at t, q/t and wrong t            MISMATCH
+R6a_2_rot5                                    5    4  0/3       0/3       3/3        0 at t, q/t and wrong t            MISMATCH
+R6a_3_rot0                                    5    4  0/3       0/3       3/3        0 at t, q/t and wrong t            MISMATCH  (duplicate of R6a_1_rot4, not counted)
+R6a_3_rot1                                    5    4  0/3       0/3       3/3        0 at t, q/t and wrong t            MISMATCH  (duplicate of R6a_1_rot5, not counted)
+R6a_3_rot2                                    5    4  0/3       0/3       3/3        0 at t, q/t and wrong t            MISMATCH  (duplicate of R6a_1_rot0, not counted)
+R6a_3_rot3                                    5    4  0/3       0/3       3/3        0 at t, q/t and wrong t            MISMATCH  (duplicate of R6a_1_rot1, not counted)
+R6a_3_rot4                                    5    4  0/3       0/3       3/3        0 at t, q/t and wrong t            MISMATCH  (duplicate of R6a_1_rot2, not counted)
+R6a_3_rot5                                    5    4  0/3       0/3       3/3        0 at t, q/t and wrong t            MISMATCH  (duplicate of R6a_1_rot3, not counted)
+R6b_1_rot0                                    5    4  0/3       0/3       3/3        0 at t, q/t and wrong t            MISMATCH  (duplicate of R6a_1_rot3, not counted)
+R6b_1_rot1                                    5    4  0/3       0/3       3/3        0 at t, q/t and wrong t            MISMATCH  (duplicate of R6a_1_rot4, not counted)
+R6b_1_rot2                                    5    4  0/3       0/3       3/3        0 at t, q/t and wrong t            MISMATCH  (duplicate of R6a_1_rot5, not counted)
+R6b_1_rot3                                    5    4  0/3       0/3       3/3        0 at t, q/t and wrong t            MISMATCH  (duplicate of R6a_1_rot0, not counted)
+R6b_1_rot4                                    5    4  0/3       0/3       3/3        0 at t, q/t and wrong t            MISMATCH  (duplicate of R6a_1_rot1, not counted)
+R6b_1_rot5                                    5    4  0/3       0/3       3/3        0 at t, q/t and wrong t            MISMATCH  (duplicate of R6a_1_rot2, not counted)
+R6b_2_rot0                                    5    4  0/3       0/3       3/3        0 at t, q/t and wrong t            MISMATCH  (duplicate of R6a_2_rot3, not counted)
+R6b_2_rot1                                    5    4  0/3       0/3       3/3        0 at t, q/t and wrong t            MISMATCH  (duplicate of R6a_2_rot4, not counted)
+R6b_2_rot2                                    5    4  0/3       0/3       3/3        0 at t, q/t and wrong t            MISMATCH  (duplicate of R6a_2_rot5, not counted)
+R6b_2_rot3                                    5    4  0/3       0/3       3/3        0 at t, q/t and wrong t            MISMATCH  (duplicate of R6a_2_rot0, not counted)
+R6b_2_rot4                                    5    4  0/3       0/3       3/3        0 at t, q/t and wrong t            MISMATCH  (duplicate of R6a_2_rot1, not counted)
+R6b_2_rot5                                    5    4  0/3       0/3       3/3        0 at t, q/t and wrong t            MISMATCH  (duplicate of R6a_2_rot2, not counted)
+R6b_3_rot0                                    5    4  0/3       0/3       3/3        0 at t, q/t and wrong t            MISMATCH  (duplicate of R6a_1_rot1, not counted)
+R6b_3_rot1                                    5    4  0/3       0/3       3/3        0 at t, q/t and wrong t            MISMATCH  (duplicate of R6a_1_rot2, not counted)
+R6b_3_rot2                                    5    4  0/3       0/3       3/3        0 at t, q/t and wrong t            MISMATCH  (duplicate of R6a_1_rot3, not counted)
+R6b_3_rot3                                    5    4  0/3       0/3       3/3        0 at t, q/t and wrong t            MISMATCH  (duplicate of R6a_1_rot4, not counted)
+R6b_3_rot4                                    5    4  0/3       0/3       3/3        0 at t, q/t and wrong t            MISMATCH  (duplicate of R6a_1_rot5, not counted)
+R6b_3_rot5                                    5    4  0/3       0/3       3/3        0 at t, q/t and wrong t            MISMATCH  (duplicate of R6a_1_rot0, not counted)
+R8_rot0                                      69    6  0/3       0/3       3/3        0 at t, q/t and wrong t            MISMATCH
+R8_rot1                                      69    6  0/3       0/3       3/3        0 at t, q/t and wrong t            MISMATCH
+R8_rot2                                      69    6  0/3       0/3       3/3        0 at t, q/t and wrong t            MISMATCH
+R8_rot3                                      69    6  0/3       0/3       3/3        0 at t, q/t and wrong t            MISMATCH
+R8_rot4                                      69    6  0/3       0/3       3/3        0 at t, q/t and wrong t            MISMATCH
+R8_rot5                                      69    6  0/3       0/3       3/3        0 at t, q/t and wrong t            MISMATCH
+S12                                          28    6  0/3       0/3       3/3        0 at t, q/t and wrong t            MISMATCH
+C8b_first                                   253    9  0/3       0/3       3/3        0 at t, q/t and wrong t            MISMATCH
+C8b_second                                  253    9  0/3       0/3       3/3        0 at t, q/t and wrong t            MISMATCH
+C8b_avg                                    1621    9  0/3       0/3       3/3        0 at t, q/t and wrong t            MISMATCH
+scratch/opcheck_stepf_A.txt:
+RESULT: FAIL
+exit code 1
+
+$ scratch/opcheck check 2147483629 123457 1919541246 scratch/opcheck_empty.txt scratch/opcheck_empty.txt
+   (two empty files: no relations and no controls, so FAIL)
+command: scratch/opcheck check 2147483629 123457 1919541246 scratch/opcheck_empty.txt scratch/opcheck_empty.txt
+note: scratch/opcheck_empty.txt has no header line, so it is not verified to be at theta + 1
+note: scratch/opcheck_empty.txt has no end line, so it is not verified to be complete: compare its counts with the header of opcheck.cpp
+opcheck: p = 2147483629, q^(1/4) = 123457, theta = 1919541246
+t = 4242 and q/t = 12205113 (both give theta), wrong t = 4243 (theta 123829804)
+0 relations from 1 file(s) (each with its export at theta + 1), 1 suffixes in the trie, 3 random points X^0 per value of t, seed 1
+FAIL: scratch/opcheck_empty.txt has 0 relations and 0 controls, at least one of each is needed
+scratch/opcheck_empty.txt:
+RESULT: FAIL
+exit code 1
+
+$ scratch/opcheck check 2147483629 123457 1919541246 scratch/opcheck_hdr.txt scratch/opcheck_hdr_th1.txt
+   (only the header lines: no end line)
+command: scratch/opcheck check 2147483629 123457 1919541246 scratch/opcheck_hdr.txt scratch/opcheck_hdr_th1.txt
+error: scratch/opcheck_hdr.txt has a header but no end line, so it is cut off
+exit code 2
+
+$ scratch/opcheck check 2147483629 123457 1919541246 scratch/opcheck_noctrl.txt scratch/opcheck_noctrl_th1.txt
+   (the CTRL lines removed: the end line says 13 controls)
+command: scratch/opcheck check 2147483629 123457 1919541246 scratch/opcheck_noctrl.txt scratch/opcheck_noctrl_th1.txt
+error: scratch/opcheck_noctrl.txt has 61 relations and 0 controls, but its end line says 61 and 13
+exit code 2
+
+$ scratch/opcheck check 2147483629 123457 1919541246 scratch/opcheck_cut.txt scratch/opcheck_cut_th1.txt
+   (cut inside the last relation, end line lost)
+command: scratch/opcheck check 2147483629 123457 1919541246 scratch/opcheck_cut.txt scratch/opcheck_cut_th1.txt
+error: scratch/opcheck_cut.txt has a header but no end line, so it is cut off
+exit code 2
+
+$ scratch/opcheck check 2147483629 123457 1919541246 scratch/opcheck_cutrel.txt scratch/opcheck_cutrel_th1.txt
+   (cut exactly between two relations, end line kept)
+command: scratch/opcheck check 2147483629 123457 1919541246 scratch/opcheck_cutrel.txt scratch/opcheck_cutrel_th1.txt
+error: scratch/opcheck_cutrel.txt has 61 relations and 12 controls, but its end line says 61 and 13
+exit code 2
+
+$ scratch/opcheck check 2147483629 123457 1919541246 scratch/opcheck_stepf_noctrl.txt scratch/opcheck_stepf_noctrl_th1.txt
+   (step (f) export without its controls (no end line to check): no controls, so FAIL)
+command: scratch/opcheck check 2147483629 123457 1919541246 scratch/opcheck_stepf_noctrl.txt scratch/opcheck_stepf_noctrl_th1.txt
+note: scratch/opcheck_stepf_noctrl_th1.txt has no header line, so it is not verified to be at theta + 1
+note: scratch/opcheck_stepf_noctrl.txt has no end line, so it is not verified to be complete: compare its counts with the header of opcheck.cpp
+opcheck: p = 2147483629, q^(1/4) = 123457, theta = 1919541246
+t = 4242 and q/t = 12205113 (both give theta), wrong t = 4243 (theta 123829804)
+121 relations from 1 file(s) (each with its export at theta + 1), 5305 suffixes in the trie, 3 random points X^0 per value of t, seed 1
+FAIL: scratch/opcheck_stepf_noctrl.txt has 58 relations and 0 controls, at least one of each is needed
+scratch/opcheck_stepf_noctrl.txt:
+RESULT: FAIL
+exit code 1
+

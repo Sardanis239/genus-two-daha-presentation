@@ -1,0 +1,112 @@
+{
+  "scope": "Baseline computational dependencies of Theorem 4.8 with both sphere relations",
+  "parent_python_version": "3.13.2",
+  "limits": {
+    "memory_mib_per_job": 4096,
+    "wall_seconds_per_job": 600.0,
+    "cpu_cores_per_job": 2,
+    "blas_threads": 2,
+    "cpu_mask": "0x5"
+  },
+  "selected_steps": [
+    "R8"
+  ],
+  "inputs": [
+    {
+      "file": "data/presentation/arth/cert_supports_s5.json",
+      "sha256": "c254a7d6a9679140813dfb89194f06fcd3aa5f6c352c814b8261995c3a321bb4"
+    },
+    {
+      "file": "code/presentation/arth_rels.json",
+      "sha256": "13d0d8569eb08524caca226a1167ac76d07a05b151b0c4c0379cb0a5a2b6952b"
+    },
+    {
+      "file": "code/GenusTwoOperators.wl",
+      "sha256": "c5052aee536cd7d3a4c17022af397f388daa0ab6391ff9d01394f3d08cdcbc9c"
+    }
+  ],
+  "runner_sha256": "2eb132b7f409dffdc7fa02143d95714d7af0c8b4c536dbd24a4e6a238e6440f3",
+  "started_utc": "2026-10-26T17:25:24.142548+00:00",
+  "status": "passed",
+  "runs": [
+    {
+      "name": "certificates-R8",
+      "status": "passed",
+      "started_utc": "2026-10-26T17:25:24.144388+00:00",
+      "script": "code/certificates.wl",
+      "sha256": "18b8f8b80254a625665671fb36deafaf5413ae3c3f8789347d0e9c1321ec050d",
+      "reference_log": "data/certificates_R8_out.txt",
+      "reference_sha256": "1d638fcafddda44e3b10fc812e7d28bff5770ab0d5a0ff1b2d9704a73bb29182",
+      "part": "R8",
+      "certificate_output": "data/theorem-4-8-20261027/baseline-R8/certificates_R8.m",
+      "applied_cores": 2,
+      "pid": 18152,
+      "exit_code": 0,
+      "peak_process_memory_bytes": 362311680,
+      "peak_job_memory_bytes": 368898048,
+      "ended_utc": "2026-10-26T17:28:58.470103+00:00",
+      "elapsed_seconds": 214.326,
+      "has_engine_errors": false,
+      "expected_boolean_counts": {
+        "true": 4,
+        "false": 0,
+        "lines": 3
+      },
+      "actual_boolean_counts": {
+        "true": 4,
+        "false": 0,
+        "lines": 3
+      },
+      "checks": [
+        {
+          "label": "R8: 221 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_0,R4_1,R4_10,R4_11,R4_2,R4_3,R4_4,R4_5,R4_6,R4_7,R4_8,R4_9,R5a_1,R5a_2,R5b_1,R6a_1,R6a_2,R6a_3,R6b_1,R6b_2,R7_0,R7_1,R7_2,S_0",
+          "actual_label": "R8: 221 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_0,R4_1,R4_10,R4_11,R4_2,R4_3,R4_4,R4_5,R4_6,R4_7,R4_8,R4_9,R5a_1,R5a_2,R5b_1,R6a_1,R6a_2,R6a_3,R6b_1,R6b_2,R7_0,R7_1,R7_2,S_0",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "term {} S_0 {}: coefficient (12*(-1 + p)^2*(1 + p)^2*(1 + p^2)^2)/(p^2*(1 + p^4)); equals 12 eps^2/[2]: {bool}",
+          "actual_label": "term {} S_0 {}: coefficient (12*(-1 + p)^2*(1 + p)^2*(1 + p^2)^2)/(p^2*(1 + p^4)); equals 12 eps^2/[2]: {bool}",
+          "actual": [
+            true
+          ],
+          "expected": [
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "all 1 identities exact: {bool}",
+          "actual_label": "all 1 identities exact: {bool}",
+          "actual": [
+            true
+          ],
+          "expected": [
+            true
+          ],
+          "passed": true
+        }
+      ],
+      "terminal_done": true,
+      "valid_result": true
+    }
+  ],
+  "certificate_artifacts": [
+    {
+      "name": "R8",
+      "file": "data/theorem-4-8-20261027/baseline-R8/certificates_R8.m",
+      "sha256": "2a6226c033d128e2329e74b3fc6ecd059e3342843ece785047ce1b39af1a756f",
+      "reference": "data/certificates_R8.m",
+      "reference_sha256": "2a6226c033d128e2329e74b3fc6ecd059e3342843ece785047ce1b39af1a756f",
+      "normalized_text_matches_reference": true
+    }
+  ],
+  "ended_utc": "2026-10-26T17:28:58.521136+00:00"
+}

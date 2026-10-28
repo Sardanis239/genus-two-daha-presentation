@@ -1,0 +1,19 @@
+command: scratch/closure scratch/closure_rels.txt 12456 10 R4,iii_thpert R6b_1,R6b_3,iiip
+closure.cpp: p = 268435399, letters 12456 (hexagon indices, O_1..O_6 = OA1,OB12,OA2,OB23,OA3,OB13), DB = 10
+traces of length <= DB: 384423 (by length: 1 5 19 66 221 728 2380 7753 25213 81927 266110), 0.668861 s
+generators (the commutations (i) built in): R4_1 R4_2 R4_3 R4_4 R4_9 R4_10 R4_11 R4_12 iii_thpert  (a generator has theta perturbed: every target not marked = must not reduce)
+sign grading: the parity vectors inside the generators span a subgroup of order 2 of (Z/2)^6 [010101]
+hash of the generator polynomials: eab6df1a4858b4c4
+  rows 200000, products 547011, entries 1079479, 0.881145 s, data 40.016 MB, peak 32.8711 MB
+  30.6964 s: rows 364784, products 1068670, entries 16840632, multiplying degree 9, rows of degree < DB left 1493, data 171.266 MB, peak 156.812 MB
+  60.7093 s: rows 366942, products 1082480, entries 20955185, multiplying degree 9, rows of degree < DB left 112, data 203.266 MB, peak 188.188 MB
+closed: no row of degree < DB is left to multiply, 1083600 products
+dim W = 367138 (by degree: 0 0 0 8 67 370 1626 6293 22574 77422 258778), traces not leading: 17285 (by length: 1 5 19 58 154 358 754 1460 2639 4505 7332)
+entries 20975421, 61.6127 s, data 203.266 MB, peak 188.312 MB
+1: does not reduce, leading trace empty  [must not reduce: 1]
+R6b_1: does not reduce, leading trace 4  [must not reduce: 1]
+R6b_3: does not reduce, leading trace 2  [must not reduce: 1]
+iiip: does not reduce, leading trace 461616  [must not reduce: 1]
+tags as expected: 4 of 4
+total 61.6132 s, peak 188.312 MB
+exit 0, wall 61.6 s

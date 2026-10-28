@@ -1,0 +1,11 @@
+// Check that this Singular installation uses a noncommutative free algebra.
+LIB "freegb.lib";
+ring r = 0,(x,y),dp;
+def F = freeAlgebra(r,4);
+setring F;
+"free algebra:", isFreeAlgebra(F)==1;
+"variables do not commute:", x*y-y*x!=0;
+ideal G = twostd(ideal(x*y-1));
+"defining relation reduces to zero:", NF(x*y-1,G)==0;
+"reversed relation stays nonzero:", NF(y*x-1,G)!=0;
+quit;

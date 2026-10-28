@@ -1,0 +1,20 @@
+command: scratch/closure scratch/closure_rels.txt 12356 10 R4 !R6a_2,!R6a_3,R7Om_1,R7_23,ivp,iv
+closure.cpp: p = 268435399, letters 12356 (hexagon indices, O_1..O_6 = OA1,OB12,OA2,OB23,OA3,OB13), DB = 10
+traces of length <= DB: 384423 (by length: 1 5 19 66 221 728 2380 7753 25213 81927 266110), 0.818675 s
+generators (the commutations (i) built in): R4_1 R4_2 R4_3 R4_4 R4_7 R4_8 R4_11 R4_12
+sign grading: the parity vectors inside the generators span a subgroup of order 1 of (Z/2)^6
+hash of the generator polynomials: eae7d2ce333dd737
+  rows 200000, products 545906, entries 999250, 1.08638 s, data 40.016 MB, peak 32.3516 MB
+closed: no row of degree < DB is left to multiply, 1037350 products
+dim W = 355938 (by degree: 0 0 0 8 64 344 1506 5884 21410 74519 252203), traces not leading: 28485 (by length: 1 5 19 58 157 384 874 1869 3803 7408 13907)
+entries 2274095, 1.77077 s, data 43.266 MB, peak 45.4961 MB
+1: does not reduce, leading trace empty  [must not reduce: 1]
+R6a_2: does not reduce, leading trace 6165 (not homogeneous for the grading)  [must not reduce: 1]
+R6a_3: does not reduce, leading trace 2321 (not homogeneous for the grading)  [must not reduce: 1]
+R7Om_1: does not reduce, leading trace 6565
+R7_23: does not reduce, leading trace 6565
+ivp: does not reduce, leading trace 161616165 (not homogeneous for the grading)
+iv: does not reduce, leading trace 615615 (not homogeneous for the grading)
+tags as expected: 3 of 3
+total 1.771 s, peak 45.4961 MB
+exit 0, wall 1.8 s

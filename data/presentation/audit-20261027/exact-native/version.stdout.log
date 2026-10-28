@@ -1,0 +1,43 @@
+Singular for x86_64-CYGWIN_NT-10.0-26300 version 4.4.1 (44105, 64 bit) Oct 26 2026 11:51:23
+with
+	GMP(6.3.0),NTL(11.6.0),FLINT(2.8.0),
+	omalloc,static readline(8),Plural,vspace(2),DBM,
+	OM_NDEBUG,SING_NDEBUG,
+	CC:OPTIMIZE,GenericAdd,TableMult,no invTable,
+	eigenvalues,Gauss-Manin system,random=1793034866
+built-in modules: { freealgebra}
+AC_CONFIGURE_ARGS =  '--prefix=/opt/singular-4.4.1p5' '--disable-maintainer-mode' '--disable-doc-build' '--disable-shared' '--disable-p-procs-dynamic' '--enable-p-procs-static' '--with-builtinmodules=freealgebra' '--with-readline=dynamic' '--without-python' '--disable-python-module' '--disable-gfanlib' '--disable-gfanlib-module' '--disable-subsets-module' '--disable-partialgb-module' '--disable-syzextra-module' '--disable-polymake-module' '--disable-customstd-module' '--disable-pyobject-module' '--disable-singmathic-module' '--disable-gitfan-module' '--disable-interval-module' '--disable-systhreads-module' '--disable-loctriv-module' '--disable-cohomo-module' '--disable-machinelearning-module' '--disable-sispasm-module' --enable-omalloc  OMALLOC_LIBS='<local>' OMALLOC_INCLUDES='-I<local> -I<local>' --htmldir=${prefix}/share/doc/singular --with-Singular RESOURCES_LIBS='<local>' RESOURCES_INCLUDES='-I<local> ' FACTORY_LIBS='<local>' FACTORY_INCLUDES='-I<local> -I<local> -I<local> -I<local> -I<local> -I<local>',
+CC = gcc,FLAGS :  -g  -pipe -fno-common -g0 -O3 -Wno-unused-function -Wno-trigraphs -Wno-unused-parameter -Wunknown-pragmas -Wno-unused-variable -fomit-frame-pointer -fwrapv -fvisibility=default -finline-functions -fno-exceptions -fconserve-space -funroll-loops -pthread -pthread,
+CXX = g++,FLAGS :   -pipe -fno-common -g0 -O3 -Wno-unused-function -Wno-trigraphs -Wno-unused-parameter -Wunknown-pragmas -Wno-unused-variable -fomit-frame-pointer -fwrapv -fvisibility=default -finline-functions -fno-exceptions -fno-threadsafe-statics -fno-enforce-eh-specs -fconserve-space -funroll-loops -fno-rtti -fno-delete-null-pointer-checks -pthread,
+DEFS : ,CPPFLAGS : ,
+LDFLAGS :  -pipe -fno-common -g0 -O3 -Wno-unused-function -Wno-trigraphs -Wno-unused-parameter -Wunknown-pragmas -Wno-unused-variable -fomit-frame-pointer -fwrapv -fvisibility=default -finline-functions -fno-exceptions -fconserve-space -funroll-loops  -Wl,-Bdynamic,LIBS : -lreadline -lncurses  -lgmp -lrt   (ver: 14.4.0)
+argv[0]   :	/opt/singular-4.4.1p5/bin/Singular
+SearchPath:	/opt/singular-4.4.1p5/bin/../share/singular/LIB:/opt/singular-4.4.1p5/bin/../share/factory:/opt/singular-4.4.1p5/bin/../LIB:/opt/singular-4.4.1p5/bin:/opt/singular-4.4.1p5/bin/..
+Singular  :	/opt/singular-4.4.1p5/bin/Singular.exe
+BinDir    :	/opt/singular-4.4.1p5/bin
+ProcDir   :	/opt/singular-4.4.1p5/bin/..
+RootDir   :	/opt/singular-4.4.1p5/bin/..
+DataDir   :	/opt/singular-4.4.1p5/bin/../share
+DefaultDir:	/opt/singular-4.4.1p5
+InfoFile  :	
+IdxFile   :	
+HtmlDir   :	
+ManualUrl :	https://www.singular.uni-kl.de/Manual/
+ExDir     :	
+Path      : [environment path omitted]
+emacs     :	
+xemacs    :	
+SingularEmacs:	/opt/singular-4.4.1p5/bin/Singular.exe
+EmacsLoad :	/opt/singular-4.4.1p5/bin/../share/singular/emacs/.emacs-singular
+EmacsDir  :	/opt/singular-4.4.1p5/bin/../share/singular/emacs
+SingularXterm:	/opt/singular-4.4.1p5/bin/Singular.exe
+rxvt      :	
+EmacsDir  :	/opt/singular-4.4.1p5/bin/../share/singular/emacs
+Available HelpBrowsers: cygwin-www, dummy, emacs, 
+Current HelpBrowser: cygwin-www 
+                     SINGULAR                                 /  Development
+ A Computer Algebra System for Polynomial Computations       /   version 4.4.1
+                                                           0<
+ by: W. Decker, G.-M. Greuel, G. Pfister, H. Schoenemann     \   Jan 2025
+FB Mathematik der Universitaet, D-67653 Kaiserslautern        \
+Auf Wiedersehen.

@@ -1,0 +1,26 @@
+command: scratch/closure scratch/closure_rels.txt 12345 10 R4,iv_sigma =R7Om_2,=R7_13,=R6a_1,R6a_3,R7Om_2_topplus1,R7Om_2_d2plus1,R7_13_topplus1,R6a_1_thpert,R6a_3_thpert,R6a_1_topplus1
+closure.cpp: p = 268435399, letters 12345 (hexagon indices, O_1..O_6 = OA1,OB12,OA2,OB23,OA3,OB13), DB = 10
+traces of length <= DB: 384423 (by length: 1 5 19 66 221 728 2380 7753 25213 81927 266110), 0.789094 s
+generators (the commutations (i) built in): R4_3 R4_4 R4_5 R4_6 R4_7 R4_8 R4_9 R4_10 iv_sigma
+sign grading: the parity vectors inside the generators span a subgroup of order 2 of (Z/2)^6 [101010]
+hash of the generator polynomials: fcd231b68df6b308
+  rows 200000, products 552718, entries 1165479, 1.11216 s, data 40.016 MB, peak 33.4727 MB
+  30.8086 s: rows 364641, products 1068410, entries 18089576, multiplying degree 9, rows of degree < DB left 1519, data 171.266 MB, peak 166.344 MB
+  60.8109 s: rows 367123, products 1083510, entries 23343361, multiplying degree 9, rows of degree < DB left 9, data 203.266 MB, peak 206.469 MB
+closed: no row of degree < DB is left to multiply, 1083600 products
+dim W = 367138 (by degree: 0 0 0 8 67 370 1626 6293 22574 77422 258778), traces not leading: 17285 (by length: 1 5 19 58 154 358 754 1460 2639 4505 7332)
+entries 23365263, 60.9887 s, data 203.266 MB, peak 206.719 MB
+1: does not reduce, leading trace empty  [must not reduce: 1]
+R7Om_2: reduces to 0  [must reduce: 1]
+R7_13: reduces to 0  [must reduce: 1]
+R6a_1: reduces to 0  [must reduce: 1]
+R6a_3: reduces to 0
+R7Om_2_topplus1: does not reduce, leading trace 2121  [must not reduce: 1]
+R7Om_2_d2plus1: does not reduce, leading trace 11  [must not reduce: 1]
+R7_13_topplus1: does not reduce, leading trace 2121  [must not reduce: 1]
+R6a_1_thpert: does not reduce, leading trace 1  [must not reduce: 1]
+R6a_3_thpert: does not reduce, leading trace 5  [must not reduce: 1]
+R6a_1_topplus1: does not reduce, leading trace 4354  [must not reduce: 1]
+tags as expected: 10 of 10
+total 60.9888 s, peak 206.719 MB
+exit 0, wall 61.0 s

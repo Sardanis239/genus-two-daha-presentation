@@ -1,0 +1,1596 @@
+{
+  "scope": "Baseline computational dependencies of Theorem 4.8 with both sphere relations",
+  "parent_python_version": "3.13.2",
+  "limits": {
+    "memory_mib_per_job": 4096,
+    "wall_seconds_per_job": 300,
+    "cpu_cores_per_job": 2,
+    "blas_threads": 2
+  },
+  "inputs": [
+    {
+      "file": "data/presentation/arth/cert_supports_s5.json",
+      "sha256": "c254a7d6a9679140813dfb89194f06fcd3aa5f6c352c814b8261995c3a321bb4"
+    },
+    {
+      "file": "code/presentation/arth_rels.json",
+      "sha256": "13d0d8569eb08524caca226a1167ac76d07a05b151b0c4c0379cb0a5a2b6952b"
+    },
+    {
+      "file": "code/GenusTwoOperators.wl",
+      "sha256": "c5052aee536cd7d3a4c17022af397f388daa0ab6391ff9d01394f3d08cdcbc9c"
+    }
+  ],
+  "runner_sha256": "838e26e655c5a62ee983a2f0f5085d5ce3d8021099ab9f9646fb462874881a3a",
+  "started_utc": "2026-10-26T17:18:22.532169+00:00",
+  "status": "failed",
+  "runs": [
+    {
+      "name": "wolfram-version",
+      "status": "passed",
+      "started_utc": "2026-10-26T17:18:22.533507+00:00",
+      "applied_cores": 2,
+      "pid": 6200,
+      "exit_code": 0,
+      "peak_process_memory_bytes": 168763392,
+      "peak_job_memory_bytes": 175288320,
+      "ended_utc": "2026-10-26T17:18:25.400339+00:00",
+      "elapsed_seconds": 2.867,
+      "has_engine_errors": false,
+      "version_output": "14.0.0 for Microsoft Windows (64-bit) (December 13, 2023)\nNull",
+      "valid_result": true
+    },
+    {
+      "name": "numpy-version",
+      "status": "passed",
+      "started_utc": "2026-10-26T17:18:25.421339+00:00",
+      "applied_cores": 2,
+      "pid": 53976,
+      "exit_code": 0,
+      "peak_process_memory_bytes": 83476480,
+      "peak_job_memory_bytes": 84758528,
+      "ended_utc": "2026-10-26T17:18:25.579683+00:00",
+      "elapsed_seconds": 0.158,
+      "has_engine_errors": false,
+      "version_output": "3.12.14\n2.3.5",
+      "valid_result": true
+    },
+    {
+      "name": "certificates-small",
+      "status": "passed",
+      "started_utc": "2026-10-26T17:18:25.603914+00:00",
+      "script": "code/certificates.wl",
+      "sha256": "18b8f8b80254a625665671fb36deafaf5413ae3c3f8789347d0e9c1321ec050d",
+      "reference_log": "data/certificates_small_out.txt",
+      "reference_sha256": "fdd3658cef1eee0fcc1c1ed1283212594ca49a76a261da255428377296d19954",
+      "part": "small",
+      "certificate_output": "data/theorem-4-8-20261027/baseline/certificates_small.m",
+      "applied_cores": 2,
+      "pid": 21984,
+      "exit_code": 0,
+      "peak_process_memory_bytes": 278560768,
+      "peak_job_memory_bytes": 285147136,
+      "ended_utc": "2026-10-26T17:18:33.189254+00:00",
+      "elapsed_seconds": 7.585,
+      "has_engine_errors": false,
+      "expected_boolean_counts": {
+        "true": 209,
+        "false": 2,
+        "lines": 112
+      },
+      "actual_boolean_counts": {
+        "true": 209,
+        "false": 2,
+        "lines": 112
+      },
+      "checks": [
+        {
+          "label": "R7_0: 12 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_0,R4_1,R4_4,R4_5,R6a_1,R6a_2",
+          "actual_label": "R7_0: 12 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_0,R4_1,R4_4,R4_5,R6a_1,R6a_2",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "R7_1: 12 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_2,R4_3,R4_8,R4_9,R6a_1,R6a_3",
+          "actual_label": "R7_1: 12 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_2,R4_3,R4_8,R4_9,R6a_1,R6a_3",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "R7_2: 12 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_10,R4_11,R4_6,R4_7,R6a_2,R6a_3",
+          "actual_label": "R7_2: 12 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_10,R4_11,R4_6,R4_7,R6a_2,R6a_3",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "R5a_1: 26 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_3,R4_4,R4_6,R4_7,R6a_3,R6b_2",
+          "actual_label": "R5a_1: 26 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_3,R4_4,R4_6,R4_7,R6a_3,R6b_2",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "R5b_1: 4 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R6a_3,R6b_2",
+          "actual_label": "R5b_1: 4 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R6a_3,R6b_2",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "R5a_2: 20 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_0,R4_2,R4_7,R6a_3,R6b_1",
+          "actual_label": "R5a_2: 20 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_0,R4_2,R4_7,R6a_3,R6b_1",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "R5b_2: 30 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_0,R4_2,R6a_3,R6b_1",
+          "actual_label": "R5b_2: 30 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_0,R4_2,R6a_3,R6b_1",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "R5a_3: 8 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_11,R4_2,R6a_2,R6b_1",
+          "actual_label": "R5a_3: 8 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_11,R4_2,R6a_2,R6b_1",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "R5b_3: 12 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R6a_2,R6b_1",
+          "actual_label": "R5b_3: 12 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R6a_2,R6b_1",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "R6b_1 from R6a: 41 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_0,R4_1,R4_11,R4_2,R4_4,R5a_1,R6a_2,R7_0",
+          "actual_label": "R6b_1 from R6a: 41 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_0,R4_1,R4_11,R4_2,R4_4,R5a_1,R6a_2,R7_0",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "R6b_2 from R6a: 47 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_10,R4_3,R4_4,R4_6,R4_7,R4_8,R5a_1,R5a_2,R5b_1,R5b_2,R6a_3",
+          "actual_label": "R6b_2 from R6a: 47 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_10,R4_3,R4_4,R4_6,R4_7,R4_8,R5a_1,R5a_2,R5b_1,R5b_2,R6a_3",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "R6b_3 from R6a: 51 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_1,R4_10,R4_11,R4_4,R4_6,R4_8,R5a_1,R5a_3,R5b_1,R5b_3,R6a_2",
+          "actual_label": "R6b_3 from R6a: 51 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_1,R4_10,R4_11,R4_4,R4_6,R4_8,R5a_1,R5a_3,R5b_1,R5b_3,R6a_2",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "R6a_1 from R6b: 38 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_1,R4_4,R4_5,R4_6,R4_9,R5a_1,R6b_2,R7_0",
+          "actual_label": "R6a_1 from R6b: 38 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_1,R4_4,R4_5,R4_6,R4_9,R5a_1,R6b_2,R7_0",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "R6a_2 from R6b: 47 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_1,R4_10,R4_11,R4_3,R4_7,R4_8,R5a_1,R5a_2,R5b_1,R5b_2,R6b_3",
+          "actual_label": "R6a_2 from R6b: 47 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_1,R4_10,R4_11,R4_3,R4_7,R4_8,R5a_1,R5a_2,R5b_1,R5b_2,R6b_3",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "R6a_3 from R6b: 49 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_1,R4_11,R4_3,R4_4,R4_6,R4_7,R5a_1,R5a_3,R5b_1,R5b_3,R6b_2",
+          "actual_label": "R6a_3 from R6b: 49 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_1,R4_11,R4_3,R4_4,R4_6,R4_7,R5a_1,R5a_3,R5b_1,R5b_3,R6b_2",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "A:T(12,1): 1 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_2",
+          "actual_label": "A:T(12,1): 1 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_2",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "A:T(12,2): 1 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_3",
+          "actual_label": "A:T(12,2): 1 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_3",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "A:T(12,6): 2 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R5a_1,R5b_1",
+          "actual_label": "A:T(12,6): 2 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R5a_1,R5b_1",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "A:T(23,2): 1 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_7",
+          "actual_label": "A:T(23,2): 1 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_7",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "A:T(23,3): 1 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_6",
+          "actual_label": "A:T(23,3): 1 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_6",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "A:T(34,3): 1 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_4",
+          "actual_label": "A:T(34,3): 1 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_4",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "A:T(34,4): 1 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_5",
+          "actual_label": "A:T(34,4): 1 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_5",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "A:T(45,4): 1 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_9",
+          "actual_label": "A:T(45,4): 1 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_9",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "A:T(45,5): 1 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_8",
+          "actual_label": "A:T(45,5): 1 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_8",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "A:T(45,6): 2 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R5a_3,R5b_3",
+          "actual_label": "A:T(45,6): 2 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R5a_3,R5b_3",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "A:T(56,1): 2 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R5a_2,R5b_2",
+          "actual_label": "A:T(56,1): 2 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R5a_2,R5b_2",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "A:T(56,4): 2 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R5a_3,R5b_3",
+          "actual_label": "A:T(56,4): 2 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R5a_3,R5b_3",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "A:T(56,5): 1 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_10",
+          "actual_label": "A:T(56,5): 1 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_10",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "A:T(56,6): 1 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_11",
+          "actual_label": "A:T(56,6): 1 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_11",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "A:T(61,1): 1 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_0",
+          "actual_label": "A:T(61,1): 1 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_0",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "A:T(61,2): 2 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R5a_1,R5b_1",
+          "actual_label": "A:T(61,2): 2 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R5a_1,R5b_1",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "A:T(61,5): 2 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R5a_2,R5b_2",
+          "actual_label": "A:T(61,5): 2 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R5a_2,R5b_2",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "A:T(61,6): 1 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_1",
+          "actual_label": "A:T(61,6): 1 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_1",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "A:T(123,1): 2 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_2",
+          "actual_label": "A:T(123,1): 2 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_2",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "A:T(123,2): 4 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_3,R4_7",
+          "actual_label": "A:T(123,2): 4 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_3,R4_7",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "A:T(123,3): 2 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_6",
+          "actual_label": "A:T(123,3): 2 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_6",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "A:T(123,4): 6 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_0,R5a_2,R5b_2",
+          "actual_label": "A:T(123,4): 6 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_0,R5a_2,R5b_2",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "A:T(123,6): 6 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_4,R5a_1,R5b_1",
+          "actual_label": "A:T(123,6): 6 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_4,R5a_1,R5b_1",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "A:T(234,1): 6 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_0,R5a_2,R5b_2",
+          "actual_label": "A:T(234,1): 6 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_0,R5a_2,R5b_2",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "A:T(234,2): 2 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_7",
+          "actual_label": "A:T(234,2): 2 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_7",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "A:T(234,3): 4 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_4,R4_6",
+          "actual_label": "A:T(234,3): 4 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_4,R4_6",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "A:T(234,4): 2 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_5",
+          "actual_label": "A:T(234,4): 2 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_5",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "A:T(234,5): 6 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_3,R5a_1,R5b_1",
+          "actual_label": "A:T(234,5): 6 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_3,R5a_1,R5b_1",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "A:T(345,2): 6 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_3,R5a_1,R5b_1",
+          "actual_label": "A:T(345,2): 6 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_3,R5a_1,R5b_1",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "A:T(345,3): 2 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_4",
+          "actual_label": "A:T(345,3): 2 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_4",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "A:T(345,4): 4 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_5,R4_9",
+          "actual_label": "A:T(345,4): 4 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_5,R4_9",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "A:T(345,5): 2 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_8",
+          "actual_label": "A:T(345,5): 2 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_8",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "A:T(345,6): 6 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_1,R5a_1,R5b_1",
+          "actual_label": "A:T(345,6): 6 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_1,R5a_1,R5b_1",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "A:T(23,12): 5 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_3,R4_7,R6a_3",
+          "actual_label": "A:T(23,12): 5 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_3,R4_7,R6a_3",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "A:T(34,12): 6 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_0,R5a_2,R5b_2",
+          "actual_label": "A:T(34,12): 6 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_0,R5a_2,R5b_2",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "A:T(34,23): 5 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_4,R4_6,R6b_2",
+          "actual_label": "A:T(34,23): 5 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_4,R4_6,R6b_2",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "A:T(45,23): 6 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_3,R5a_1,R5b_1",
+          "actual_label": "A:T(45,23): 6 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_3,R5a_1,R5b_1",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "A:T(45,34): 5 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_5,R4_9,R6a_1",
+          "actual_label": "A:T(45,34): 5 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_5,R4_9,R6a_1",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "A:T(56,12): 6 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_8,R5a_1,R5b_1",
+          "actual_label": "A:T(56,12): 6 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_8,R5a_1,R5b_1",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "A:T(56,34): 6 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_1,R5a_1,R5b_1",
+          "actual_label": "A:T(56,34): 6 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_1,R5a_1,R5b_1",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "A:T(56,45): 5 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_10,R4_8,R6b_3",
+          "actual_label": "A:T(56,45): 5 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_10,R4_8,R6b_3",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "A:T(61,12): 5 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_0,R4_2,R6b_1",
+          "actual_label": "A:T(61,12): 5 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_0,R4_2,R6b_1",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "A:T(61,23): 6 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_4,R5a_1,R5b_1",
+          "actual_label": "A:T(61,23): 6 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_4,R5a_1,R5b_1",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "A:T(61,45): 6 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_5,R5a_2,R5b_2",
+          "actual_label": "A:T(61,45): 6 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_5,R5a_2,R5b_2",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "A:T(61,56): 5 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_1,R4_11,R6a_2",
+          "actual_label": "A:T(61,56): 5 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_1,R4_11,R6a_2",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "A:T(123,12): 10 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_2,R4_7",
+          "actual_label": "A:T(123,12): 10 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_2,R4_7",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "A:T(123,23): 10 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_3,R4_6",
+          "actual_label": "A:T(123,23): 10 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_3,R4_6",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "A:T(123,34): 14 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_0,R4_4,R4_6,R5a_2,R5b_2",
+          "actual_label": "A:T(123,34): 14 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_0,R4_4,R4_6,R5a_2,R5b_2",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "A:T(123,45): 18 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_0,R4_2,R4_3,R5a_1,R5b_1",
+          "actual_label": "A:T(123,45): 18 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_0,R4_2,R4_3,R5a_1,R5b_1",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "A:T(123,56): 12 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_4,R4_8,R5a_1,R5b_1",
+          "actual_label": "A:T(123,56): 12 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_4,R4_8,R5a_1,R5b_1",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "A:T(123,61): 14 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_0,R4_2,R4_4,R5a_1,R5b_1",
+          "actual_label": "A:T(123,61): 14 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_0,R4_2,R4_4,R5a_1,R5b_1",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "A:T(234,12): 25 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_0,R4_2,R4_3,R4_7,R4_8,R5a_1,R5a_2,R5b_1",
+          "actual_label": "A:T(234,12): 25 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_0,R4_2,R4_3,R4_7,R4_8,R5a_1,R5a_2,R5b_1",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "A:T(234,23): 12 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_4,R4_6,R4_7",
+          "actual_label": "A:T(234,23): 12 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_4,R4_6,R4_7",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "A:T(234,34): 12 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_4,R4_5,R4_6",
+          "actual_label": "A:T(234,34): 12 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_4,R4_5,R4_6",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "A:T(234,45): 14 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_3,R4_5,R4_9,R5a_1,R5b_1",
+          "actual_label": "A:T(234,45): 14 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_3,R4_5,R4_9,R5a_1,R5b_1",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "A:T(234,56): 12 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_1,R4_3,R5a_1,R5b_1",
+          "actual_label": "A:T(234,56): 12 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_1,R4_3,R5a_1,R5b_1",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "A:T(234,61): 17 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_4,R4_5,R4_9,R5a_1,R5b_1",
+          "actual_label": "A:T(234,61): 17 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_4,R4_5,R4_9,R5a_1,R5b_1",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "A:T(345,12): 18 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_0,R4_2,R4_3,R5a_1,R5b_1",
+          "actual_label": "A:T(345,12): 18 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_0,R4_2,R4_3,R5a_1,R5b_1",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "A:T(345,23): 20 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_3,R4_4,R4_6,R4_7,R5a_1,R5b_1",
+          "actual_label": "A:T(345,23): 20 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_3,R4_4,R4_6,R4_7,R5a_1,R5b_1",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "A:T(345,34): 10 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_4,R4_9",
+          "actual_label": "A:T(345,34): 10 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_4,R4_9",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "A:T(345,45): 10 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_5,R4_8",
+          "actual_label": "A:T(345,45): 10 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_5,R4_8",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "A:T(345,56): 21 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_1,R4_10,R4_11,R4_8,R5a_1,R5b_1",
+          "actual_label": "A:T(345,56): 21 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_1,R4_10,R4_11,R4_8,R5a_1,R5b_1",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "A:T(345,61): 18 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_0,R4_1,R4_2,R5a_1,R5b_1",
+          "actual_label": "A:T(345,61): 18 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_0,R4_1,R4_2,R5a_1,R5b_1",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "A:X(123,345): 58 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_0,R4_2,R4_4,R4_6,R4_7,R5a_1,R5a_2,R5b_2,R6a_3,R6b_1,R6b_2",
+          "actual_label": "A:X(123,345): 58 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_0,R4_2,R4_4,R4_6,R4_7,R5a_1,R5a_2,R5b_2,R6a_3,R6b_1,R6b_2",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "A:X(234,123): 41 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_3,R4_4,R4_6,R4_7,R6a_3,R6b_2",
+          "actual_label": "A:X(234,123): 41 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_3,R4_4,R4_6,R4_7,R6a_3,R6b_2",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "A:X(345,234): 49 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_11,R4_2,R4_4,R4_5,R4_6,R4_9,R6a_1,R6a_2,R6b_1,R6b_2",
+          "actual_label": "A:X(345,234): 49 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_11,R4_2,R4_4,R4_5,R4_6,R4_9,R6a_1,R6a_2,R6b_1,R6b_2",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "A:E123: 2 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R5a_3,R5b_3",
+          "actual_label": "A:E123: 2 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R5a_3,R5b_3",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "A:E234: 2 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R5a_2,R5b_2",
+          "actual_label": "A:E234: 2 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R5a_2,R5b_2",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "A:E345: 2 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R5a_1,R5b_1",
+          "actual_label": "A:E345: 2 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R5a_1,R5b_1",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "all 84 identities exact: {bool}",
+          "actual_label": "all 84 identities exact: {bool}",
+          "actual": [
+            true
+          ],
+          "expected": [
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "T(23,12): identity exact: {bool}",
+          "actual_label": "T(23,12): identity exact: {bool}",
+          "actual": [
+            true
+          ],
+          "expected": [
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "T(34,23): identity exact: {bool}",
+          "actual_label": "T(34,23): identity exact: {bool}",
+          "actual": [
+            true
+          ],
+          "expected": [
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "T(45,34): identity exact: {bool}",
+          "actual_label": "T(45,34): identity exact: {bool}",
+          "actual": [
+            true
+          ],
+          "expected": [
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "T(56,45): identity exact: {bool}",
+          "actual_label": "T(56,45): identity exact: {bool}",
+          "actual": [
+            true
+          ],
+          "expected": [
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "T(61,12): identity exact: {bool}",
+          "actual_label": "T(61,12): identity exact: {bool}",
+          "actual": [
+            true
+          ],
+          "expected": [
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "T(61,56): identity exact: {bool}",
+          "actual_label": "T(61,56): identity exact: {bool}",
+          "actual": [
+            true
+          ],
+          "expected": [
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "E123: identity exact: {bool}",
+          "actual_label": "E123: identity exact: {bool}",
+          "actual": [
+            true
+          ],
+          "expected": [
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "E234: identity exact: {bool}",
+          "actual_label": "E234: identity exact: {bool}",
+          "actual": [
+            true
+          ],
+          "expected": [
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "E345: identity exact: {bool}",
+          "actual_label": "E345: identity exact: {bool}",
+          "actual": [
+            true
+          ],
+          "expected": [
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "E123 = -eps^-2 (R5a_3 + q^(-1/2) R5b_3): {bool}",
+          "actual_label": "E123 = -eps^-2 (R5a_3 + q^(-1/2) R5b_3): {bool}",
+          "actual": [
+            true
+          ],
+          "expected": [
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "E234 = eps^-2 (R5a_2 + q^(1/2) R5b_2): {bool}",
+          "actual_label": "E234 = eps^-2 (R5a_2 + q^(1/2) R5b_2): {bool}",
+          "actual": [
+            true
+          ],
+          "expected": [
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "E345 = -eps^-2 (R5a_1 + q^(-1/2) R5b_1): {bool}",
+          "actual_label": "E345 = -eps^-2 (R5a_1 + q^(-1/2) R5b_1): {bool}",
+          "actual": [
+            true
+          ],
+          "expected": [
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "T_1 = [O23,O12]_{q^2} - [2] O1 O3 + theta O5: {bool}",
+          "actual_label": "T_1 = [O23,O12]_{q^2} - [2] O1 O3 + theta O5: {bool}",
+          "actual": [
+            true
+          ],
+          "expected": [
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "T_2 = [O34,O23]_{q^2} - [2] O2 O4 + theta O6: {bool}",
+          "actual_label": "T_2 = [O34,O23]_{q^2} - [2] O2 O4 + theta O6: {bool}",
+          "actual": [
+            true
+          ],
+          "expected": [
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "T_3 = [O45,O34]_{q^2} - [2] O3 O5 + theta O1: {bool}",
+          "actual_label": "T_3 = [O45,O34]_{q^2} - [2] O3 O5 + theta O1: {bool}",
+          "actual": [
+            true
+          ],
+          "expected": [
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "T_4 = [O56,O45]_{q^2} - [2] O4 O6 + theta O2: {bool}",
+          "actual_label": "T_4 = [O56,O45]_{q^2} - [2] O4 O6 + theta O2: {bool}",
+          "actual": [
+            true
+          ],
+          "expected": [
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "T_5 = [O61,O56]_{q^2} - [2] O5 O1 + theta O3: {bool}",
+          "actual_label": "T_5 = [O61,O56]_{q^2} - [2] O5 O1 + theta O3: {bool}",
+          "actual": [
+            true
+          ],
+          "expected": [
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "T_6 = [O12,O61]_{q^2} - [2] O6 O2 + theta O4 = -T(61,12): {bool}",
+          "actual_label": "T_6 = [O12,O61]_{q^2} - [2] O6 O2 + theta O4 = -T(61,12): {bool}",
+          "actual": [
+            true
+          ],
+          "expected": [
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "R5b_1 = (eps^2 theta)^-1 (R6b_2 a1 x3 - x3 a1 R6b_2 + R6a_3 x1 a2 - a2 x1 R6a_3): {bool}",
+          "actual_label": "R5b_1 = (eps^2 theta)^-1 (R6b_2 a1 x3 - x3 a1 R6b_2 + R6a_3 x1 a2 - a2 x1 R6a_3): {bool}",
+          "actual": [
+            true
+          ],
+          "expected": [
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "R7_0 = Omega_{1,13} - Omega_{2,23} (twelve terms, R4 and R6a): {bool}",
+          "actual_label": "R7_0 = Omega_{1,13} - Omega_{2,23} (twelve terms, R4 and R6a): {bool}",
+          "actual": [
+            true
+          ],
+          "expected": [
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "control (deliberate negative): T_1 with the correction terms in the order of T_2: {bool}",
+          "actual_label": "control (deliberate negative): T_1 with the correction terms in the order of T_2: {bool}",
+          "actual": [
+            false
+          ],
+          "expected": [
+            false
+          ],
+          "passed": true
+        },
+        {
+          "label": "control (deliberate negative): R5b_1 without its last term: {bool}",
+          "actual_label": "control (deliberate negative): R5b_1 without its last term: {bool}",
+          "actual": [
+            false
+          ],
+          "expected": [
+            false
+          ],
+          "passed": true
+        },
+        {
+          "label": "k=1: R5a(j,i) = R5a + [2] R5b: {bool}; R5b(j,i) = -R5b: {bool}; R6a(j,i) = R6a + [R5b, x_k]: {bool}; R6b(j,i) = R6b - [R5b, a_k]: {bool}",
+          "actual_label": "k=1: R5a(j,i) = R5a + [2] R5b: {bool}; R5b(j,i) = -R5b: {bool}; R6a(j,i) = R6a + [R5b, x_k]: {bool}; R6b(j,i) = R6b - [R5b, a_k]: {bool}",
+          "actual": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "k=2: R5a(j,i) = R5a + [2] R5b: {bool}; R5b(j,i) = -R5b: {bool}; R6a(j,i) = R6a + [R5b, x_k]: {bool}; R6b(j,i) = R6b - [R5b, a_k]: {bool}",
+          "actual_label": "k=2: R5a(j,i) = R5a + [2] R5b: {bool}; R5b(j,i) = -R5b: {bool}; R6a(j,i) = R6a + [R5b, x_k]: {bool}; R6b(j,i) = R6b - [R5b, a_k]: {bool}",
+          "actual": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "k=3: R5a(j,i) = R5a + [2] R5b: {bool}; R5b(j,i) = -R5b: {bool}; R6a(j,i) = R6a + [R5b, x_k]: {bool}; R6b(j,i) = R6b - [R5b, a_k]: {bool}",
+          "actual_label": "k=3: R5a(j,i) = R5a + [2] R5b: {bool}; R5b(j,i) = -R5b: {bool}; R6a(j,i) = R6a + [R5b, x_k]: {bool}; R6b(j,i) = R6b - [R5b, a_k]: {bool}",
+          "actual": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "indices 2<->3: R8 fixed: {bool}; S_0 goes to S_1; R4 to R4: {bool}; R7 to +-R7: {bool}; R5, R6 to R5, R6 with i<j or with i>j: {bool}",
+          "actual_label": "indices 2<->3: R8 fixed: {bool}; S_0 goes to S_1; R4 to R4: {bool}; R7 to +-R7: {bool}; R5, R6 to R5, R6 with i<j or with i>j: {bool}",
+          "actual": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "label": "indices 1->2->3->1: R8 fixed: {bool}; S_0 goes to S_2; R4 to R4: {bool}; R7 to +-R7: {bool}; R5, R6 to R5, R6 with i<j or with i>j: {bool}",
+          "actual_label": "indices 1->2->3->1: R8 fixed: {bool}; S_0 goes to S_2; R4 to R4: {bool}; R7 to +-R7: {bool}; R5, R6 to R5, R6 with i<j or with i>j: {bool}",
+          "actual": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "passed": true
+        }
+      ],
+      "terminal_done": true,
+      "valid_result": true
+    },
+    {
+      "name": "certificates-R8",
+      "status": "failed",
+      "started_utc": "2026-10-26T17:18:33.229731+00:00",
+      "script": "code/certificates.wl",
+      "sha256": "18b8f8b80254a625665671fb36deafaf5413ae3c3f8789347d0e9c1321ec050d",
+      "reference_log": "data/certificates_R8_out.txt",
+      "reference_sha256": "1d638fcafddda44e3b10fc812e7d28bff5770ab0d5a0ff1b2d9704a73bb29182",
+      "part": "R8",
+      "certificate_output": "data/theorem-4-8-20261027/baseline/certificates_R8.m",
+      "applied_cores": 2,
+      "pid": 4528,
+      "resource_failure": "wall_time_limit",
+      "exit_code": 258,
+      "peak_process_memory_bytes": 362991616,
+      "peak_job_memory_bytes": 369537024,
+      "ended_utc": "2026-10-26T17:23:33.248017+00:00",
+      "elapsed_seconds": 300.018,
+      "has_engine_errors": false,
+      "expected_boolean_counts": {
+        "true": 4,
+        "false": 0,
+        "lines": 3
+      },
+      "actual_boolean_counts": {
+        "true": 0,
+        "false": 0,
+        "lines": 0
+      },
+      "checks": [
+        {
+          "label": "R8: 221 terms, identity exact: {bool}; coefficients agree with the mod-p search: {bool}; relations used: R4_0,R4_1,R4_10,R4_11,R4_2,R4_3,R4_4,R4_5,R4_6,R4_7,R4_8,R4_9,R5a_1,R5a_2,R5b_1,R6a_1,R6a_2,R6a_3,R6b_1,R6b_2,R7_0,R7_1,R7_2,S_0",
+          "actual_label": null,
+          "actual": null,
+          "expected": [
+            true,
+            true
+          ],
+          "passed": false
+        },
+        {
+          "label": "term {} S_0 {}: coefficient (12*(-1 + p)^2*(1 + p)^2*(1 + p^2)^2)/(p^2*(1 + p^4)); equals 12 eps^2/[2]: {bool}",
+          "actual_label": null,
+          "actual": null,
+          "expected": [
+            true
+          ],
+          "passed": false
+        },
+        {
+          "label": "all 1 identities exact: {bool}",
+          "actual_label": null,
+          "actual": null,
+          "expected": [
+            true
+          ],
+          "passed": false
+        }
+      ],
+      "terminal_done": false,
+      "valid_result": false
+    }
+  ],
+  "certificate_artifacts": [
+    {
+      "name": "small",
+      "file": "data/theorem-4-8-20261027/baseline/certificates_small.m",
+      "sha256": "518d8f091f7a40e728453e9ced221b6f0efc5ef59db0088b14976f1f6305950a",
+      "reference": "data/certificates_small.m",
+      "reference_sha256": "518d8f091f7a40e728453e9ced221b6f0efc5ef59db0088b14976f1f6305950a",
+      "normalized_text_matches_reference": true
+    }
+  ],
+  "error": "certificates-R8 did not pass. Subsequent jobs were not started",
+  "ended_utc": "2026-10-26T17:23:33.249529+00:00"
+}

@@ -1,0 +1,27 @@
+# p=268435399  hand cases for closure.cpp, same format as closure_export.sing (label|coefficient|letters).
+# The runs on them are listed in the header of closure.cpp, their log is data/conjecture/rewrites-20261027/closure_hand_cases.log.
+# Case A, letters 1,3 (OA1 = x, OA2 = y commute): f1 = xy - x, f2 = xy - y. The ideal is (x - y, x^2 - x).
+# x - y = f2 - f1 lies in V at DB 2. x^2 - x lies in the ideal, but not in V at DB 2 = span{f1, f2}: the closure gets it at DB 2
+# from y - x (degree 1 < DB) times x. At DB 3 it already lies in V: x^2 - x = x f2 - x f1 + f1.
+# x^2 - 1 is not in the ideal (the point x = y = 0).
+hA_f1|1|1,3
+hA_f1|-1|1
+hA_f2|1|1,3
+hA_f2|-1|3
+hA_xmy|1|1
+hA_xmy|-1|3
+hA_x2mx|1|1,1
+hA_x2mx|-1|1
+hA_x2m1_plus1|1|1,1
+hA_x2m1_plus1|-1|
+# Case B, letters 1,2 (A, B do not commute): the Weyl relation f = AB - BA - 1.
+# A^2B - BA^2 - 2A = A f + f A lies in V at DB 3, not at DB 2. A^2B - BA^2 - A equals A in the Weyl algebra, not 0. 1 is not in.
+hB_f|1|1,2
+hB_f|-1|2,1
+hB_f|-1|
+hB_t|1|1,1,2
+hB_t|-1|2,1,1
+hB_t|-2|1
+hB_t_plus1|1|1,1,2
+hB_t_plus1|-1|2,1,1
+hB_t_plus1|-1|1

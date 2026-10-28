@@ -1,0 +1,93 @@
+=== full run, six letters, DB 9, (iv)
+command: scratch/closure scratch/closure_rels.txt 123456 9 R4,iv R6a_1,R7Om_2
+closure.cpp: p = 268435399, letters 123456 (hexagon indices, O_1..O_6 = OA1,OB12,OA2,OB23,OA3,OB13), DB = 9
+traces of length <= DB: 444015 (by length: 1 6 27 110 429 1638 6187 23238 87021 325358), 0.934355 s
+generators (the commutations (i) built in): R4_1 R4_2 R4_3 R4_4 R4_5 R4_6 R4_7 R4_8 R4_9 R4_10 R4_11 R4_12 iv
+sign grading: the parity vectors inside the generators span a subgroup of order 2 of (Z/2)^6 [101010]
+hash of the generator polynomials: c2804b3199519b28
+  rows 200000, products 549395, entries 983968, 1.15359 s, data 40.7548 MB, peak 34.2539 MB
+closed: no row of degree < DB is left to multiply, 1116528 products
+dim W = 382708 (by degree: 0 0 0 12 114 720 3697 16885 71616 289664), traces not leading: 61307 (by length: 1 6 27 98 315 918 2490 6353 15405 35694)
+entries 2282216, 1.68151 s, data 44.0048 MB, peak 49.168 MB
+1: does not reduce, leading trace empty  [must not reduce: 1]
+R6a_1: does not reduce, leading trace 4543
+R7Om_2: does not reduce, leading trace 5454
+tags as expected: 1 of 1
+total 1.68157 s, peak 49.168 MB
+exit 0
+=== interrupted after 1.2 s (timeout), checkpoint every 0.2 s
+command: scratch/closure scratch/closure_rels.txt 123456 9 R4,iv R6a_1,R7Om_2 --ckpt scratch/closure_ck.ckpt --ckpt-every 0.2 --every 0.2
+closure.cpp: p = 268435399, letters 123456 (hexagon indices, O_1..O_6 = OA1,OB12,OA2,OB23,OA3,OB13), DB = 9
+traces of length <= DB: 444015 (by length: 1 6 27 110 429 1638 6187 23238 87021 325358), 0.936582 s
+generators (the commutations (i) built in): R4_1 R4_2 R4_3 R4_4 R4_5 R4_6 R4_7 R4_8 R4_9 R4_10 R4_11 R4_12 iv
+sign grading: the parity vectors inside the generators span a subgroup of order 2 of (Z/2)^6 [101010]
+hash of the generator polynomials: c2804b3199519b28
+  1.13954 s: rows 187117, products 512280, entries 910553, multiplying degree 8, rows of degree < DB left 50314, data 40.7548 MB, peak 34.1953 MB
+  checkpoint scratch/closure_ck.ckpt at rows 187117
+  rows 200000, products 549395, entries 983968, 1.17253 s, data 40.7548 MB, peak 34.1953 MB
+exit 124 (124 = stopped by timeout)
+=== resumed
+command: scratch/closure scratch/closure_rels.txt 123456 9 R4,iv R6a_1,R7Om_2 --resume scratch/closure_ck.ckpt
+closure.cpp: p = 268435399, letters 123456 (hexagon indices, O_1..O_6 = OA1,OB12,OA2,OB23,OA3,OB13), DB = 9
+traces of length <= DB: 444015 (by length: 1 6 27 110 429 1638 6187 23238 87021 325358), 0.824075 s
+generators (the commutations (i) built in): R4_1 R4_2 R4_3 R4_4 R4_5 R4_6 R4_7 R4_8 R4_9 R4_10 R4_11 R4_12 iv
+sign grading: the parity vectors inside the generators span a subgroup of order 2 of (Z/2)^6 [101010]
+hash of the generator polynomials: c2804b3199519b28
+resumed from scratch/closure_ck.ckpt, rows 187117
+  rows 200000, products 37115, entries 983968, 0.876507 s, data 40.7548 MB, peak 36.5586 MB
+closed: no row of degree < DB is left to multiply, 604248 products
+dim W = 382708 (by degree: 0 0 0 12 114 720 3697 16885 71616 289664), traces not leading: 61307 (by length: 1 6 27 98 315 918 2490 6353 15405 35694)
+entries 2282216, 1.46304 s, data 44.0048 MB, peak 49.3945 MB
+1: does not reduce, leading trace empty  [must not reduce: 1]
+R6a_1: does not reduce, leading trace 4543
+R7Om_2: does not reduce, leading trace 5454
+tags as expected: 1 of 1
+total 1.46309 s, peak 49.3945 MB
+exit 0
+=== resume with other generators must be refused
+command: scratch/closure scratch/closure_rels.txt 123456 9 R4,iii R6b_1 --resume scratch/closure_ck.ckpt
+closure.cpp: p = 268435399, letters 123456 (hexagon indices, O_1..O_6 = OA1,OB12,OA2,OB23,OA3,OB13), DB = 9
+traces of length <= DB: 444015 (by length: 1 6 27 110 429 1638 6187 23238 87021 325358), 0.922178 s
+generators (the commutations (i) built in): R4_1 R4_2 R4_3 R4_4 R4_5 R4_6 R4_7 R4_8 R4_9 R4_10 R4_11 R4_12 iii
+sign grading: the parity vectors inside the generators span a subgroup of order 2 of (Z/2)^6 [010101]
+hash of the generator polynomials: d976110ee8408049
+the checkpoint scratch/closure_ck.ckpt belongs to another run
+exit 2
+=== resume with a relations file with the same first line but one coefficient of iv changed (sed on the line iv|...|5,5,1,6,1,6) must be refused
+216c216
+< iv|-18031352|5,5,1,6,1,6
+---
+> iv|7|5,5,1,6,1,6
+command: scratch/closure scratch/closure_rels_edited.txt 123456 9 R4,iv R6a_1 --resume scratch/closure_ck.ckpt
+closure.cpp: p = 268435399, letters 123456 (hexagon indices, O_1..O_6 = OA1,OB12,OA2,OB23,OA3,OB13), DB = 9
+traces of length <= DB: 444015 (by length: 1 6 27 110 429 1638 6187 23238 87021 325358), 0.878716 s
+generators (the commutations (i) built in): R4_1 R4_2 R4_3 R4_4 R4_5 R4_6 R4_7 R4_8 R4_9 R4_10 R4_11 R4_12 iv
+sign grading: the parity vectors inside the generators span a subgroup of order 2 of (Z/2)^6 [101010]
+hash of the generator polynomials: 7672f12b93d5583a
+the checkpoint scratch/closure_ck.ckpt belongs to another run
+exit 2
+=== resume from the first half of the checkpoint file (cut off) must be refused
+command: scratch/closure scratch/closure_rels.txt 123456 9 R4,iv R6a_1,R7Om_2 --resume scratch/closure_ck_cut.ckpt
+closure.cpp: p = 268435399, letters 123456 (hexagon indices, O_1..O_6 = OA1,OB12,OA2,OB23,OA3,OB13), DB = 9
+traces of length <= DB: 444015 (by length: 1 6 27 110 429 1638 6187 23238 87021 325358), 0.996324 s
+generators (the commutations (i) built in): R4_1 R4_2 R4_3 R4_4 R4_5 R4_6 R4_7 R4_8 R4_9 R4_10 R4_11 R4_12 iv
+sign grading: the parity vectors inside the generators span a subgroup of order 2 of (Z/2)^6 [101010]
+hash of the generator polynomials: c2804b3199519b28
+the checkpoint scratch/closure_ck_cut.ckpt is damaged or cut off: a row is incomplete
+exit 2
+=== a checkpoint that cannot be written (a folder in the place of its .tmp file): the run says so and goes on
+command: scratch/closure scratch/closure_rels.txt 12356 8 R4,iv ivp --ckpt scratch/closure_ck2.ckpt
+closure.cpp: p = 268435399, letters 12356 (hexagon indices, O_1..O_6 = OA1,OB12,OA2,OB23,OA3,OB13), DB = 8
+traces of length <= DB: 36386 (by length: 1 5 19 66 221 728 2380 7753 25213), 0.0527451 s
+generators (the commutations (i) built in): R4_1 R4_2 R4_3 R4_4 R4_7 R4_8 R4_11 R4_12 iv
+sign grading: the parity vectors inside the generators span a subgroup of order 2 of (Z/2)^6 [101010]
+hash of the generator polynomials: a0f8539bfcd5ecb2
+closed: no row of degree < DB is left to multiply, 78140 products
+  writing the checkpoint scratch/closure_ck2.ckpt.tmp failed (disk full?): the previous checkpoint is kept
+dim W = 29260 (by degree: 0 0 0 8 64 344 1507 5891 21446), traces not leading: 7126 (by length: 1 5 19 58 157 384 873 1862 3767)
+entries 152631, 0.0845782 s, data 32.8574 MB, peak 7.09375 MB
+1: does not reduce, leading trace empty  [must not reduce: 1]
+ivp: longer than DB
+tags as expected: 1 of 1
+total 0.0846255 s, peak 7.09375 MB
+exit 0

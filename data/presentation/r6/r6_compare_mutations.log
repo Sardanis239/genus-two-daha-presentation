@@ -1,0 +1,74 @@
+r6_compare.sing on altered copies of code/presentation/r6.sing, each with one change, run as
+  R6=<altered copy> Singular -q code/presentation/r6_compare.sing
+in a cloud session (Singular 4.3.2) on 28.10.2026. For each copy: the change, the lines that differ from the run on r6.sing
+(check lines that print 0 and lines starting with "?"), and the last two lines. Every copy must end in 0.
+
+== M1_zhed2_sign: the sign of the last term of r6Zhed2, the second Zhedanov relation of both spheres
+   old: - r6b2*th*r6u*r6v); }
+   new: + r6b2*th*r6u*r6v); }
+   sphere S_12, second relation of r6Run = (iii') of opcheck_export.sing: 0
+   dual sphere, second relation of r6Run = (iv') of opcheck_export.sing: 0
+   lines run: 22 of 22
+   the relations of r6.sing are those of stepf_rels.sing and opcheck_export.sing, all checks 1 and all controls 0: 0
+
+== M2_R6b_2_args: two arguments of the target R6b_2 exchanged
+   old: r6rel = r6B(b12, b23, b13, a2);
+   new: r6rel = r6B(b23, b12, b13, a2);
+   R6b_2 of r6Run = R6b_2 of stepf_rels.sing: 0
+   lines run: 22 of 22
+   the relations of r6.sing are those of stepf_rels.sing and opcheck_export.sing, all checks 1 and all controls 0: 0
+
+== M3_R4_last_term: the linear term of r6R4 with the wrong letter
+   old: + (Q^2 - 1/Q^2)^2*r6b); }
+   new: + (Q^2 - 1/Q^2)^2*r6a); }
+   r6R4 = sfR4 for the 12 ordered intersecting pairs, which are the 12 elements of sfR4all, and the 9 commutators are those of sfR123: 0
+   lines run: 22 of 22
+   the relations of r6.sing are those of stepf_rels.sing and opcheck_export.sing, all checks 1 and all controls 0: 0
+
+== M4_dual_u_v_swapped: OA1 and OA2 exchanged in the first relation of the dual sphere (equal modulo (i), not as polynomials)
+   old: r6z1 = r6Zhed1(r6L, a3, a1, a2);
+   new: r6z1 = r6Zhed1(r6L, a3, a2, a1);
+   dual sphere, first relation of r6Run = (iv) of opcheck_export.sing: 0
+   lines run: 22 of 22
+   the relations of r6.sing are those of stepf_rels.sing and opcheck_export.sing, all checks 1 and all controls 0: 0
+
+== M5_target_R6a_3_removed: the target R6a_3 renamed, so that it is not found
+   old: if (r6t == "R6a_3")
+   new: if (r6t == "R6a_3x")
+   ? r6.sing has no target R6a_3
+   ? start position 0 out of range
+   ? error occurred in or before ::rcExpr line 1: ` int rcp = find(rcs, rckey, rcfrom);`
+   ? expected int-expression. type 'help int;'
+   ? leaving ::rcExpr (0)
+   ? `def` == `polyBucket` failed
+   ? error occurred in or before code/presentation/r6_compare.sing line 136: `n(Aj*Xk*Ai*Xk - sfb2*Xk*Ai*Aj*Xk + Xk*Ai*Xk*Aj + sfs^2*(sfb2*Ai*Aj - th*Ak)); `
+   ? `def` == `polyBucket` failed
+   ? error occurred in or before code/presentation/r6_compare.sing line 138: `n(Xj*Ak*Xi*Ak - sfb2*Ak*Xi*Xj*Ak + Ak*Xi*Ak*Xj + sfs^2*(sfb2*Xi*Xj - th*Xk)); `
+   lines run: 18 of 22
+   the relations of r6.sing are those of stepf_rels.sing and opcheck_export.sing, all checks 1 and all controls 0: 0
+
+== M6_casimir_c2: the last term of the Casimir r6Om changed
+   old: + Q^2*r6c*r6c); }
+   new: + Q^2*r6c*r6b); }
+   r6Om(OA1,OB13) = sfOmega(OA1,OB13): 0
+   L of r6Run = L of opcheck_export.sing: 0
+   sphere S_12, first relation of r6Run = (iii) of opcheck_export.sing: 0
+   sphere S_12, second relation of r6Run = (iii') of opcheck_export.sing: 0
+   dual sphere, first relation of r6Run = (iv) of opcheck_export.sing: 0
+   dual sphere, second relation of r6Run = (iv') of opcheck_export.sing: 0
+   S_12 of stepf_rels.sing = (q^(1/2)-q^(-1/2))^2 (first relation of the sphere of r6Run) modulo (i): 0
+   r6Om(OA2,OB23) = sfOmega(OA2,OB23): 0
+   lines run: 22 of 22
+   the relations of r6.sing are those of stepf_rels.sing and opcheck_export.sing, all checks 1 and all controls 0: 0
+
+== M7_L_constant: the constant of L in r6Run changed by 1
+   old: poly r6L = r6Om(a1, b13) - (Q^2 + 1/Q^2);
+   new: poly r6L = r6Om(a1, b13) - (Q^2 + 1/Q^2) + 1;
+   L of r6Run = L of opcheck_export.sing: 0
+   sphere S_12, first relation of r6Run = (iii) of opcheck_export.sing: 0
+   sphere S_12, second relation of r6Run = (iii') of opcheck_export.sing: 0
+   dual sphere, first relation of r6Run = (iv) of opcheck_export.sing: 0
+   dual sphere, second relation of r6Run = (iv') of opcheck_export.sing: 0
+   S_12 of stepf_rels.sing = (q^(1/2)-q^(-1/2))^2 (first relation of the sphere of r6Run) modulo (i): 0
+   lines run: 22 of 22
+   the relations of r6.sing are those of stepf_rels.sing and opcheck_export.sing, all checks 1 and all controls 0: 0

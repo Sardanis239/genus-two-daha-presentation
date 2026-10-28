@@ -1,0 +1,144 @@
+// closure_export.sing: writes, modulo a prime p at one point (q^(1/4), theta) = (QV, TV), the relations that closure.cpp needs
+// for Conjecture rem:r6check and Remark rem:firstonly of notes/glued-daha.tex (Part IV, section sec:conj), as text.
+//
+// WHAT IT WRITES. A first comment line "# p=... Q=... th=..." from which closure.cpp takes the prime, then one line per term,
+// as code/presentation/stepf_export.sing does:
+//   label|coefficient|letters
+// letters = the hexagon indices 1..6 of the word, separated by commas (O_1..O_6 = OA1, OB12, OA2, OB23, OA3, OB13), empty for
+// the constant term. The coefficient is the number modulo p as Singular prints it (it may be negative).
+//
+// WHERE THE RELATIONS COME FROM. Nothing is typed in again here: R4, R6a_k, R6b_k, R7 (Om form), S_12 and Omega are the procs
+// of code/presentation/stepf_rels.sing (the transcription of sssec:rels checked by stepf_compare.py). The four Zhedanov
+// relations of ssec:piecelist are built as in code/conjecture/firstonly.sing and code/conjecture/ghost.sing:
+//   (iii)  = zhed1(L, OB12, OB13, OB23),  (iii') = zhed2(L, OB12, OB13, OB23),
+//   (iv)   = zhed1(L, OA3, OA1, OA2) = D^(1)_12,  (iv') = zhed2(L, OA3, OA1, OA2) = E^(1)_12,   L = Omega(OA1, OB13) - [2],
+//   zhed1(L,chi,u,v) = [chi,[chi,L]_{q^2}]_{q^-2} + [2]^2 L + theta u v chi - [2](u^2 + v^2 + theta^2 - 4),
+//   zhed2(L,chi,u,v) = [L,[L,chi]_{q^2}]_{q^-2} + [2]^2 chi + theta u v L - [2] theta u v,
+// with [X,Y]_{q^j} = sfQc(X,Y,j), as in those scripts and in the note.
+//
+// LABELS WRITTEN.
+//   R4_1..R4_12        the cubic relations (ii) of the six tori (sfR4all)
+//   iii, iiip, iv, ivp the Zhedanov relations (iii), (iii'), (iv) = D, (iv') = E
+//   iv_sigma           sigma(iv) = zhed1(Omega(OA2, OB23) - [2], OA3, OA2, OA1), sigma the transposition 1 <-> 2 of the indices
+//                      (the hexagon reflection m -> 4 - m: OA1 <-> OA2, OB13 <-> OB23, OB12 and OA3 fixed). Up to (i) it is the
+//                      first relation of Theorem thm:dual for {1,2} with the torus of OA2. It serves as a generator on the
+//                      letters 12345 (closure.cpp, header): it lies in the ideal of (i), (ii), (iv), and R7_13 and its Om form
+//                      R7Om_2 need it, since the letters of (iv) and of R7_13 together are all six
+//   S12                S_12 of sssec:rels, and S12_minus_h2iii = S_12 - (q^(1/2)-q^(-1/2))^2 (iii), which is 0 modulo (i) (a check
+//                      of the trace normal form: it must reduce to 0 with no generators at all, while S12 must not)
+//   R6a_k, R6b_k       k = 1, 2, 3 (sfRk)
+//   R7Om_k             R7 in the Om form of step (f) (sfRk(5, k)): R7Om_1, R7Om_2, R7Om_3 belong to the pairs {2,3}, {1,3}, {1,2}
+//   R7_12, R7_13, R7_23  R7 in the form of sssec:rels and of the Status paragraph of Conjecture rem:r6check,
+//                      R7_ij = Omega(OA_i, OB_ik) - Omega(OA_j, OB_jk), k the third index
+//   controls that must not reduce (closure.cpp treats every label containing "plus1" or "thpert" as one):
+//     R6a_k_plus1, R6b_k_plus1         the relation + 1
+//     X_topplus1, X_d2plus1            for X = R6a_k, R6b_k, R7Om_k, R7_ij, ivp, iiip: the coefficient of one word of top degree
+//                                      (the leading word) raised by 1, and for R6a_k, R6b_k, R7Om_k also that of one word of
+//                                      degree 2. A single changed term, so these do not follow from the constant 1 not
+//                                      reducing, unlike the "+1" controls
+//     R6a_k_thpert, R6b_k_thpert       theta -> theta+1
+//     iv_thpert, iii_thpert            the generator with theta -> theta+1
+//   torus12_cas_comm   [OA1, Omega(OA1,OB12)]: the Casimir of the torus <OA1,OB12> is central (Proposition prop:torus(c)), so it
+//                      lies in the ideal of R4(OA1,OB12), R4(OB12,OA1). Control torus12_comm = [OA1, OB12] must not.
+// Labels contain none of the characters ~ , ! = that closure.cpp uses on its command line.
+//
+// WHY THE OUTPUT CAN BE TRUSTED. closure_firstonly_export.sing writes D, E, R6a_2 and the generators of T_5 from the text of
+// code/conjecture/firstonly_modp.sing, and closure.cpp finds iv - D, ivp - E, R6a_2 - R6a_2 equal to 0 modulo (i), while
+// iv - E, R6a_2 - D, ivp - D are not (closure_crosscheck_firstonly.log). S12_minus_h2iii above checks (iii) against S_12. The
+// script also prints three checks of sigma, each must end in 1: iv_sigma equals sigma applied letter by letter to (iv), and
+// sigma maps R7Om_1 to R7Om_2 and R7_23 to R7_13 exactly.
+//
+// RUN from the repository root (it reads code/presentation/stepf_rels.sing, RELS overrides that path). Windows cmd, each line
+// followed by Enter (P, QV, TV may be left unset: the defaults are those of firstonly_modp.sing):
+//   set OUT=scratch/closure_rels.txt
+//   Singular.cmd -q code/conjecture/closure_export.sing
+// For the second prime:
+//   set P=2147483629
+//   set QV=1234577
+//   set TV=98765431
+//   set OUT=scratch/closure_rels_p2147483629.txt
+//   Singular.cmd -q code/conjecture/closure_export.sing
+// Linux: P=268435399 QV=123457 TV=987651 OUT=scratch/closure_rels.txt Singular -q code/conjecture/closure_export.sing
+// Variables: P the prime (default 268435399, below 2^31), QV = q^(1/4), TV = theta (defaults 123457, 987651, the point of
+// code/conjecture/firstonly_modp.sing), OUT the output file (default scratch/closure_rels.txt, the folder scratch must exist).
+// Expected output, under 1 s:
+//   sigma(iv) = iv_sigma, sigma(R7Om_1) = R7Om_2, sigma(R7_23) = R7_13: 1 1 1
+//   written scratch/closure_rels.txt lines 1055
+// Singular pitfalls kept: proc names carry the prefix cl (no clash with stepf_rels.sing or built-ins), powers are bracketed
+// before a division, no "continue" in for loops (it skips the increment).
+LIB "freegb.lib";
+string clEnv = system("getenv", "P"); string clPV = "268435399"; if (clEnv != "") { clPV = clEnv; }
+clEnv = system("getenv", "QV"); string clQV = "123457"; if (clEnv != "") { clQV = clEnv; }
+clEnv = system("getenv", "TV"); string clTV = "987651"; if (clEnv != "") { clTV = clEnv; }
+clEnv = system("getenv", "OUT"); string clOUT = "scratch/closure_rels.txt"; if (clEnv != "") { clOUT = clEnv; }
+clEnv = system("getenv", "RELS"); string clRELS = "code/presentation/stepf_rels.sing"; if (clEnv != "") { clRELS = clEnv; }
+execute("ring r0 = " + clPV + ",(o1,o2,o3,o4,o5,o6,h),dp;");
+def R = freeAlgebra(r0, 10);
+setring R;
+execute("number Q = " + clQV + ";"); execute("number th = " + clTV + ";");
+execute(read(clRELS));
+
+proc clZhed1(poly clL, poly clchi, poly clu, poly clv) { number clb2 = Q^2 + 1/Q^2;
+  return(sfQc(clchi, sfQc(clchi, clL, 2), -2) + clb2^2*clL + th*clu*clv*clchi - clb2*(clu*clu + clv*clv + th^2 - 4)); }
+proc clZhed2(poly clL, poly clchi, poly clu, poly clv) { number clb2 = Q^2 + 1/Q^2;
+  return(sfQc(clL, sfQc(clL, clchi, 2), -2) + clb2^2*clchi + th*clu*clv*clL - clb2*th*clu*clv); }
+// L = Omega(OA1, OB13) - [2]
+proc clL() { return(sfOmega(var(1), var(6)) - (Q^2 + 1/Q^2)); }
+proc clIII() { return(clZhed1(clL(), var(2), var(6), var(4))); }
+proc clIIIp() { return(clZhed2(clL(), var(2), var(6), var(4))); }
+proc clIV() { return(clZhed1(clL(), var(5), var(1), var(3))); }
+proc clIVp() { return(clZhed2(clL(), var(5), var(1), var(3))); }
+// sigma(iv): L -> Omega(OA2, OB23) - [2], OA1 <-> OA2
+proc clIVsigma() { return(clZhed1(sfOmega(var(3), var(4)) - (Q^2 + 1/Q^2), var(5), var(3), var(1))); }
+// R7_ij = Omega(OA_i, OB_ik) - Omega(OA_j, OB_jk), k the third index (sfX(j) = OB_ik, sfX(i) = OB_jk)
+proc clR7(int cli, int clj) { return(sfOmega(sfA(cli), sfX(clj)) - sfOmega(sfA(clj), sfX(cli))); }
+
+// sigma applied letter by letter: hexagon index m -> 4 - m modulo 6 (1 <-> 3, 4 <-> 6, 2 and 5 fixed)
+proc clSigma(poly clf) { poly clg; int cli; int clj; intvec clw; intvec clm = 3, 2, 1, 6, 5, 4;
+  for (cli = 1; cli <= size(clf); cli++) { clw = sfLetters(clf[cli]);
+    if (clw[1] != 0) { for (clj = 1; clj <= size(clw); clj++) { if (clw[clj] <= 6) { clw[clj] = clm[clw[clj]]; } } }
+    clg = clg + leadcoef(clf[cli])*sfWord(clw); }
+  return(clg); }
+"sigma(iv) = iv_sigma, sigma(R7Om_1) = R7Om_2, sigma(R7_23) = R7_13:", clSigma(clIV()) - clIVsigma() == 0,
+  clSigma(sfRk(5, 1)) - sfRk(5, 2) == 0, clSigma(clR7(2, 3)) - clR7(1, 3) == 0;
+
+// the lines of one polynomial, as in stepf_export.sing
+proc clLines(poly clf, string cllab) { string clo; int cli; int clj; intvec clw; string clws;
+  for (cli = 1; cli <= size(clf); cli++) { clw = sfLetters(clf[cli]); clws = "";
+    if (clw[1] != 0) { for (clj = 1; clj <= size(clw); clj++) { if (clj > 1) { clws = clws + ","; } clws = clws + string(clw[clj]); } }
+    clo = clo + cllab + "|" + string(leadcoef(clf[cli])) + "|" + clws + newline; }
+  return(clo); }
+// single-term controls: the leading word (top degree) with its coefficient raised by 1, and the first word of degree 2
+proc clTop(poly clf) { return(clf + leadmonom(clf)); }
+proc clDeg2(poly clf) { int cli;
+  for (cli = 1; cli <= size(clf); cli++) { if (deg(clf[cli]) == 2) { return(clf + leadmonom(clf[cli])); } }
+  "? no term of degree 2"; return(clf); }
+proc clControls(poly clf, string cllab, int cld2) { string clo = clLines(clTop(clf), cllab + "_topplus1");
+  if (cld2) { clo = clo + clLines(clDeg2(clf), cllab + "_d2plus1"); }
+  return(clo); }
+
+string all = "# p=" + clPV + " Q=" + clQV + " th=" + clTV + newline;
+int k; int i; int j; ideal I;
+I = sfR4all(); for (k = 1; k <= size(I); k++) { all = all + clLines(I[k], "R4_" + string(k)); }
+all = all + clLines(clIII(), "iii") + clLines(clIIIp(), "iiip") + clLines(clIV(), "iv") + clLines(clIVp(), "ivp");
+all = all + clLines(clIVsigma(), "iv_sigma");
+all = all + clLines(sfS12(), "S12") + clLines(sfS12() - (Q^2 - 1/Q^2)^2*clIII(), "S12_minus_h2iii");
+for (k = 1; k <= 3; k++) {
+  all = all + clLines(sfRk(3, k), "R6a_" + string(k)) + clLines(sfRk(4, k), "R6b_" + string(k)) + clLines(sfRk(5, k), "R7Om_" + string(k));
+  all = all + clLines(sfRk(3, k) + 1, "R6a_" + string(k) + "_plus1") + clLines(sfRk(4, k) + 1, "R6b_" + string(k) + "_plus1");
+  all = all + clControls(sfRk(3, k), "R6a_" + string(k), 1) + clControls(sfRk(4, k), "R6b_" + string(k), 1)
+    + clControls(sfRk(5, k), "R7Om_" + string(k), 1); }
+for (i = 1; i <= 3; i++) { for (j = i + 1; j <= 3; j++) {
+  all = all + clLines(clR7(i, j), "R7_" + string(i) + string(j)) + clControls(clR7(i, j), "R7_" + string(i) + string(j), 0); } }
+all = all + clControls(clIVp(), "ivp", 0) + clControls(clIIIp(), "iiip", 0);
+poly clom = sfOmega(var(1), var(2));
+all = all + clLines(var(1)*clom - clom*var(1), "torus12_cas_comm") + clLines(var(1)*var(2) - var(2)*var(1), "torus12_comm");
+// theta perturbed: theta -> theta + 1 in the global th read by the procs, then restored
+th = th + 1;
+for (k = 1; k <= 3; k++) { all = all + clLines(sfRk(3, k), "R6a_" + string(k) + "_thpert") + clLines(sfRk(4, k), "R6b_" + string(k) + "_thpert"); }
+all = all + clLines(clIV(), "iv_thpert") + clLines(clIII(), "iii_thpert");
+th = th - 1;
+write(":w " + clOUT, all);
+int clN = 0; for (k = 1; k <= size(all); k++) { if (all[k] == newline) { clN++; } }
+"written", clOUT, "lines", clN;
+quit;

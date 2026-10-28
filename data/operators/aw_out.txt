@@ -1,0 +1,22 @@
+"pair (a_"1", chi_"2"): central in <a,chi,c>: "True"; shifts: "{{0, 0, -1}, {0, 0, 0}, {0, 0, 1}}"; variable X_"3
+"   Om = kappa AW + const with kappa = "p^2/t^2", const = "((1 + t^2)*(p^4 + t^2))/(p^2*t^2)", kappa free of X: "True
+"pair (a_"1", chi_"3"): central in <a,chi,c>: "True"; shifts: "{{0, -1, 0}, {0, 0, 0}, {0, 1, 0}}"; variable X_"2
+"   Om = kappa AW + const with kappa = "p^2/t^2", const = "((1 + t^2)*(p^4 + t^2))/(p^2*t^2)", kappa free of X: "True
+"pair (a_"2", chi_"1"): central in <a,chi,c>: "True"; shifts: "{{0, 0, -1}, {0, 0, 0}, {0, 0, 1}}"; variable X_"3
+"   Om = kappa AW + const with kappa = "p^2/t^2", const = "((1 + t^2)*(p^4 + t^2))/(p^2*t^2)", kappa free of X: "True
+"pair (a_"2", chi_"3"): central in <a,chi,c>: "True"; shifts: "{{-1, 0, 0}, {0, 0, 0}, {1, 0, 0}}"; variable X_"1
+"   Om = kappa AW + const with kappa = "p^2/t^2", const = "((1 + t^2)*(p^4 + t^2))/(p^2*t^2)", kappa free of X: "True
+"pair (a_"3", chi_"1"): central in <a,chi,c>: "True"; shifts: "{{0, -1, 0}, {0, 0, 0}, {0, 1, 0}}"; variable X_"2
+"   Om = kappa AW + const with kappa = "p^2/t^2", const = "((1 + t^2)*(p^4 + t^2))/(p^2*t^2)", kappa free of X: "True
+"pair (a_"3", chi_"2"): central in <a,chi,c>: "True"; shifts: "{{-1, 0, 0}, {0, 0, 0}, {1, 0, 0}}"; variable X_"1
+"   Om = kappa AW + const with kappa = "p^2/t^2", const = "((1 + t^2)*(p^4 + t^2))/(p^2*t^2)", kappa free of X: "True
+"(3) Om(a_1,chi_2) = Om(a_2,chi_1): "True"; Om(a_1,chi_3) = Om(a_3,chi_1): "True"; Om(a_2,chi_3) = Om(a_3,chi_2): "True
+"(4) Om(a_3,chi_1) = M_2 + q^(1/2) + q^(-1/2): "True
+"(5a) chi^2 M - (q+1/q) chi M chi + M chi^2 = b1 M + g1 chi + d1: "{b1$1432 -> -(((-1 + p)^2*(1 + p)^2*(1 + p^2)^2*(1 + p^4)^2)/p^8), g1$1432 -> -(((-1 + p)^2*(1 + p)^2*(1 + p^2)^2*(p^4 + t^2)*(1 + X1^2)*(1 + X3^2))/(p^6*t*X1*X3)), d1$1432 -> ((-1 + p)^2*(1 + p)^2*(1 + p^2)^2*(1 + p^4)*(p^4*t^2*X1^2 + p^4*t^2*X3^2 + p^8*X1^2*X3^2 + 2*p^4*t^2*X1^2*X3^2 + t^4*X1^2*X3^2 + p^4*t^2*X1^4*X3^2 + p^4*t^2*X1^2*X3^4))/(p^10*t^2*X1^2*X3^2)}
+"(5b) M^2 chi - (q+1/q) M chi M + chi M^2 = b2 chi + g2 M + e2 M^2 + d2: "{b2$1432 -> -(((-1 + p)^2*(1 + p)^2*(1 + p^2)^2*(1 + p^4)^2)/p^8), g2$1432 -> -(((-1 + p)^2*(1 + p)^2*(1 + p^2)^2*(p^4 + t^2)*(1 + X1^2)*(1 + X3^2))/(p^6*t*X1*X3)), e2$1432 -> 0, d2$1432 -> ((-1 + p)^2*(1 + p)^2*(1 + p^2)^2*(1 + p^4)*(p^4 + t^2)*(1 + X1^2)*(1 + X3^2))/(p^8*t*X1*X3)}
+"   coefficients invariant under X1 -> 1/X1, X3 -> 1/X3, Laurent polynomial in X1, X3: "True
+"(6) Om_2 commutes with a_1: "True", a_3: "True", chi_1: "True", chi_3: "True"; with a_2: "False", chi_2: "False
+"(7) [M_1, M_2] = 0: "False"; [M_1, M_3] = 0: "False
+"(8a) generic: b1 = "-(((-1 + p)^2*(1 + p)^2*(1 + p^2)^2*(1 + p^4)^2)/p^8)"; g1 = "-(((-1 + p)^2*(1 + p)^2*(1 + p^2)^2*(a$1467^2*b$1467^2*c$1467^2 + a$1467^2*b$1467*c$1467*p^4 + a$1467*b$1467^2*c$1467*p^4 + a$1467*b$1467*c$1467^2*p^4 + a$1467*b$1467*k^2*p^4 + a$1467*c$1467*k^2*p^4 + b$1467*c$1467*k^2*p^4 + k^2*p^8))/(a$1467*b$1467*c$1467*k*p^8))"; d1 = "((-1 + p)^2*(1 + p)^2*(1 + p^2)^2*(1 + p^4)*(a$1467^2*b$1467^2*c$1467 + a$1467^2*b$1467*c$1467^2 + a$1467*b$1467^2*c$1467^2 + a$1467*b$1467*c$1467*k^2 + a$1467*b$1467*c$1467*p^4 + a$1467*k^2*p^4 + b$1467*k^2*p^4 + c$1467*k^2*p^4))/(a$1467*b$1467*c$1467*k*p^8)
+"(8b) generic: b2 = "-(((-1 + p)^2*(1 + p)^2*(1 + p^2)^2*(1 + p^4)^2)/p^8)"; g2 = "-(((-1 + p)^2*(1 + p)^2*(1 + p^2)^2*(a$1467^2*b$1467^2*c$1467^2 + a$1467^2*b$1467*c$1467*p^4 + a$1467*b$1467^2*c$1467*p^4 + a$1467*b$1467*c$1467^2*p^4 + a$1467*b$1467*k^2*p^4 + a$1467*c$1467*k^2*p^4 + b$1467*c$1467*k^2*p^4 + k^2*p^8))/(a$1467*b$1467*c$1467*k*p^8))"; e2 = "0"; d2 = "((-1 + p)^2*(1 + p)^2*(1 + p^2)^2*(1 + p^4)*(a$1467^2*b$1467^2*c$1467^2 + a$1467^2*b$1467*c$1467*k^2 + a$1467*b$1467^2*c$1467*k^2 + a$1467*b$1467*c$1467^2*k^2 + a$1467*b$1467*k^2*p^4 + a$1467*c$1467*k^2*p^4 + b$1467*c$1467*k^2*p^4 + k^4*p^4))/(a$1467*b$1467*c$1467*k^2*p^8)
+"(9) O_A_l (AS (7)) = aop[l] with t = t_AS^(1/2): "{True, True, True}"; chi[1], chi[2], chi[3] = O_B_23, O_B_13, O_B_12: "{True, True, True}"; (9a): "{True, True, True}"; (9c): "{True, True, True}

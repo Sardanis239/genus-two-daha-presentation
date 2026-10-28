@@ -1,0 +1,146 @@
+command: scratch/closure code/conjecture/closure_hand_cases.txt 13 2 hA_f1,hA_f2 =hA_xmy,=hA_x2mx,hA_x2m1_plus1
+closure.cpp: p = 268435399, letters 13 (hexagon indices, O_1..O_6 = OA1,OB12,OA2,OB23,OA3,OB13), DB = 2
+traces of length <= DB: 6 (by length: 1 2 3), 0.000152578 s
+generators (the commutations (i) built in): hA_f1 hA_f2
+sign grading: the parity vectors inside the generators span a subgroup of order 4 of (Z/2)^6 [001000] [100000]
+hash of the generator polynomials: beb2ed1456304580
+closed: no row of degree < DB is left to multiply, 4 products
+dim W = 4 (by degree: 0 1 3), traces not leading: 2 (by length: 1 1 0)
+entries 8, 0.0002007 s, data 32.0001 MB, peak 3.60547 MB
+1: does not reduce, leading trace empty  [must not reduce: 1]
+hA_xmy: reduces to 0  [must reduce: 1]
+hA_x2mx: reduces to 0  [must reduce: 1]
+hA_x2m1_plus1: does not reduce, leading trace 1  [must not reduce: 1]
+tags as expected: 4 of 4
+total 0.000217244 s, peak 3.60547 MB
+exit 0
+
+command: scratch/closure code/conjecture/closure_hand_cases.txt 13 2 hA_f1,hA_f2 =hA_xmy,!hA_x2mx,hA_x2m1_plus1 --vonly
+closure.cpp: p = 268435399, letters 13 (hexagon indices, O_1..O_6 = OA1,OB12,OA2,OB23,OA3,OB13), DB = 2, V only (no closure)
+traces of length <= DB: 6 (by length: 1 2 3), 9.0707e-05 s
+generators (the commutations (i) built in): hA_f1 hA_f2
+sign grading: the parity vectors inside the generators span a subgroup of order 4 of (Z/2)^6 [001000] [100000]
+hash of the generator polynomials: beb2ed1456304580
+V: 2 products u g v
+dim W = 2 (by degree: 0 1 1), traces not leading: 4 (by length: 1 1 2)
+entries 4, 0.000124133 s, data 32.0001 MB, peak 3.60547 MB
+1: does not reduce, leading trace empty  [must not reduce: 1]
+hA_xmy: reduces to 0  [must reduce: 1]
+hA_x2mx: does not reduce, leading trace 11  [must not reduce: 1]
+hA_x2m1_plus1: does not reduce, leading trace 11  [must not reduce: 1]
+tags as expected: 4 of 4
+total 0.000138038 s, peak 3.60547 MB
+exit 0
+
+command: scratch/closure code/conjecture/closure_hand_cases.txt 13 3 hA_f1,hA_f2 =hA_xmy,=hA_x2mx,hA_x2m1_plus1 --vonly
+closure.cpp: p = 268435399, letters 13 (hexagon indices, O_1..O_6 = OA1,OB12,OA2,OB23,OA3,OB13), DB = 3, V only (no closure)
+traces of length <= DB: 10 (by length: 1 2 3 4), 9.0236e-05 s
+generators (the commutations (i) built in): hA_f1 hA_f2
+sign grading: the parity vectors inside the generators span a subgroup of order 4 of (Z/2)^6 [001000] [100000]
+hash of the generator polynomials: beb2ed1456304580
+V: 10 products u g v
+dim W = 6 (by degree: 0 1 3 2), traces not leading: 4 (by length: 1 1 0 2)
+entries 12, 0.00012568 s, data 32.0002 MB, peak 3.59375 MB
+1: does not reduce, leading trace empty  [must not reduce: 1]
+hA_xmy: reduces to 0  [must reduce: 1]
+hA_x2mx: reduces to 0  [must reduce: 1]
+hA_x2m1_plus1: does not reduce, leading trace 1  [must not reduce: 1]
+tags as expected: 4 of 4
+total 0.00013898 s, peak 3.59375 MB
+exit 0
+
+command: scratch/closure code/conjecture/closure_hand_cases.txt 12 2 hB_f hB_t
+closure.cpp: p = 268435399, letters 12 (hexagon indices, O_1..O_6 = OA1,OB12,OA2,OB23,OA3,OB13), DB = 2
+traces of length <= DB: 7 (by length: 1 2 4), 8.4548e-05 s
+generators (the commutations (i) built in): hB_f
+sign grading: the parity vectors inside the generators span a subgroup of order 2 of (Z/2)^6 [110000]
+hash of the generator polynomials: 48cce796dd18b400
+closed: no row of degree < DB is left to multiply, 0 products
+dim W = 1 (by degree: 0 0 1), traces not leading: 6 (by length: 1 2 3)
+entries 3, 0.000136136 s, data 32.0001 MB, peak 3.59375 MB
+1: does not reduce, leading trace empty  [must not reduce: 1]
+hB_t: longer than DB
+tags as expected: 1 of 1
+total 0.000146097 s, peak 3.59375 MB
+exit 0
+
+command: scratch/closure code/conjecture/closure_hand_cases.txt 12 3 hB_f =hB_t,hB_t_plus1
+closure.cpp: p = 268435399, letters 12 (hexagon indices, O_1..O_6 = OA1,OB12,OA2,OB23,OA3,OB13), DB = 3
+traces of length <= DB: 15 (by length: 1 2 4 8), 9.312e-05 s
+generators (the commutations (i) built in): hB_f
+sign grading: the parity vectors inside the generators span a subgroup of order 2 of (Z/2)^6 [110000]
+hash of the generator polynomials: 48cce796dd18b400
+closed: no row of degree < DB is left to multiply, 4 products
+dim W = 5 (by degree: 0 0 1 4), traces not leading: 10 (by length: 1 2 3 4)
+entries 15, 0.000124113 s, data 32.0003 MB, peak 3.59766 MB
+1: does not reduce, leading trace empty  [must not reduce: 1]
+hB_t: reduces to 0  [must reduce: 1]
+hB_t_plus1: does not reduce, leading trace 1  [must not reduce: 1]
+tags as expected: 3 of 3
+total 0.000136475 s, peak 3.59766 MB
+exit 0
+
+command: scratch/closure code/conjecture/closure_hand_cases.txt 12 4 hB_f =hB_t,hB_t_plus1
+closure.cpp: p = 268435399, letters 12 (hexagon indices, O_1..O_6 = OA1,OB12,OA2,OB23,OA3,OB13), DB = 4
+traces of length <= DB: 31 (by length: 1 2 4 8 16), 9.7766e-05 s
+generators (the commutations (i) built in): hB_f
+sign grading: the parity vectors inside the generators span a subgroup of order 2 of (Z/2)^6 [110000]
+hash of the generator polynomials: 48cce796dd18b400
+closed: no row of degree < DB is left to multiply, 20 products
+dim W = 16 (by degree: 0 0 1 4 11), traces not leading: 15 (by length: 1 2 3 4 5)
+entries 48, 0.00013495 s, data 32.0006 MB, peak 3.55469 MB
+1: does not reduce, leading trace empty  [must not reduce: 1]
+hB_t: reduces to 0  [must reduce: 1]
+hB_t_plus1: does not reduce, leading trace 1  [must not reduce: 1]
+tags as expected: 3 of 3
+total 0.000147482 s, peak 3.55469 MB
+exit 0
+
+command: scratch/closure scratch/closure_rels.txt 12 5 R4 =torus12_cas_comm,!torus12_comm
+closure.cpp: p = 268435399, letters 12 (hexagon indices, O_1..O_6 = OA1,OB12,OA2,OB23,OA3,OB13), DB = 5
+traces of length <= DB: 63 (by length: 1 2 4 8 16 32), 0.000758092 s
+generators (the commutations (i) built in): R4_3 R4_4
+sign grading: the parity vectors inside the generators span a subgroup of order 1 of (Z/2)^6
+hash of the generator polynomials: 729014dc5bb5f361
+closed: no row of degree < DB is left to multiply, 36 products
+dim W = 29 (by degree: 0 0 0 2 7 20), traces not leading: 34 (by length: 1 2 4 6 9 12)
+entries 116, 0.000807086 s, data 32.0012 MB, peak 3.73047 MB
+1: does not reduce, leading trace empty  [must not reduce: 1]
+torus12_cas_comm: reduces to 0  [must reduce: 1]
+torus12_comm: does not reduce, leading trace 21  [must not reduce: 1]
+tags as expected: 3 of 3
+total 0.000823623 s, peak 3.73047 MB
+exit 0
+
+command: scratch/closure scratch/closure_rels.txt 12 6 R4 =torus12_cas_comm,!torus12_comm
+closure.cpp: p = 268435399, letters 12 (hexagon indices, O_1..O_6 = OA1,OB12,OA2,OB23,OA3,OB13), DB = 6
+traces of length <= DB: 127 (by length: 1 2 4 8 16 32 64), 0.000788694 s
+generators (the commutations (i) built in): R4_3 R4_4
+sign grading: the parity vectors inside the generators span a subgroup of order 1 of (Z/2)^6
+hash of the generator polynomials: 729014dc5bb5f361
+closed: no row of degree < DB is left to multiply, 116 products
+dim W = 77 (by degree: 0 0 0 2 7 20 48), traces not leading: 50 (by length: 1 2 4 6 9 12 16)
+entries 318, 0.000907723 s, data 32.0032 MB, peak 3.71875 MB
+1: does not reduce, leading trace empty  [must not reduce: 1]
+torus12_cas_comm: reduces to 0  [must reduce: 1]
+torus12_comm: does not reduce, leading trace 21  [must not reduce: 1]
+tags as expected: 3 of 3
+total 0.00093031 s, peak 3.71875 MB
+exit 0
+
+command: scratch/closure scratch/closure_rels.txt 12 7 R4 =torus12_cas_comm,!torus12_comm
+closure.cpp: p = 268435399, letters 12 (hexagon indices, O_1..O_6 = OA1,OB12,OA2,OB23,OA3,OB13), DB = 7
+traces of length <= DB: 255 (by length: 1 2 4 8 16 32 64 128), 0.000997075 s
+generators (the commutations (i) built in): R4_3 R4_4
+sign grading: the parity vectors inside the generators span a subgroup of order 1 of (Z/2)^6
+hash of the generator polynomials: 729014dc5bb5f361
+closed: no row of degree < DB is left to multiply, 308 products
+dim W = 185 (by degree: 0 0 0 2 7 20 48 108), traces not leading: 70 (by length: 1 2 4 6 9 12 16 20)
+entries 790, 0.00119162 s, data 32.0063 MB, peak 3.68359 MB
+1: does not reduce, leading trace empty  [must not reduce: 1]
+torus12_cas_comm: reduces to 0  [must reduce: 1]
+torus12_comm: does not reduce, leading trace 21  [must not reduce: 1]
+tags as expected: 3 of 3
+total 0.00121399 s, peak 3.68359 MB
+exit 0
+

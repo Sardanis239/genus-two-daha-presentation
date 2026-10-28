@@ -1,0 +1,21 @@
+degree bound: 10  parts: T  prime: 268435399  q^(1/4) = 123457  theta = 987651
+generators: (i) 9  (ii) 12  deg (iii) = 6  deg (iv) = 6
+transcription, S_12 - (q^(1/2)-q^(-1/2))^2 (iii) in (i): 1
+transcription, (q^(1/2)-q^(-1/2))^2 (iv) equals its hand expansion: 1
+transcription, rot3(R6b_k) = R6a_k and rot3(R6a_k) = R6b_k, k = 1, 2, 3: 1
+transcription, rot3 maps (i) + (ii) onto itself: 1
+
+== part T: (i) + (ii), both spheres dropped
+starting twostd (i)+(ii) at 0.4 s after the start of the script
+twostd (i)+(ii): time (s) 0.3  basis size 93  longest element 10  peak memory so far (MB) 2
+control, must be 0, R6a_1 in (i)+(ii) (prop:notpieces, (iv) dropped from part A): 0
+control, must be 0, R6b_1 in (i)+(ii) (rot3 of prop:notpieces, (iii) dropped from part B): 0
+control, must be 0, R6a_2 in (i)+(ii) (prop:notpieces, (iv) dropped from part A): 0
+control, must be 0, R6b_2 in (i)+(ii) (rot3 of prop:notpieces, (iii) dropped from part B): 0
+control, must be 0, R6a_3 in (i)+(ii) (prop:notpieces, (iv) dropped from part A): 0
+control, must be 0, R6b_3 in (i)+(ii) (rot3 of prop:notpieces, (iii) dropped from part B): 0
+
+total time of the bases (s): 0.3
+summary: transcription checks 4 (holding 4, expected 4),  membership lines run 0 (found 0, expected 0),  control lines run 6 (at 0 6, expected 6)
+all lines ran, all transcription checks hold, all memberships found and all controls 0: 1
+// run: Singular 4.3.2 in a cloud session, started in a folder outside the repository, settings P=268435399 PARTS=T, limits ulimit -v 1000000 and timeout 600, exit code 0, wall time 0.71 s, peak resident memory 11 MB, load average at start 0.64

@@ -1,0 +1,33 @@
+// stepf_export.sing: writes the relations of stepf_rels.sing modulo p = 2147483629 at one point (Q, th) = (QV, TV), for the
+// comparison with the Python code of code/presentation (stepf_compare.py in this folder, which runs this script). One line per term:
+//   label|coefficient|letters      (letters = hexagon indices 1..6 of the word, empty for the constant term)
+// Run from this folder (it reads stepf_rels.sing from the current folder):
+//   QV=<q^(1/4) mod p> TV=<theta mod p> OUT=<file> Singular -q stepf_export.sing
+LIB "freegb.lib";
+string env = system("getenv", "QV"); string QV = "123457"; if (env != "") { QV = env; }
+env = system("getenv", "TV"); string TV = "987651"; if (env != "") { TV = env; }
+env = system("getenv", "OUT"); string OUT = "stepf_export.txt"; if (env != "") { OUT = env; }
+ring r0 = 2147483629,(o1,o2,o3,o4,o5,o6,h),dp;
+def R = freeAlgebra(r0, 10);
+setring R;
+execute("number Q = " + QV + ";"); execute("number th = " + TV + ";");
+< "stepf_rels.sing";
+proc sfLines(poly sff, string sflab) { string sfo; int sfi; int sfj; intvec sfw; string sfws;
+  for (sfi = 1; sfi <= size(sff); sfi++) { sfw = sfLetters(sff[sfi]); sfws = "";
+    if (sfw[1] != 0) { for (sfj = 1; sfj <= size(sfw); sfj++) { if (sfj > 1) { sfws = sfws + ","; } sfws = sfws + string(sfw[sfj]); } }
+    sfo = sfo + sflab + "|" + string(leadcoef(sff[sfi])) + "|" + sfws + newline; }
+  return(sfo); }
+string all; int k; int kind; int r; ideal I;
+I = sfR123(); for (k = 1; k <= size(I); k++) { all = all + sfLines(I[k], "R123_" + string(k)); }
+I = sfR4all(); for (k = 1; k <= size(I); k++) { all = all + sfLines(I[k], "R4_" + string(k)); }
+list nm = "R5a", "R5b", "R6a", "R6b", "R7";
+for (kind = 1; kind <= 5; kind++) { for (k = 1; k <= 3; k++) { for (r = 0; r <= 5; r++) {
+  all = all + sfLines(sfRot(sfRk(kind, k), r), nm[kind] + "_" + string(k) + "_rot" + string(r)); } } }
+poly r8 = sfR8(); for (r = 0; r <= 5; r++) { all = all + sfLines(sfRot(r8, r), "R8_rot" + string(r)); }
+all = all + sfLines(sfS12(), "S12");
+all = all + sfLines(sf8b(1, 1, 0), "C8b_first") + sfLines(sf8b(2, 1, 0), "C8b_second") + sfLines(sf8b(3, 1, 0), "C8b_avg");
+all = all + sfLines(sf8b(1, -1, 0), "C8b_first_s6minus") + sfLines(sf8b(1, 1, 1), "C8b_first_plus1");
+all = all + sfLines(sfRk(3, 1) + (Q^2 - 1/Q^2)^2*var(1), "R6a_1_perturbed (theta -> theta - 1)");
+write(":w " + OUT, all);
+"written", OUT;
+quit;

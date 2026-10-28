@@ -1,0 +1,173 @@
+# mutation tests: deliberately broken copies of code/conjecture/opcheck.cpp, run on the exports of test A (opcheck_test_A.log).
+# Each must end in RESULT: FAIL, except words_reversed (see the note under it). Shown: the summary lines and the number of MISMATCH lines.
+# command for each: g++ -O2 -std=c++17 -o scratch/opcheck_mut <mutated copy>; scratch/opcheck_mut check 2147483629 123457 1919541246 scratch/opcheck_pieces_A.txt scratch/opcheck_pieces_A_th1.txt scratch/opcheck_stepf_A.txt scratch/opcheck_stepf_A_th1.txt
+
+## t_squared: replace [t = t_; tinv] by [t = mulm(t_, t_); tinv]
+scratch/opcheck_pieces_A.txt:
+  relations vanishing at t and q/t: 31/61
+  controls non-zero at t and q/t: 13/13
+  wrong t: theta-dependent relations non-zero 30/30, theta-free relations still zero 31/31
+  duplicates (scalar multiples of an earlier relation, not counted): 0
+scratch/opcheck_stepf_A.txt:
+  relations vanishing at t and q/t: 36/58
+  controls non-zero at t and q/t: 3/3
+  wrong t: theta-dependent relations non-zero 22/22, theta-free relations still zero 36/36
+  duplicates (scalar multiples of an earlier relation, not counted): 63
+RESULT: FAIL
+MISMATCH lines: 76
+
+## t_inverse: replace [t = t_; tinv = invm(t);] by [t = invm(t_); tinv = invm(t);]
+scratch/opcheck_pieces_A.txt:
+  relations vanishing at t and q/t: 31/61
+  controls non-zero at t and q/t: 13/13
+  wrong t: theta-dependent relations non-zero 30/30, theta-free relations still zero 31/31
+  duplicates (scalar multiples of an earlier relation, not counted): 0
+scratch/opcheck_stepf_A.txt:
+  relations vanishing at t and q/t: 36/58
+  controls non-zero at t and q/t: 3/3
+  wrong t: theta-dependent relations non-zero 22/22, theta-free relations still zero 36/36
+  duplicates (scalar multiples of an earlier relation, not counted): 63
+RESULT: FAIL
+MISMATCH lines: 76
+
+## no_sign_ab: replace [if (a * b < 0) C] by [if (false) C]
+scratch/opcheck_pieces_A.txt:
+  relations vanishing at t and q/t: 46/61
+  controls non-zero at t and q/t: 12/13
+  wrong t: theta-dependent relations non-zero 30/30, theta-free relations still zero 31/31
+  duplicates (scalar multiples of an earlier relation, not counted): 0
+scratch/opcheck_stepf_A.txt:
+  relations vanishing at t and q/t: 34/58
+  controls non-zero at t and q/t: 3/3
+  wrong t: theta-dependent relations non-zero 22/22, theta-free relations still zero 27/36
+  duplicates (scalar multiples of an earlier relation, not counted): 63
+RESULT: FAIL
+MISMATCH lines: 79
+
+## shift_by_q: replace [s2[i] += a; s2[j] += b;] by [s2[i] += 2 * a; s2[j] += 2 * b;]
+scratch/opcheck_pieces_A.txt:
+  relations vanishing at t and q/t: 11/61
+  controls non-zero at t and q/t: 13/13
+  wrong t: theta-dependent relations non-zero 30/30, theta-free relations still zero 11/31
+  duplicates (scalar multiples of an earlier relation, not counted): 0
+scratch/opcheck_stepf_A.txt:
+  relations vanishing at t and q/t: 12/58
+  controls non-zero at t and q/t: 3/3
+  wrong t: theta-dependent relations non-zero 22/22, theta-free relations still zero 12/36
+  duplicates (scalar multiples of an earlier relation, not counted): 63
+RESULT: FAIL
+MISMATCH lines: 144
+
+## shift_inverse: replace [s2[i] += a; s2[j] += b;] by [s2[i] -= a; s2[j] -= b;]
+scratch/opcheck_pieces_A.txt:
+  relations vanishing at t and q/t: 31/61
+  controls non-zero at t and q/t: 13/13
+  wrong t: theta-dependent relations non-zero 30/30, theta-free relations still zero 31/31
+  duplicates (scalar multiples of an earlier relation, not counted): 0
+scratch/opcheck_stepf_A.txt:
+  relations vanishing at t and q/t: 36/58
+  controls non-zero at t and q/t: 3/3
+  wrong t: theta-dependent relations non-zero 22/22, theta-free relations still zero 36/36
+  duplicates (scalar multiples of an earlier relation, not counted): 63
+RESULT: FAIL
+MISMATCH lines: 76
+
+## OA1_shifts_own_variable: replace [if (k == 1) { i = 2; j = 3; }] by [if (k == 1) { i = 1; j = 3; }]
+scratch/opcheck_pieces_A.txt:
+  relations vanishing at t and q/t: 29/61
+  controls non-zero at t and q/t: 13/13
+  wrong t: theta-dependent relations non-zero 30/30, theta-free relations still zero 19/31
+  duplicates (scalar multiples of an earlier relation, not counted): 0
+scratch/opcheck_stepf_A.txt:
+  relations vanishing at t and q/t: 21/58
+  controls non-zero at t and q/t: 3/3
+  wrong t: theta-dependent relations non-zero 22/22, theta-free relations still zero 17/36
+  duplicates (scalar multiples of an earlier relation, not counted): 63
+RESULT: FAIL
+MISMATCH lines: 120
+
+## OA2_OA3_shift_pairs_swapped: replace [else if (k == 2) { i = 1; j = 3; } else { i = 1; j = 2; }] by [else if (k == 2) { i = 1; j = 2; } else { i = 1; j = 3; }]
+scratch/opcheck_pieces_A.txt:
+  relations vanishing at t and q/t: 18/61
+  controls non-zero at t and q/t: 13/13
+  wrong t: theta-dependent relations non-zero 30/30, theta-free relations still zero 13/31
+  duplicates (scalar multiples of an earlier relation, not counted): 0
+scratch/opcheck_stepf_A.txt:
+  relations vanishing at t and q/t: 13/58
+  controls non-zero at t and q/t: 3/3
+  wrong t: theta-dependent relations non-zero 22/22, theta-free relations still zero 10/36
+  duplicates (scalar multiples of an earlier relation, not counted): 63
+RESULT: FAIL
+MISMATCH lines: 147
+
+## OB12_OB23_swapped: replace [int k = (c == 2) ? 3 : (c == 4) ? 1 : 2;] by [int k = (c == 2) ? 1 : (c == 4) ? 3 : 2;]
+scratch/opcheck_pieces_A.txt:
+  relations vanishing at t and q/t: 28/61
+  controls non-zero at t and q/t: 11/13
+  wrong t: theta-dependent relations non-zero 30/30, theta-free relations still zero 18/31
+  duplicates (scalar multiples of an earlier relation, not counted): 0
+scratch/opcheck_stepf_A.txt:
+  relations vanishing at t and q/t: 19/58
+  controls non-zero at t and q/t: 3/3
+  wrong t: theta-dependent relations non-zero 22/22, theta-free relations still zero 15/36
+  duplicates (scalar multiples of an earlier relation, not counted): 63
+RESULT: FAIL
+MISMATCH lines: 129
+
+## numerator_Xk_twice: replace [subm(1, mulm(t, mulm(xki, Y)))] by [subm(1, mulm(t, mulm(xk, Y)))]
+scratch/opcheck_pieces_A.txt:
+  relations vanishing at t and q/t: 14/61
+  controls non-zero at t and q/t: 13/13
+  wrong t: theta-dependent relations non-zero 30/30, theta-free relations still zero 14/31
+  duplicates (scalar multiples of an earlier relation, not counted): 0
+scratch/opcheck_stepf_A.txt:
+  relations vanishing at t and q/t: 12/58
+  controls non-zero at t and q/t: 3/3
+  wrong t: theta-dependent relations non-zero 22/22, theta-free relations still zero 12/36
+  duplicates (scalar multiples of an earlier relation, not counted): 63
+RESULT: FAIL
+MISMATCH lines: 156
+
+## factor_1_over_XiaXjb_dropped: replace [u64 C = mulm(num, mulm(dd, Yi));] by [u64 C = mulm(num, dd);]
+scratch/opcheck_pieces_A.txt:
+  relations vanishing at t and q/t: 18/61
+  controls non-zero at t and q/t: 13/13
+  wrong t: theta-dependent relations non-zero 30/30, theta-free relations still zero 18/31
+  duplicates (scalar multiples of an earlier relation, not counted): 0
+scratch/opcheck_stepf_A.txt:
+  relations vanishing at t and q/t: 15/58
+  controls non-zero at t and q/t: 3/3
+  wrong t: theta-dependent relations non-zero 22/22, theta-free relations still zero 15/36
+  duplicates (scalar multiples of an earlier relation, not counted): 63
+RESULT: FAIL
+MISMATCH lines: 149
+
+## f_constant: replace [u64 f(int s1, int s2, int s3) { return splitmix(fseed ^ splitmix(pack(s1, s2, s3))) % P; }] by [u64 f(int s1, int s2, int s3) { (void)s1; (void)s2; (void)s3; return 1; }]
+scratch/opcheck_pieces_A.txt:
+  relations vanishing at t and q/t: 61/61
+  controls non-zero at t and q/t: 11/13
+  wrong t: theta-dependent relations non-zero 30/30, theta-free relations still zero 31/31
+  duplicates (scalar multiples of an earlier relation, not counted): 0
+scratch/opcheck_stepf_A.txt:
+  relations vanishing at t and q/t: 58/58
+  controls non-zero at t and q/t: 3/3
+  wrong t: theta-dependent relations non-zero 22/22, theta-free relations still zero 36/36
+  duplicates (scalar multiples of an earlier relation, not counted): 63
+RESULT: FAIL
+MISMATCH lines: 2
+
+## words_reversed: replace [for (int k = (int)w.size() - 1; k >= 0; k--) node] by [for (int k = 0; k < (int)w.size(); k++) node]
+scratch/opcheck_pieces_A.txt:
+  relations vanishing at t and q/t: 61/61
+  controls non-zero at t and q/t: 13/13
+  wrong t: theta-dependent relations non-zero 30/30, theta-free relations still zero 31/31
+  duplicates (scalar multiples of an earlier relation, not counted): 0
+scratch/opcheck_stepf_A.txt:
+  relations vanishing at t and q/t: 58/58
+  controls non-zero at t and q/t: 3/3
+  wrong t: theta-dependent relations non-zero 22/22, theta-free relations still zero 36/36
+  duplicates (scalar multiples of an earlier relation, not counted): 63
+RESULT: PASS
+MISMATCH lines: 0
+# Expected PASS: the reversal of words is an anti-automorphism fixing the six generators that maps these relations to relations, so vanishing cannot test the order of application (header of opcheck.cpp).
+

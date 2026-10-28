@@ -1,0 +1,105 @@
+# test C, 2026-10-27T19:46Z, Linux, g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, Singular for x86_64-Linux version 4.3.2 (4330, 64 bit) Apr  1 2024 04:44:00
+$ g++ -O2 -std=c++17 -o scratch/opcheck code/conjecture/opcheck.cpp
+$ scratch/opcheck theta 268435399 31337 271828
+theta = 69190267
+$ P=268435399 QV=31337 TV=69190267 OUT=scratch/opcheck_pieces_C.txt Singular -q code/conjecture/opcheck_export.sing
+D = (iv), E = (iv'): 1 1
+Zd_12_1_1 = (iv), Zd_12_1_2 = (iv'): 1 1
+Zs_12_1_1 = (iii), Zs_12_1_2 = (iii'): 1 1
+written scratch/opcheck_pieces_C.txt with 74 relations (61 relations, 13 controls) at theta
+written scratch/opcheck_pieces_C_th1.txt with 74 relations (61 relations, 13 controls) at theta + 1
+exit 0, 1.221361756 s
+$ scratch/opcheck check 268435399 31337 69190267 --points 4 --seed 3 scratch/opcheck_pieces_C.txt scratch/opcheck_pieces_C_th1.txt
+command: scratch/opcheck check 268435399 31337 69190267 --points 4 --seed 3 scratch/opcheck_pieces_C.txt scratch/opcheck_pieces_C_th1.txt
+opcheck: p = 268435399, q^(1/4) = 31337, theta = 69190267
+t = 37758961 and q/t = 271828 (both give theta), wrong t = 37758962 (theta 210120481)
+74 relations from 1 file(s) (each with its export at theta + 1), 3569 suffixes in the trie, 4 random points X^0 per value of t, seed 3
+evaluated at t: 0.03 s
+evaluated at q/t: 0.02 s
+evaluated at wrong t: 0.02 s
+largest memo table: 19944 entries
+
+label                                     terms  deg  nz@t      nz@q/t    nz@wrong   expected                           verdict
+i_1                                           2    2  0/4       0/4       0/4        0 at t, q/t and wrong t            OK
+i_2                                           2    2  0/4       0/4       0/4        0 at t, q/t and wrong t            OK
+i_3                                           2    2  0/4       0/4       0/4        0 at t, q/t and wrong t            OK
+i_4                                           2    2  0/4       0/4       0/4        0 at t, q/t and wrong t            OK
+i_5                                           2    2  0/4       0/4       0/4        0 at t, q/t and wrong t            OK
+i_6                                           2    2  0/4       0/4       0/4        0 at t, q/t and wrong t            OK
+i_7                                           2    2  0/4       0/4       0/4        0 at t, q/t and wrong t            OK
+i_8                                           2    2  0/4       0/4       0/4        0 at t, q/t and wrong t            OK
+i_9                                           2    2  0/4       0/4       0/4        0 at t, q/t and wrong t            OK
+ii_1                                          4    3  0/4       0/4       0/4        0 at t, q/t and wrong t            OK
+ii_2                                          4    3  0/4       0/4       0/4        0 at t, q/t and wrong t            OK
+ii_3                                          4    3  0/4       0/4       0/4        0 at t, q/t and wrong t            OK
+ii_4                                          4    3  0/4       0/4       0/4        0 at t, q/t and wrong t            OK
+ii_5                                          4    3  0/4       0/4       0/4        0 at t, q/t and wrong t            OK
+ii_6                                          4    3  0/4       0/4       0/4        0 at t, q/t and wrong t            OK
+ii_7                                          4    3  0/4       0/4       0/4        0 at t, q/t and wrong t            OK
+ii_8                                          4    3  0/4       0/4       0/4        0 at t, q/t and wrong t            OK
+ii_9                                          4    3  0/4       0/4       0/4        0 at t, q/t and wrong t            OK
+ii_10                                         4    3  0/4       0/4       0/4        0 at t, q/t and wrong t            OK
+ii_11                                         4    3  0/4       0/4       0/4        0 at t, q/t and wrong t            OK
+ii_12                                         4    3  0/4       0/4       0/4        0 at t, q/t and wrong t            OK
+iii                                          28    6  0/4       0/4       4/4        0 at t, q/t, non-zero at wrong t   OK
+iii'                                        127    9  0/4       0/4       4/4        0 at t, q/t, non-zero at wrong t   OK
+iv                                           28    6  0/4       0/4       4/4        0 at t, q/t, non-zero at wrong t   OK
+iv'                                         127    9  0/4       0/4       4/4        0 at t, q/t, non-zero at wrong t   OK
+R6a_1                                         5    4  0/4       0/4       4/4        0 at t, q/t, non-zero at wrong t   OK
+R6b_1                                         5    4  0/4       0/4       4/4        0 at t, q/t, non-zero at wrong t   OK
+R7Om_1                                       10    4  0/4       0/4       0/4        0 at t, q/t and wrong t            OK
+R6a_2                                         5    4  0/4       0/4       4/4        0 at t, q/t, non-zero at wrong t   OK
+R6b_2                                         5    4  0/4       0/4       4/4        0 at t, q/t, non-zero at wrong t   OK
+R7Om_2                                       10    4  0/4       0/4       0/4        0 at t, q/t and wrong t            OK
+R6a_3                                         5    4  0/4       0/4       4/4        0 at t, q/t, non-zero at wrong t   OK
+R6b_3                                         5    4  0/4       0/4       4/4        0 at t, q/t, non-zero at wrong t   OK
+R7Om_3                                       10    4  0/4       0/4       0/4        0 at t, q/t and wrong t            OK
+R7_12                                        12    4  0/4       0/4       0/4        0 at t, q/t and wrong t            OK
+R7_13                                        12    4  0/4       0/4       0/4        0 at t, q/t and wrong t            OK
+R7_23                                        12    4  0/4       0/4       0/4        0 at t, q/t and wrong t            OK
+Zs_12_2_1                                    28    6  0/4       0/4       4/4        0 at t, q/t, non-zero at wrong t   OK
+Zs_12_2_2                                   127    9  0/4       0/4       4/4        0 at t, q/t, non-zero at wrong t   OK
+Zd_12_2_1                                    28    6  0/4       0/4       4/4        0 at t, q/t, non-zero at wrong t   OK
+Zd_12_2_2                                   127    9  0/4       0/4       4/4        0 at t, q/t, non-zero at wrong t   OK
+Zs_13_1_1                                    28    6  0/4       0/4       4/4        0 at t, q/t, non-zero at wrong t   OK
+Zs_13_1_2                                   127    9  0/4       0/4       4/4        0 at t, q/t, non-zero at wrong t   OK
+Zd_13_1_1                                    28    6  0/4       0/4       4/4        0 at t, q/t, non-zero at wrong t   OK
+Zd_13_1_2                                   127    9  0/4       0/4       4/4        0 at t, q/t, non-zero at wrong t   OK
+Zs_13_3_1                                    28    6  0/4       0/4       4/4        0 at t, q/t, non-zero at wrong t   OK
+Zs_13_3_2                                   127    9  0/4       0/4       4/4        0 at t, q/t, non-zero at wrong t   OK
+Zd_13_3_1                                    28    6  0/4       0/4       4/4        0 at t, q/t, non-zero at wrong t   OK
+Zd_13_3_2                                   127    9  0/4       0/4       4/4        0 at t, q/t, non-zero at wrong t   OK
+Zs_23_2_1                                    28    6  0/4       0/4       4/4        0 at t, q/t, non-zero at wrong t   OK
+Zs_23_2_2                                   127    9  0/4       0/4       4/4        0 at t, q/t, non-zero at wrong t   OK
+Zd_23_2_1                                    28    6  0/4       0/4       4/4        0 at t, q/t, non-zero at wrong t   OK
+Zd_23_2_2                                   127    9  0/4       0/4       4/4        0 at t, q/t, non-zero at wrong t   OK
+Zs_23_3_1                                    28    6  0/4       0/4       4/4        0 at t, q/t, non-zero at wrong t   OK
+Zs_23_3_2                                   127    9  0/4       0/4       4/4        0 at t, q/t, non-zero at wrong t   OK
+Zd_23_3_1                                    28    6  0/4       0/4       4/4        0 at t, q/t, non-zero at wrong t   OK
+Zd_23_3_2                                   127    9  0/4       0/4       4/4        0 at t, q/t, non-zero at wrong t   OK
+comm_L_OA1                                    8    5  0/4       0/4       0/4        0 at t, q/t and wrong t            OK
+comm_L_OA2                                   12    5  0/4       0/4       0/4        0 at t, q/t and wrong t            OK
+comm_L_OB13                                   8    5  0/4       0/4       0/4        0 at t, q/t and wrong t            OK
+comm_L_OB23                                  12    5  0/4       0/4       0/4        0 at t, q/t and wrong t            OK
+CTRL_iii_theta+1                             28    6  4/4       4/4       4/4        non-zero at t and q/t              OK
+CTRL_iii_L13                                 23    6  4/4       4/4       4/4        non-zero at t and q/t              OK
+CTRL_iv_plus1                                28    6  4/4       4/4       4/4        non-zero at t and q/t              OK
+CTRL_iv'_sign                               126    9  4/4       4/4       4/4        non-zero at t and q/t              OK
+CTRL_iv'_theta0                             120    9  4/4       4/4       4/4        non-zero at t and q/t              OK
+CTRL_D_sphere_coeffs                         28    6  4/4       4/4       4/4        non-zero at t and q/t              OK
+CTRL_R6a_2_minustheta                         5    4  4/4       4/4       4/4        non-zero at t and q/t              OK
+CTRL_R6b_1_coef                               6    4  4/4       4/4       4/4        non-zero at t and q/t              OK
+CTRL_R7_Om12-Om13                            10    4  4/4       4/4       4/4        non-zero at t and q/t              OK
+CTRL_comm_OA1_OB12                            2    2  4/4       4/4       4/4        non-zero at t and q/t              OK
+CTRL_ii_sign                                  4    3  4/4       4/4       4/4        non-zero at t and q/t              OK
+CTRL_comm_L_OA3                              12    5  4/4       4/4       4/4        non-zero at t and q/t              OK
+CTRL_comm_L_OB12                             12    5  4/4       4/4       4/4        non-zero at t and q/t              OK
+
+scratch/opcheck_pieces_C.txt:
+  relations vanishing at t and q/t: 61/61
+  controls non-zero at t and q/t: 13/13
+  wrong t: theta-dependent relations non-zero 30/30, theta-free relations still zero 31/31
+  duplicates (scalar multiples of an earlier relation, not counted): 0
+total time 0.07 s
+RESULT: PASS
+exit 0, .078573539 s

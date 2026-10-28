@@ -1,0 +1,27 @@
+degree bound: 10  parts: B  prime: 2147483629  q^(1/4) = 123457  theta = 987651
+generators: (i) 9  (ii) 12  deg (iii) = 6  deg (iv) = 6
+transcription, S_12 - (q^(1/2)-q^(-1/2))^2 (iii) in (i): 1
+transcription, (q^(1/2)-q^(-1/2))^2 (iv) equals its hand expansion: 1
+transcription, rot3(R6b_k) = R6a_k and rot3(R6a_k) = R6b_k, k = 1, 2, 3: 1
+transcription, rot3 maps (i) + (ii) onto itself: 1
+
+== part B: (i) + (ii) + (iii)
+starting twostd (i)+(ii)+(iii) at 0.4 s after the start of the script
+twostd (i)+(ii)+(iii): time (s) 532.5  basis size 1602  longest element 10  peak memory so far (MB) 706
+R6b_1 in (i)+(ii)+(iii): 1
+R6b_2 in (i)+(ii)+(iii): 1
+R6b_3 in (i)+(ii)+(iii): 1
+control, must be 0, R6b_1 + 1: 0
+control, must be 0, R6b_1 with theta + 1: 0
+control, must be 0, R6a_1 in (i)+(ii)+(iii) (rem:noomit (a)): 0
+control, must be 0, R6b_2 + 1: 0
+control, must be 0, R6b_2 with theta + 1: 0
+control, must be 0, R6a_2 in (i)+(ii)+(iii) (rem:noomit (a)): 0
+control, must be 0, R6b_3 + 1: 0
+control, must be 0, R6b_3 with theta + 1: 0
+control, must be 0, R6a_3 in (i)+(ii)+(iii) (rem:noomit (a)): 0
+
+total time of the bases (s): 533.1
+summary: transcription checks 4 (holding 4, expected 4),  membership lines run 3 (found 3, expected 3),  control lines run 9 (at 0 9, expected 9)
+all lines ran, all transcription checks hold, all memberships found and all controls 0: 1
+// run: Singular 4.3.2 in a cloud session, started in a folder outside the repository, settings PARTS=B, limits ulimit -v 1000000 and timeout 600, exit code 0, wall time 533.53 s, peak resident memory 716 MB, load average at start 0.08 (part A ran at the same time)

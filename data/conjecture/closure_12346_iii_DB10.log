@@ -1,0 +1,26 @@
+command: scratch/closure scratch/closure_rels.txt 12346 10 R4,iii =R6b_1,=R6b_2,=iiip,R6b_1_plus1,R6b_1_thpert,R6b_2_thpert,R6b_1_topplus1,R6b_1_d2plus1,R6b_2_topplus1,iiip_topplus1
+closure.cpp: p = 268435399, letters 12346 (hexagon indices, O_1..O_6 = OA1,OB12,OA2,OB23,OA3,OB13), DB = 10
+traces of length <= DB: 384423 (by length: 1 5 19 66 221 728 2380 7753 25213 81927 266110), 0.829405 s
+generators (the commutations (i) built in): R4_1 R4_2 R4_3 R4_4 R4_5 R4_6 R4_7 R4_8 iii
+sign grading: the parity vectors inside the generators span a subgroup of order 2 of (Z/2)^6 [010101]
+hash of the generator polynomials: a574d0344e150bef
+  rows 200000, products 552637, entries 1181242, 1.1462 s, data 40.016 MB, peak 33.3203 MB
+  30.8475 s: rows 364591, products 1067210, entries 18457062, multiplying degree 9, rows of degree < DB left 1639, data 171.266 MB, peak 169.121 MB
+  60.9067 s: rows 365802, products 1076320, entries 21908596, multiplying degree 9, rows of degree < DB left 728, data 203.266 MB, peak 195.371 MB
+closed: no row of degree < DB is left to multiply, 1083600 products
+dim W = 367138 (by degree: 0 0 0 8 67 370 1626 6293 22574 77422 258778), traces not leading: 17285 (by length: 1 5 19 58 154 358 754 1460 2639 4505 7332)
+entries 25768725, 81.8691 s, data 235.266 MB, peak 224.871 MB
+1: does not reduce, leading trace empty  [must not reduce: 1]
+R6b_1: reduces to 0  [must reduce: 1]
+R6b_2: reduces to 0  [must reduce: 1]
+iiip: reduces to 0  [must reduce: 1]
+R6b_1_plus1: does not reduce, leading trace empty (not homogeneous for the grading)  [must not reduce: 1]
+R6b_1_thpert: does not reduce, leading trace 4  [must not reduce: 1]
+R6b_2_thpert: does not reduce, leading trace 6  [must not reduce: 1]
+R6b_1_topplus1: does not reduce, leading trace 1261  [must not reduce: 1]
+R6b_1_d2plus1: does not reduce, leading trace 26  [must not reduce: 1]
+R6b_2_topplus1: does not reduce, leading trace 3243  [must not reduce: 1]
+iiip_topplus1: does not reduce, leading trace 243434343  [must not reduce: 1]
+tags as expected: 11 of 11
+total 81.8701 s, peak 224.871 MB
+exit 0, wall 81.9 s

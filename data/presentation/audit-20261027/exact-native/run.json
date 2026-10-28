@@ -1,0 +1,493 @@
+{
+  "scope": "Theorem 4.8 with both relations of each sphere",
+  "python_version": "3.13.2",
+  "limits": {
+    "memory_mib_per_job": 4096,
+    "wall_seconds_per_job": 300.0,
+    "cpu_cores_per_job": 2
+  },
+  "runner_sha256": "3202f1c6b98ffb2d951fa38838059ec378f1df52eef92709ee368dfd0e2b4881",
+  "started_utc": "2026-10-26T17:14:26.144154+00:00",
+  "status": "passed",
+  "runs": [
+    {
+      "name": "version",
+      "started_utc": "2026-10-26T17:14:26.168115+00:00",
+      "status": "passed",
+      "applied_cores": 2,
+      "pid": 55312,
+      "exit_code": 0,
+      "peak_process_memory_bytes": 146927616,
+      "peak_job_memory_bytes": 148246528,
+      "ended_utc": "2026-10-26T17:14:26.295008+00:00",
+      "elapsed_seconds": 0.127,
+      "has_engine_errors": false,
+      "version": "Singular for x86_64-CYGWIN_NT-10.0-26300 version 4.4.1 (44105, 64 bit) Oct 26 2026 11:51:23",
+      "checks": [],
+      "valid_result": true
+    },
+    {
+      "name": "verify",
+      "started_utc": "2026-10-26T17:14:26.323955+00:00",
+      "status": "passed",
+      "script": "code/r6-rank-one/verify.sing",
+      "sha256": "c2ae8c1f485975d2754db1347499606b2b1470ccb18fe0c5ff6de6a28153d14f",
+      "applied_cores": 2,
+      "pid": 10084,
+      "exit_code": 0,
+      "peak_process_memory_bytes": 147005440,
+      "peak_job_memory_bytes": 148332544,
+      "ended_utc": "2026-10-26T17:14:26.420734+00:00",
+      "elapsed_seconds": 0.097,
+      "has_engine_errors": false,
+      "checks": [
+        {
+          "label": "free algebra:",
+          "actual": [
+            1
+          ],
+          "expected": [
+            1
+          ],
+          "category": "required",
+          "passed": true
+        },
+        {
+          "label": "variables do not commute:",
+          "actual": [
+            1
+          ],
+          "expected": [
+            1
+          ],
+          "category": "required",
+          "passed": true
+        },
+        {
+          "label": "defining relation reduces to zero:",
+          "actual": [
+            1
+          ],
+          "expected": [
+            1
+          ],
+          "category": "required",
+          "passed": true
+        },
+        {
+          "label": "reversed relation stays nonzero:",
+          "actual": [
+            1
+          ],
+          "expected": [
+            1
+          ],
+          "category": "required",
+          "passed": true
+        }
+      ],
+      "valid_result": true
+    },
+    {
+      "name": "relabel",
+      "started_utc": "2026-10-26T17:14:26.439388+00:00",
+      "status": "passed",
+      "script": "code/r6-rank-one/relabel.py",
+      "sha256": "1b011ddd8499635f59c05091bc2c2523c8b4268f4a687b24145ead775a326f0f",
+      "applied_cores": 2,
+      "pid": 24080,
+      "exit_code": 0,
+      "peak_process_memory_bytes": 49754112,
+      "peak_job_memory_bytes": 51032064,
+      "ended_utc": "2026-10-26T17:14:27.121642+00:00",
+      "elapsed_seconds": 0.682,
+      "has_engine_errors": false,
+      "checks": [
+        {
+          "label": "sigma(R6a_2) = R6a_3",
+          "actual": true,
+          "expected": true,
+          "category": "required",
+          "passed": true
+        },
+        {
+          "label": "tau(R6a_2) = R6a_1",
+          "actual": true,
+          "expected": true,
+          "category": "required",
+          "passed": true
+        },
+        {
+          "label": "sigma(D^(1)_12) = D^(1)_13",
+          "actual": true,
+          "expected": true,
+          "category": "required",
+          "passed": true
+        },
+        {
+          "label": "tau(D^(1)_13) = D^(2)_23",
+          "actual": true,
+          "expected": true,
+          "category": "required",
+          "passed": true
+        },
+        {
+          "label": "tau(D^(1)_12) = D^(2)_12 + theta[A2,A1]X",
+          "actual": true,
+          "expected": true,
+          "category": "required",
+          "passed": true
+        },
+        {
+          "label": "sigma(D^(3)_23) = D^(2)_23 + theta[A3,A2]X",
+          "actual": true,
+          "expected": true,
+          "category": "required",
+          "passed": true
+        },
+        {
+          "label": "sigma(E^(1)_12) = E^(1)_13",
+          "actual": true,
+          "expected": true,
+          "category": "required",
+          "passed": true
+        },
+        {
+          "label": "tau(E^(1)_13) = E^(2)_23",
+          "actual": true,
+          "expected": true,
+          "category": "required",
+          "passed": true
+        },
+        {
+          "label": "tau(E^(1)_12) = E^(2)_12 + theta[A2,A1]X",
+          "actual": true,
+          "expected": true,
+          "category": "required",
+          "passed": true
+        },
+        {
+          "label": "sigma(E^(3)_23) = E^(2)_23 + theta[A3,A2]X",
+          "actual": true,
+          "expected": true,
+          "category": "required",
+          "passed": true
+        },
+        {
+          "label": "I3(R6a_3) = R6b_3",
+          "actual": true,
+          "expected": true,
+          "category": "required",
+          "passed": true
+        },
+        {
+          "label": "I3(R6a_2) = R6b_2",
+          "actual": true,
+          "expected": true,
+          "category": "required",
+          "passed": true
+        },
+        {
+          "label": "I3(R6a_1) = R6b_1",
+          "actual": true,
+          "expected": true,
+          "category": "required",
+          "passed": true
+        }
+      ],
+      "valid_result": true
+    },
+    {
+      "name": "structure",
+      "started_utc": "2026-10-26T17:14:27.143875+00:00",
+      "status": "passed",
+      "script": "code/r6-rank-one/structure.sing",
+      "sha256": "11d9245b593a2b5a0ed153377c6f0cdc5ae7e1edc41ebfca3f1af1a7147d6ff0",
+      "applied_cores": 2,
+      "pid": 45584,
+      "exit_code": 0,
+      "peak_process_memory_bytes": 151650304,
+      "peak_job_memory_bytes": 152932352,
+      "ended_utc": "2026-10-26T17:14:29.366410+00:00",
+      "elapsed_seconds": 2.222,
+      "has_engine_errors": false,
+      "checks": [
+        {
+          "label": "(S0) the identity [2][Y,P] = ... of the proof of (b), step (v):",
+          "actual": [
+            1
+          ],
+          "expected": [
+            1
+          ],
+          "category": "required",
+          "passed": true
+        },
+        {
+          "label": "(S1) P commutes with A1, B13, A3 (A2 is central mod T):",
+          "actual": [
+            1,
+            1,
+            1
+          ],
+          "expected": [
+            1,
+            1,
+            1
+          ],
+          "category": "required",
+          "passed": true
+        },
+        {
+          "label": "(S2) P symmetric:",
+          "actual": [
+            1
+          ],
+          "expected": [
+            1
+          ],
+          "category": "required",
+          "passed": true
+        },
+        {
+          "label": "(S6) C commutes with A1, B13, A3:",
+          "actual": [
+            1,
+            1,
+            1
+          ],
+          "expected": [
+            1,
+            1,
+            1
+          ],
+          "category": "required",
+          "passed": true
+        },
+        {
+          "label": "(S5) [W,W'], [Y,V], [Y,V-]:",
+          "actual": [
+            1,
+            1,
+            1
+          ],
+          "expected": [
+            1,
+            1,
+            1
+          ],
+          "category": "required",
+          "passed": true
+        },
+        {
+          "label": "(S3) D = [2](k2 - e2) - XZ rho/s^2 mod T:",
+          "actual": [
+            1
+          ],
+          "expected": [
+            1
+          ],
+          "category": "required",
+          "passed": true
+        },
+        {
+          "label": "(S4) E = -X(L-[2]) rho/s^2 mod T:",
+          "actual": [
+            1
+          ],
+          "expected": [
+            1
+          ],
+          "category": "required",
+          "passed": true
+        },
+        {
+          "label": "(S7) X, Y, Z in ([Y,XZ], X(L-[2])):",
+          "actual": [
+            1,
+            1,
+            1
+          ],
+          "expected": [
+            1,
+            1,
+            1
+          ],
+          "category": "required",
+          "passed": true
+        },
+        {
+          "label": "(S8) R6a3 in T5 + (R6a2):",
+          "actual": [
+            1
+          ],
+          "expected": [
+            1
+          ],
+          "category": "required",
+          "passed": true
+        },
+        {
+          "label": "     R6a2 in T5 + (R6a3):",
+          "actual": [
+            1
+          ],
+          "expected": [
+            1
+          ],
+          "category": "required",
+          "passed": true
+        },
+        {
+          "label": "(S9) tau(R6a3) = R6a3 mod rho(T_2):",
+          "actual": [
+            1
+          ],
+          "expected": [
+            1
+          ],
+          "category": "required",
+          "passed": true
+        }
+      ],
+      "valid_result": true
+    },
+    {
+      "name": "ghost",
+      "started_utc": "2026-10-26T17:14:29.398256+00:00",
+      "status": "passed",
+      "script": "code/r6-rank-one/ghost.sing",
+      "sha256": "73d9162376824efd239289c373514180fbe72829540d49ea81408300dd0e979c",
+      "applied_cores": 2,
+      "pid": 52524,
+      "exit_code": 0,
+      "peak_process_memory_bytes": 166965248,
+      "peak_job_memory_bytes": 168259584,
+      "ended_utc": "2026-10-26T17:14:43.356692+00:00",
+      "elapsed_seconds": 13.958,
+      "has_engine_errors": false,
+      "checks": [
+        {
+          "label": "Does R6a2 reduce to 0 modulo the degree-bounded basis of I_2? (0 = no, consistent with Lemma ghost (b), not a proof of it):",
+          "actual": [
+            0
+          ],
+          "expected": [
+            0
+          ],
+          "category": "expected_nonzero_diagnostic",
+          "passed": true
+        },
+        {
+          "label": "Lemma ghost (a), r*a1, a1*r, r*a3, a3*r, r*b13, b13*r:",
+          "actual": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "expected": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "category": "required",
+          "passed": true
+        },
+        {
+          "label": "Lemma ghost (a), (a2^2+c)*r:",
+          "actual": [
+            1
+          ],
+          "expected": [
+            1
+          ],
+          "category": "required",
+          "passed": true
+        },
+        {
+          "label": "(not used) D^(3)_23, E^(3)_23 in I_2:",
+          "actual": [
+            1,
+            1
+          ],
+          "expected": [
+            1,
+            1
+          ],
+          "category": "unused_diagnostic",
+          "passed": true
+        },
+        {
+          "label": "(not used) D^(1)_13, E^(1)_13 in T5+(D^(1)_12,E^(1)_12):",
+          "actual": [
+            1,
+            1
+          ],
+          "expected": [
+            1,
+            1
+          ],
+          "category": "unused_diagnostic",
+          "passed": true
+        },
+        {
+          "label": "(not used) R7 for C23:",
+          "actual": [
+            1
+          ],
+          "expected": [
+            1
+          ],
+          "category": "unused_diagnostic",
+          "passed": true
+        },
+        {
+          "label": "(not used) D^(1)_12, E^(1)_12 in T5+(D^(1)_13,E^(1)_13):",
+          "actual": [
+            1,
+            1
+          ],
+          "expected": [
+            1,
+            1
+          ],
+          "category": "unused_diagnostic",
+          "passed": true
+        },
+        {
+          "label": "Step 4, Om(b23,a2) - Om(a2,b23) in the ideal of the torus <a2,b23>:",
+          "actual": [
+            1
+          ],
+          "expected": [
+            1
+          ],
+          "category": "required",
+          "passed": true
+        },
+        {
+          "label": "Step 4 (I3 is an involution), I3((iii)) - D^(2)_12, I3((iii')) - E^(2)_12 in the torus ideal, up to [a1,a2]:",
+          "actual": [
+            1,
+            1
+          ],
+          "expected": [
+            1,
+            1
+          ],
+          "category": "required",
+          "passed": true
+        }
+      ],
+      "valid_result": true
+    }
+  ],
+  "sympy_version": "1.14.0",
+  "ended_utc": "2026-10-26T17:14:43.391215+00:00"
+}

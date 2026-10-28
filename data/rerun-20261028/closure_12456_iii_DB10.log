@@ -1,0 +1,18 @@
+command: scratch/closure scratch/closure_rels.txt 12456 10 R4,iii =R6b_1,=R6b_3,=iiip
+closure.cpp: p = 268435399, letters 12456 (hexagon indices, O_1..O_6 = OA1,OB12,OA2,OB23,OA3,OB13), DB = 10
+traces of length <= DB: 384423 (by length: 1 5 19 66 221 728 2380 7753 25213 81927 266110), 1.15781 s
+generators (the commutations (i) built in): R4_1 R4_2 R4_3 R4_4 R4_9 R4_10 R4_11 R4_12 iii
+sign grading: the parity vectors inside the generators span a subgroup of order 2 of (Z/2)^6 [010101]
+hash of the generator polynomials: 3c243e0b99493ed3
+  rows 200000, products 547011, entries 1079479, 1.50552 s, data 40.016 MB, peak 32.832 MB
+  31.1819 s: rows 364684, products 1067810, entries 16508623, multiplying degree 9, rows of degree < DB left 1579, data 139.266 MB, peak 154.285 MB
+  61.2185 s: rows 366712, products 1081190, entries 20866677, multiplying degree 9, rows of degree < DB left 241, data 171.266 MB, peak 187.535 MB
+closed: no row of degree < DB is left to multiply, 1083600 products
+dim W = 367138 (by degree: 0 0 0 8 67 370 1626 6293 22574 77422 258778), traces not leading: 17285 (by length: 1 5 19 58 154 358 754 1460 2639 4505 7332)
+entries 20975421, 64.1773 s, data 203.266 MB, peak 188.41 MB
+1: does not reduce, leading trace empty  [must not reduce: 1]
+R6b_1: reduces to 0  [must reduce: 1]
+R6b_3: reduces to 0  [must reduce: 1]
+iiip: reduces to 0  [must reduce: 1]
+tags as expected: 4 of 4
+total 64.1779 s, peak 188.41 MB

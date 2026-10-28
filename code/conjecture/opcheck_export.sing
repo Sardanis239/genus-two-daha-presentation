@@ -1,0 +1,165 @@
+// opcheck_export.sing: writes, modulo a prime p at one point (q^(1/4), theta) = (QV, TV), the relations of Theorem thm:ghostpres
+// and of Conjecture rem:r6check of notes/glued-daha.tex, for opcheck.cpp (next to this file), which checks that they vanish as
+// difference operators. It writes two files: OUT at theta and OUT1 at theta + 1. opcheck.cpp compares them to decide which
+// relations depend on theta (those whose coefficients differ), and so which ones must fail at a wrong t.
+//
+// WHAT IT WRITES. A first comment line "# p=... Q=... th=...", then one line per term, "label|coefficient|letters", letters =
+// hexagon indices 1..6 of O_1..O_6 = OA1, OB12, OA2, OB23, OA3, OB13, comma separated, empty for the constant term (the
+// format of code/presentation/stepf_export.sing). Labels:
+//   i_1..i_9        the commutations (i) of ssec:piecelist (= R1-R3)
+//   ii_1..ii_12     the cubic relations (ii) of the six tori (= R4)
+//   iii, iii', iv, iv'   the two Zhedanov relations of the sphere S_12 and of the dual sphere for {1,2}, typed from the
+//                   displayed formulas of ssec:piecelist, with L = Omega(OA1,OB13) - [2]
+//   R6a_k, R6b_k, R7Om_k (k = 1,2,3)   R6 and R7 (Om form of step (f)) from code/presentation/stepf_rels.sing, sfRk
+//   R7_12, R7_13, R7_23   R7 in the form of sssec:rels, Omega(OA_i,OB_ik) - Omega(OA_j,OB_jk)
+//   Zs_ij_l_1, Zs_ij_l_2   both Zhedanov relations of Theorem thm:casimir(c) for every {i,j} and L = Omega(OA_l,OB_lk) - [2],
+//                   l in {i,j}, except Zs_12_1_*, which are (iii), (iii')
+//   Zd_ij_l_1, Zd_ij_l_2   both relations of Theorem thm:dual for every {i,j} and l, except Zd_12_1_*, which are (iv), (iv')
+//   comm_L_*        [L, OA1], [L, OA2], [L, OB13], [L, OB23]: Theorem thm:casimir(b) for {1,2}, and the commutation of
+//                   OA1, OA2 with L of Theorem thm:dual
+//   CTRL_*          controls, deliberately wrong relations that must NOT vanish (listed at the end of this file)
+// and a last line "# end: 61 relations, 13 controls", which opcheck.cpp checks against what it has read.
+// Coefficients are reduced modulo p. theta is a free number here: opcheck.cpp recovers t from (q^(1/4), theta), so choose TV
+// with "opcheck theta" (step 2 in the header of opcheck.cpp) for the operators to exist modulo p.
+//
+// NO DUPLICATES. D = D^(1)_12 and E = E^(1)_12 (sssec:twoholed, Remark rem:firstonly), and Zs_12_1_*, Zd_12_1_*, are the same
+// polynomials as (iii), (iii'), (iv), (iv'). They are not written again, so every relation in the file counts once. Instead
+// the script compares them as polynomials with the typed (iii)-(iv') and prints the four lines below. D and E are built by
+// the procs zhed1, zhed2, qc, Om copied from code/conjecture/firstonly.sing and code/conjecture/ghost.sing (renamed oc...),
+// so these lines check the typed formulas against those two scripts.
+//
+// Why the output means what it says: the file is only a transcription, the check is opcheck.cpp. Singular pitfalls handled:
+// proc and variable names carry the prefix oc (stepf_rels.sing uses sf), powers are bracketed before a division.
+//
+// RUN, from the repository root, after choosing theta with opcheck.cpp (step 2 of its header: for p = 2147483629,
+// q^(1/4) = 123457, t = 4242 it prints theta = 1919541246, the defaults below). Windows cmd, each line followed by Enter:
+//   set P=2147483629
+//   set QV=123457
+//   set TV=1919541246
+//   set OUT=scratch/opcheck_pieces.txt
+//   Singular.cmd -q code/conjecture/opcheck_export.sing
+// Linux:
+//   P=2147483629 QV=123457 TV=1919541246 OUT=scratch/opcheck_pieces.txt Singular -q code/conjecture/opcheck_export.sing
+// Variables: P the prime (default 2147483629, at most 2147483647), QV = q^(1/4) mod p, TV = theta mod p, OUT the output file
+// at theta (default scratch/opcheck_pieces.txt, the folder scratch must exist), OUT1 the output file at theta + 1 (default:
+// OUT with "_th1" before ".txt"), RELS the path of stepf_rels.sing (default code/presentation/stepf_rels.sing, read with
+// execute(read(...)) so that the script runs from the repository root).
+// Expected screen output, about 1.5 s, under 20 MB (data/conjecture/rewrites-20261027/opcheck_test_A.log):
+//   D = (iv), E = (iv'): 1 1
+//   Zd_12_1_1 = (iv), Zd_12_1_2 = (iv'): 1 1
+//   Zs_12_1_1 = (iii), Zs_12_1_2 = (iii'): 1 1
+//   written scratch/opcheck_pieces.txt with 74 relations (61 relations, 13 controls) at theta
+//   written scratch/opcheck_pieces_th1.txt with 74 relations (61 relations, 13 controls) at theta + 1
+// A 0 in the first three lines would mean that the typed formulas and those of firstonly.sing and ghost.sing differ.
+LIB "freegb.lib";
+string env = system("getenv", "P"); string PV = "2147483629"; if (env != "") { PV = env; }
+env = system("getenv", "QV"); string QV = "123457"; if (env != "") { QV = env; }
+env = system("getenv", "TV"); string TV = "1919541246"; if (env != "") { TV = env; }
+env = system("getenv", "OUT"); string OUT = "scratch/opcheck_pieces.txt"; if (env != "") { OUT = env; }
+string OUT1 = OUT + "_th1";
+if (size(OUT) > 4) { if (OUT[size(OUT) - 3, 4] == ".txt") { OUT1 = OUT[1, size(OUT) - 4] + "_th1.txt"; } }
+env = system("getenv", "OUT1"); if (env != "") { OUT1 = env; }
+env = system("getenv", "RELS"); string RELS = "code/presentation/stepf_rels.sing"; if (env != "") { RELS = env; }
+execute("ring r0 = " + PV + ",(o1,o2,o3,o4,o5,o6,h),dp;");
+def R = freeAlgebra(r0, 10);
+setring R;
+execute("number Q = " + QV + ";"); execute("number th = " + TV + ";");
+execute(read(RELS));
+number ocS = Q^2 - 1/Q^2; number ocB2 = Q^2 + 1/Q^2;
+
+// one line per term, as in stepf_export.sing
+proc ocLines(poly ocf, string oclab) { string oco; int oci; int ocj; intvec ocw; string ocws;
+  for (oci = 1; oci <= size(ocf); oci++) { ocw = sfLetters(ocf[oci]); ocws = "";
+    if (ocw[1] != 0) { for (ocj = 1; ocj <= size(ocw); ocj++) { if (ocj > 1) { ocws = ocws + ","; } ocws = ocws + string(ocw[ocj]); } }
+    oco = oco + oclab + "|" + string(leadcoef(ocf[oci])) + "|" + ocws + newline; }
+  if (size(ocf) == 0) { oco = oclab + "|0|" + newline; }
+  return(oco); }
+
+// the six letters by name
+poly A1 = var(1); poly B12 = var(2); poly A2 = var(3); poly B23 = var(4); poly A3 = var(5); poly B13 = var(6);
+proc ocA(int oci) { if (oci == 1) { return(var(1)); } if (oci == 2) { return(var(3)); } return(var(5)); }
+// OB_{ab} for a pair {a,b}
+proc ocB(int oca, int ocb) { int ocm = oca + ocb; if (ocm == 3) { return(var(2)); } if (ocm == 4) { return(var(6)); } return(var(4)); }
+
+// ---- typed from ssec:piecelist: [X,Y]_{q^j} = sfQc(X,Y,j), Omega = sfOmega, L = Omega(OA1,OB13) - [2] ----
+poly L = sfOmega(A1, B13) - ocB2;
+proc ocIII(poly ocL, number octh) {
+  return(sfQc(B12, sfQc(B12, ocL, 2), -2) + ocB2^2*ocL + octh*B13*B23*B12 - ocB2*(B13*B13 + B23*B23 + octh^2 - 4)); }
+proc ocIIIp(poly ocL, number octh) {
+  return(sfQc(ocL, sfQc(ocL, B12, 2), -2) + ocB2^2*B12 + octh*B13*B23*ocL - ocB2*octh*B13*B23); }
+proc ocIV(poly ocL, number octh) {
+  return(sfQc(A3, sfQc(A3, ocL, 2), -2) + ocB2^2*ocL + octh*A1*A2*A3 - ocB2*(A1*A1 + A2*A2 + octh^2 - 4)); }
+proc ocIVp(poly ocL, number octh, int ocsg) {
+  return(sfQc(ocL, sfQc(ocL, A3, 2), -2) + ocB2^2*A3 + ocsg*octh*A1*A2*ocL - ocB2*octh*A1*A2); }
+
+// ---- copied from code/conjecture/firstonly.sing and code/conjecture/ghost.sing (qc, Om, zhed1, zhed2), with the prefix oc ----
+// They read the global th, so the second file (theta + 1) is written after th = th + 1.
+proc ocQc(poly ocx, poly ocy, int ocj) { return(((Q^ocj)*ocx*ocy - (1/Q^ocj)*ocy*ocx)/ocS); }
+proc ocOm(poly oca, poly ocb) { poly occc = ocQc(ocb,oca,1); return(-Q*ocb*oca*occc + Q^2*ocb*ocb + (1/Q^2)*oca*oca + Q^2*occc*occc); }
+proc ocZhed1(poly ocL, poly occhi, poly ocu, poly ocv) {
+  return(ocQc(occhi, ocQc(occhi, ocL, 2), -2) + ocB2^2*ocL + th*ocu*ocv*occhi - ocB2*(ocu*ocu + ocv*ocv + th^2 - 4)); }
+proc ocZhed2(poly ocL, poly occhi, poly ocu, poly ocv) {
+  return(ocQc(ocL, ocQc(ocL, occhi, 2), -2) + ocB2^2*occhi + th*ocu*ocv*ocL - ocB2*th*ocu*ocv); }
+
+poly ocLc = ocOm(A1, B13) - ocB2;
+"D = (iv), E = (iv'):", ocZhed1(ocLc, A3, A1, A2) - ocIV(L, th) == 0, ocZhed2(ocLc, A3, A1, A2) - ocIVp(L, th, 1) == 0;
+"Zd_12_1_1 = (iv), Zd_12_1_2 = (iv'):", ocZhed1(ocOm(ocA(1), ocB(1, 3)) - ocB2, ocA(3), ocA(1), ocA(2)) - ocIV(L, th) == 0,
+  ocZhed2(ocOm(ocA(1), ocB(1, 3)) - ocB2, ocA(3), ocA(1), ocA(2)) - ocIVp(L, th, 1) == 0;
+"Zs_12_1_1 = (iii), Zs_12_1_2 = (iii'):", ocZhed1(ocOm(ocA(1), ocB(1, 3)) - ocB2, ocB(1, 2), ocB(1, 3), ocB(2, 3)) - ocIII(L, th) == 0,
+  ocZhed2(ocOm(ocA(1), ocB(1, 3)) - ocB2, ocB(1, 2), ocB(1, 3), ocB(2, 3)) - ocIIIp(L, th) == 0;
+
+// all relations and controls at the current value of the global th. ocN[1] = relations, ocN[2] = controls
+intvec ocN = 0, 0;
+proc ocAll() { string oca; int ock; int oci; int ocj; int ocl; int occ; int ocq; ideal ocI; poly ocLl; intvec ocn = 0, 0;
+  oca = "# p=" + PV + " Q=" + QV + " th=" + string(th) + newline;
+  ocI = sfR123(); for (ock = 1; ock <= size(ocI); ock++) { oca = oca + ocLines(ocI[ock], "i_" + string(ock)); ocn[1] = ocn[1] + 1; }
+  ocI = sfR4all(); for (ock = 1; ock <= size(ocI); ock++) { oca = oca + ocLines(ocI[ock], "ii_" + string(ock)); ocn[1] = ocn[1] + 1; }
+  oca = oca + ocLines(ocIII(L, th), "iii") + ocLines(ocIIIp(L, th), "iii'");
+  oca = oca + ocLines(ocIV(L, th), "iv") + ocLines(ocIVp(L, th, 1), "iv'"); ocn[1] = ocn[1] + 4;
+  for (ock = 1; ock <= 3; ock++) {
+    oca = oca + ocLines(sfRk(3, ock), "R6a_" + string(ock)) + ocLines(sfRk(4, ock), "R6b_" + string(ock))
+      + ocLines(sfRk(5, ock), "R7Om_" + string(ock)); ocn[1] = ocn[1] + 3; }
+  // R7_ij = Omega(OA_i, OB_ik) - Omega(OA_j, OB_jk), k the third index
+  for (oci = 1; oci <= 3; oci++) { for (ocj = oci + 1; ocj <= 3; ocj++) { ock = 6 - oci - ocj;
+    oca = oca + ocLines(sfOmega(ocA(oci), ocB(oci, ock)) - sfOmega(ocA(ocj), ocB(ocj, ock)), "R7_" + string(oci) + string(ocj)); ocn[1] = ocn[1] + 1; } }
+  // Theorem thm:casimir(c) and Theorem thm:dual for every pair {i,j} and both tori l, without the duplicates Zs_12_1_*, Zd_12_1_*
+  for (oci = 1; oci <= 3; oci++) { for (ocj = oci + 1; ocj <= 3; ocj++) { ock = 6 - oci - ocj;
+    for (occ = 1; occ <= 2; occ++) { if (occ == 1) { ocl = oci; } else { ocl = ocj; }
+      if (oci != 1 or ocj != 2 or ocl != 1) {  // (no "continue": in a Singular for loop it skips the increment)
+        ocLl = ocOm(ocA(ocl), ocB(ocl, ock)) - ocB2;
+        oca = oca + ocLines(ocZhed1(ocLl, ocB(oci, ocj), ocB(oci, ock), ocB(ocj, ock)), "Zs_" + string(oci) + string(ocj) + "_" + string(ocl) + "_1");
+        oca = oca + ocLines(ocZhed2(ocLl, ocB(oci, ocj), ocB(oci, ock), ocB(ocj, ock)), "Zs_" + string(oci) + string(ocj) + "_" + string(ocl) + "_2");
+        oca = oca + ocLines(ocZhed1(ocLl, ocA(ock), ocA(oci), ocA(ocj)), "Zd_" + string(oci) + string(ocj) + "_" + string(ocl) + "_1");
+        oca = oca + ocLines(ocZhed2(ocLl, ocA(ock), ocA(oci), ocA(ocj)), "Zd_" + string(oci) + string(ocj) + "_" + string(ocl) + "_2");
+        ocn[1] = ocn[1] + 4; } } } }
+  oca = oca + ocLines(L*A1 - A1*L, "comm_L_OA1") + ocLines(L*A2 - A2*L, "comm_L_OA2");
+  oca = oca + ocLines(L*B13 - B13*L, "comm_L_OB13") + ocLines(L*B23 - B23*L, "comm_L_OB23"); ocn[1] = ocn[1] + 4;
+
+  // ---- controls: each must NOT vanish ----
+  oca = oca + ocLines(ocIII(L, th + 1), "CTRL_iii_theta+1");                       // (iii) at a wrong theta
+  oca = oca + ocLines(ocIII(sfOmega(A1, B12) - ocB2, th), "CTRL_iii_L13");         // (iii) with the Casimir of S_13
+  oca = oca + ocLines(ocIV(L, th) + 1, "CTRL_iv_plus1");                           // (iv) + 1
+  oca = oca + ocLines(ocIVp(L, th, -1), "CTRL_iv'_sign");                          // (iv') with -theta OA1 OA2 L
+  oca = oca + ocLines(ocIVp(L, number(0), 1), "CTRL_iv'_theta0");                  // (iv') without its theta terms
+  oca = oca + ocLines(ocZhed1(ocOm(A1, B13) - ocB2, A3, B13, B23), "CTRL_D_sphere_coeffs"); // D with OB13, OB23 for OA1, OA2
+  oca = oca + ocLines(sfRk(3, 2) + 2*ocS^2*th*A2, "CTRL_R6a_2_minustheta");        // R6a_2 with theta -> -theta
+  oca = oca + ocLines(sfRk(4, 1) - A3*B13*B12*A3, "CTRL_R6b_1_coef");              // R6b_1 with [2] -> [2] + 1 in one term
+  oca = oca + ocLines(sfOmega(A1, B13) - sfOmega(A1, B12), "CTRL_R7_Om12-Om13");   // two different Casimirs
+  oca = oca + ocLines(A1*B12 - B12*A1, "CTRL_comm_OA1_OB12");                      // an intersecting pair
+  oca = oca + ocLines(sfR4(A1, B12) - 2*ocS^2*B12, "CTRL_ii_sign");                // R4(OA1,OB12) with -(q^(1/2)-q^(-1/2))^2 B
+  oca = oca + ocLines(L*A3 - A3*L, "CTRL_comm_L_OA3");                             // Omega_12 does not commute with OA3
+  oca = oca + ocLines(L*B12 - B12*L, "CTRL_comm_L_OB12");                          // nor with OB12 (Prop. casimirop)
+  ocn[2] = 13;
+  ocN = ocn;
+  // the end line, which opcheck.cpp compares with the labels it has read, so that a cut-off file is detected
+  oca = oca + "# end: " + string(ocn[1]) + " relations, " + string(ocn[2]) + " controls" + newline;
+  return(oca); }
+
+string all = ocAll();
+write(":w " + OUT, all);
+"written", OUT, "with", ocN[1] + ocN[2], "relations (" + string(ocN[1]) + " relations, " + string(ocN[2]) + " controls) at theta";
+th = th + 1;
+all = ocAll();
+write(":w " + OUT1, all);
+"written", OUT1, "with", ocN[1] + ocN[2], "relations (" + string(ocN[1]) + " relations, " + string(ocN[2]) + " controls) at theta + 1";
+quit;

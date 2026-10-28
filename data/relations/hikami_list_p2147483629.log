@@ -1,0 +1,62 @@
+modulo a prime, degree bound: 9  parts: H,N,R  prime: 2147483629  q^(1/4) = 123457  theta = 987651
+generators: (i) 9  (ii) 12  deg (iv) = 6  deg (iv') = 9  deg R7_12 = 4  deg R5b_1 = 3  deg S_12 = 6
+transcription, (q^(1/2)-q^(-1/2))^2 (iv) equals its hand expansion: 1
+transcription, rot3(R6a_k) = R6b_k, k = 1, 2, 3: 1
+transcription, R6b(j,i) - R6b(i,j) = -[R5b(i,j), OA_k] modulo (i) (eq:swap), k = 1, 2, 3: 1
+transcription, rot3(R5b_1) = -R5b_1: 1
+transcription, rot3 of (iv), (iv'), R7_12 contains at most two OA, rot3(R5b_1) three: 1
+
+== part H: (i) + (ii) + (iv) + (iv') + R7_12 + R5b_1
+starting twostd H at 0.1 s after the start of the script
+twostd H: time (s) 55.7  basis size 266  longest element 9  peak memory so far (MB) 23
+question, S_12 in H: 1
+question, R6b_1 in H: 1
+question, R6b_2 in H: 1
+question, R6b_3 in H: 1
+known membership, R6a_1 in H (lem:r6pieces): 1
+known membership, R6a_2 in H (lem:r6pieces): 1
+known membership, R6a_3 in H (lem:r6pieces): 1
+control, must be 0, S_12 + 1 in H: 0
+control, must be 0, S_12 with theta + 1 in H: 0
+control, must be 0, R6b_1 + 1 in H: 0
+control, must be 0, R6b_1 with theta + 1 in H: 0
+control, must be 0, R6b_2 + 1 in H: 0
+control, must be 0, R6b_2 with theta + 1 in H: 0
+control, must be 0, R6b_3 + 1 in H: 0
+control, must be 0, R6b_3 with theta + 1 in H: 0
+
+== part N: (i) + (ii) + (iv) + (iv') + R7_12, without R5b_1
+starting twostd N at 55.8 s after the start of the script
+twostd N: time (s) 67.0  basis size 1033  longest element 9  peak memory so far (MB) 132
+control, must be 0, R6b_1 in N (rem:noomit (b) with R7_12): 0
+control, must be 0, R6b_2 in N (rem:noomit (b) with R7_12): 0
+control, must be 0, R6b_3 in N (rem:noomit (b) with R7_12): 0
+information, S_12 in N: 0
+
+== part R: (i) + (ii) + (iv) + (iv') + R5b_1, without R7_12
+starting twostd R at 122.8 s after the start of the script
+twostd R: time (s) 73.7  basis size 266  longest element 9  peak memory so far (MB) 132
+question, S_12 in R: 1
+question, R6b_1 in R: 1
+question, R6b_2 in R: 1
+question, R6b_3 in R: 1
+known membership, R6a_1 in R (lem:r6pieces): 1
+known membership, R6a_2 in R (lem:r6pieces): 1
+known membership, R6a_3 in R (lem:r6pieces): 1
+control, must be 0, S_12 + 1 in R: 0
+control, must be 0, S_12 with theta + 1 in R: 0
+control, must be 0, R6b_1 + 1 in R: 0
+control, must be 0, R6b_1 with theta + 1 in R: 0
+control, must be 0, R6b_2 + 1 in R: 0
+control, must be 0, R6b_2 with theta + 1 in R: 0
+control, must be 0, R6b_3 + 1 in R: 0
+control, must be 0, R6b_3 with theta + 1 in R: 0
+information, R7_12 in R: 1
+
+total time of the bases (s): 196.4
+peak memory (MB): 132
+summary: transcription checks 5 (holding 5, expected 5),  known memberships 6 (found 6, expected 6),  controls 19 (at 0 19, expected 19),  question lines 8 (found 8 of 8)
+all lines ran, all transcription checks hold, all known memberships found and all controls 0: 1
+the list of part H presents A_{q,t} modulo P at this point (all four found): 1
+the list of part R presents A_{q,t} modulo P at this point (all four found): 1
+wall 197 s, peak RSS 142 MB

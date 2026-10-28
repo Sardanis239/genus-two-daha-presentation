@@ -1,0 +1,56 @@
+degree bound: 9  parts: A,B,T  prime: 2147483629  q^(1/4) = 123457  theta = 987651
+generators: (i) 9  (ii) 12  deg (iii) = 6  deg (iv) = 6
+transcription, S_12 - (q^(1/2)-q^(-1/2))^2 (iii) in (i): 1
+transcription, (q^(1/2)-q^(-1/2))^2 (iv) equals its hand expansion: 1
+transcription, rot3(R6b_k) = R6a_k and rot3(R6a_k) = R6b_k, k = 1, 2, 3: 1
+transcription, rot3 maps (i) + (ii) onto itself: 1
+
+== part A: (i) + (ii) + (iv)
+starting twostd (i)+(ii)+(iv) at 0.2 s after the start of the script
+twostd (i)+(ii)+(iv): time (s) 0.3  basis size 263  longest element 9  peak memory so far (MB) 2
+R6a_1 in (i)+(ii)+(iv): 0
+R6a_2 in (i)+(ii)+(iv): 0
+R6a_3 in (i)+(ii)+(iv): 0
+R7_12 in (i)+(ii)+(iv): 0
+R7_13 in (i)+(ii)+(iv): 0
+R7_23 in (i)+(ii)+(iv): 0
+control, must be 0, Omega(OA1,OB13) - Omega(OA2,OB12), the Casimirs of C_12 and C_23 (not a relation): 0
+control, must be 0, R6a_1 + 1: 0
+control, must be 0, R6a_1 with theta + 1: 0
+control, must be 0, R6b_1 in (i)+(ii)+(iv) (rem:noomit (b)): 0
+control, must be 0, R6a_2 + 1: 0
+control, must be 0, R6a_2 with theta + 1: 0
+control, must be 0, R6b_2 in (i)+(ii)+(iv) (rem:noomit (b)): 0
+control, must be 0, R6a_3 + 1: 0
+control, must be 0, R6a_3 with theta + 1: 0
+control, must be 0, R6b_3 in (i)+(ii)+(iv) (rem:noomit (b)): 0
+
+== part B: (i) + (ii) + (iii)
+starting twostd (i)+(ii)+(iii) at 0.6 s after the start of the script
+twostd (i)+(ii)+(iii): time (s) 0.3  basis size 176  longest element 9  peak memory so far (MB) 2
+R6b_1 in (i)+(ii)+(iii): 0
+R6b_2 in (i)+(ii)+(iii): 0
+R6b_3 in (i)+(ii)+(iii): 0
+control, must be 0, R6b_1 + 1: 0
+control, must be 0, R6b_1 with theta + 1: 0
+control, must be 0, R6a_1 in (i)+(ii)+(iii) (rem:noomit (a)): 0
+control, must be 0, R6b_2 + 1: 0
+control, must be 0, R6b_2 with theta + 1: 0
+control, must be 0, R6a_2 in (i)+(ii)+(iii) (rem:noomit (a)): 0
+control, must be 0, R6b_3 + 1: 0
+control, must be 0, R6b_3 with theta + 1: 0
+control, must be 0, R6a_3 in (i)+(ii)+(iii) (rem:noomit (a)): 0
+
+== part T: (i) + (ii), both spheres dropped
+starting twostd (i)+(ii) at 0.9 s after the start of the script
+twostd (i)+(ii): time (s) 0.1  basis size 86  longest element 9  peak memory so far (MB) 2
+control, must be 0, R6a_1 in (i)+(ii) (prop:notpieces, (iv) dropped from part A): 0
+control, must be 0, R6b_1 in (i)+(ii) (rot3 of prop:notpieces, (iii) dropped from part B): 0
+control, must be 0, R6a_2 in (i)+(ii) (prop:notpieces, (iv) dropped from part A): 0
+control, must be 0, R6b_2 in (i)+(ii) (rot3 of prop:notpieces, (iii) dropped from part B): 0
+control, must be 0, R6a_3 in (i)+(ii) (prop:notpieces, (iv) dropped from part A): 0
+control, must be 0, R6b_3 in (i)+(ii) (rot3 of prop:notpieces, (iii) dropped from part B): 0
+
+total time of the bases (s): 0.8
+summary: transcription checks 4 (holding 4, expected 4),  membership lines run 9 (found 0, expected 9),  control lines run 25 (at 0 25, expected 25)
+all lines ran, all transcription checks hold, all memberships found and all controls 0: 0

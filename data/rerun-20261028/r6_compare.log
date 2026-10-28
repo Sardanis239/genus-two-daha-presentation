@@ -1,0 +1,28 @@
+D = (iv), E = (iv'): 1 1
+Zd_12_1_1 = (iv), Zd_12_1_2 = (iv'): 1 1
+Zs_12_1_1 = (iii), Zs_12_1_2 = (iii'): 1 1
+read from r6.sing: one L, two Zhedanov relations for each sphere, six targets (and the reset r6rel = 0): 1
+r6R4 = sfR4 for the 12 ordered intersecting pairs, which are the 12 elements of sfR4all, and the 9 commutators are those of sfR123: 1
+r6Om(OA1,OB13) = sfOmega(OA1,OB13): 1
+L of r6Run = L of opcheck_export.sing: 1
+sphere S_12, first relation of r6Run = (iii) of opcheck_export.sing: 1
+sphere S_12, second relation of r6Run = (iii') of opcheck_export.sing: 1
+dual sphere, first relation of r6Run = (iv) of opcheck_export.sing: 1
+dual sphere, second relation of r6Run = (iv') of opcheck_export.sing: 1
+S_12 of stepf_rels.sing = (q^(1/2)-q^(-1/2))^2 (first relation of the sphere of r6Run) modulo (i): 1
+R6a_1 of r6Run = R6a_1 of stepf_rels.sing: 1
+R6a_2 of r6Run = R6a_2 of stepf_rels.sing: 1
+R6a_3 of r6Run = R6a_3 of stepf_rels.sing: 1
+R6b_1 of r6Run = R6b_1 of stepf_rels.sing: 1
+R6b_2 of r6Run = R6b_2 of stepf_rels.sing: 1
+R6b_3 of r6Run = R6b_3 of stepf_rels.sing: 1
+r6Om(OA2,OB23) = sfOmega(OA2,OB23): 1
+r6Qc = sfQc for (OA1,OB12) and j = 1, 2, -2: 1
+control, must be 0: first relation of the sphere = (iii) at theta + 1: 0
+control, must be 0: second relation of the dual sphere = (iv') with the other sign of its theta term: 0
+control, must be 0: R6a_1 of r6Run = R6a_2 of stepf_rels.sing: 0
+control, must be 0: r6R4(OA1,OB12) = sfR4(OB12,OA1): 0
+control, must be 0: r6Om(OA1,OB13) = sfOmega(OB13,OA1): 0
+control, must be 0: the S_12 line with 1 added: 0
+lines run: 22 of 22
+the relations of r6.sing are those of stepf_rels.sing and opcheck_export.sing, all checks 1 and all controls 0: 1

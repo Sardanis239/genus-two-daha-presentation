@@ -1,0 +1,15 @@
+command: scratch/closure scratch/closure_rels_p2147483629.txt 12356 9 R4,iv R6a_2,ivp
+closure.cpp: p = 2147483629, letters 12356 (hexagon indices, O_1..O_6 = OA1,OB12,OA2,OB23,OA3,OB13), DB = 9
+traces of length <= DB: 118313 (by length: 1 5 19 66 221 728 2380 7753 25213 81927), 0.239781 s
+generators (the commutations (i) built in): R4_1 R4_2 R4_3 R4_4 R4_7 R4_8 R4_11 R4_12 iv
+sign grading: the parity vectors inside the generators span a subgroup of order 2 of (Z/2)^6 [101010]
+hash of the generator polynomials: 4ba9f6615029d1d8
+closed: no row of degree < DB is left to multiply, 292920 products
+dim W = 104077 (by degree: 0 0 0 8 64 344 1507 5895 21474 74785), traces not leading: 14236 (by length: 1 5 19 58 157 384 873 1858 3739 7142)
+entries 653427, 0.426135 s, data 35.0918 MB, peak 15.9727 MB
+1: does not reduce, leading trace empty  [must not reduce: 1]
+R6a_2: does not reduce, leading trace 6165
+ivp: does not reduce, leading trace 1556165
+tags as expected: 1 of 1
+total 0.426376 s, peak 15.9727 MB
+exit 0, wall 0.4 s

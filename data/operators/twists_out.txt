@@ -1,0 +1,25 @@
+"(1a) eps^2 Omega(x,y) = xyxy + yxyx - q^(-1/2) yxxy - q^(1/2) xyyx + eps^2 (q^(1/2) y^2 + q^(-1/2) x^2) in the free algebra: "True
+"(1b) eps (Omega(x,y) - Omega(y,x)) = R1 y - x R2 in the free algebra: "True
+"(1c) control, Omega(x,y) = Omega(y,x) in the free algebra without the cubic relations (must be False): "False
+"(2a) b along X_k is multiplicative on all products aop[l] g (k = 1..3, 18 products each): "True
+"(2b) AS Lemma 16: b_ij fixes O_Ak and the O_B, and b_ij(O_Al) = (q^(1/4) O_Al O_Bij - q^(-1/4) O_Bij O_Al)/eps for l in {i,j}: "True
+"(2c) b_ij^-1 fixes O_Ak, b_ij^-1(O_Al) = (q^(1/4) O_Bij O_Al - q^(-1/4) O_Al O_Bij)/eps for l in {i,j}, b^-1 b = id on the O_A: "True
+"(3) AS Lemma 19 scalar identity, a = +1, -1: "{True, True}
+"(3b) the same for a_k^-1(O_Bij) = (q^(1/4) O_Ak O_Bij - q^(-1/4) O_Bij O_Ak)/eps, a = +1, -1: "{True, True}
+"    control, a_k^-1 with the factor of a_k (must be False): "False
+"(4) cubic relations (9d), (9e) for the six pairs: "True"; AS (17): (a_k b_kl)(O_Ak) = O_Bkl: "True", (b_kl a_k)(O_Bkl) = O_Ak: "True
+"(4b) free algebra: eps^2 (twNC[Y, twNC[Z, Y]] - Z) = -R(Y, Z) and eps^2 (twNC[twNC[Y, Z], Y] - Z) = -R(Y, Z): "True", "True
+"(5a) AS (9f) = R5b_1: O_A2 O_B23 O_A3 - O_A3 O_B23 O_A2 = O_B13 O_A1 O_B12 - O_B12 O_A1 O_B13: "True
+"(5b) AS (9g): O_A1 O_B12 O_B13 - [2] O_B12 O_A1 O_B13 + O_B13 O_B12 O_A1 = O_A3 O_A2 O_B23 - [2] O_A3 O_B23 O_A2 + O_B23 O_A2 O_A3: "True
+"(5b') free algebra: G + R5a_1 + [2] F = [A2,A3] B23 + A1 [B12,B13], i.e. (9g) is R5a_1 modulo R5b_1 = (9f), (9a), (9b): "True
+"(5c) eps^2 (a_2 b_23)(O_A3) = q^(1/2) A3 B23 A2 + q^(-1/2) A2 B23 A3 - A3 A2 B23 - B23 A2 A3: "True
+"(5d) eps^2 (b_12^-1 a_1^-1)(O_B13) = q^(1/2) B12 A1 B13 + q^(-1/2) B13 A1 B12 - A1 B12 B13 - B13 B12 A1: "True
+"(5e) free algebra: eps^2 ((a_2 b_23)(O_A3) - (b_12^-1 a_1^-1)(O_B13)) = [(9g) left - right] + q^(-1/2) [(9f) right - left]: "True
+"    control, with q^(1/2) in place of q^(-1/2) (must be False): "False
+"(5f) hence, as operators, (a_2 b_23)(O_A3) = (b_12^-1 a_1^-1)(O_B13): "True
+"(5g) (a_1 b_12)((b_12^-1 a_1^-1)(O_B13)) = O_B13 as operators: "True
+"    control, the same in the free algebra without the cubic relations (must be False): "False
+"(6) I(O_m) = O_(m+1), m = 1..6 ("{"O_A1", "O_B12", "O_A2", "O_B23", "O_A3", "O_B13"}" -> next, O_B13 -> O_A1): "{True, True, True, True, True, True}
+"    control: I(O_A3) = O_A1 must be False: "False
+"(7) Omega(O_Bjk, O_Aj) = Omega(O_Ai, O_Bik) for {i,j} = {1,2}, {1,3}, {2,3}: "{True, True, True}
+"total time "65.60000000000001" s"

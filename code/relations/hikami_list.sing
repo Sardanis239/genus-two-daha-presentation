@@ -1,0 +1,251 @@
+// hikami_list.sing: the question at the end of the paragraph "Comparison with Hikami's list (reading)" of notes/glued-daha.tex
+// (section sec:signsreadings): do (i), (ii), (iv), (iv'), R7_12 and R5b_1 present A_{q,t} for generic t? This is the list of
+// Theorem thm:ghostpres with the sphere S_12, (iii) and (iii'), replaced by R7_12 and R5b_1, the generic-t form of Hikami's
+// list [Hi1, Prop. 5.1] without his Casimir relation (5.2). Not used in the proof of any statement of the note.
+//
+// WHY THESE MEMBERSHIPS DECIDE IT. By Theorem thm:pieces, R1-R4, the six R6 and S_12 present A_{q,t}. (i) and (ii) are R1-R4,
+// and R6a_1, R6a_2, R6a_3 lie in the ideal of (i), (ii), (iv), (iv') by Lemma lem:r6pieces. Every element of the list is a
+// relation. So the list presents A_{q,t} if and only if S_12, R6b_1, R6b_2 and R6b_3 lie in its two-sided ideal.
+//   part H: G_H = twostd((i)+(ii)+(iv)+(iv')+R7_12+R5b_1) up to the degree bound DB, then NF of S_12, R6b_1, R6b_2, R6b_3
+//     (the question), and of R6a_1, R6a_2, R6a_3 (known memberships, Lemma lem:r6pieces).
+//   part N: the same without R5b_1. There R6b_k is not a membership over Q(q^{1/4},theta), by the argument of Remark
+//     rem:noomit (b): rot3, O_m -> O_{m+3}, maps (i), (ii), (iv), (iv') and R7_12 to relations in which at most two of OA1,
+//     OA2, OA3 occur, hence the ideal of part N into the ideal J of Proposition prop:notpieces, while rot3(R6b_k) = R6a_k is
+//     not in J. The argument does not apply to part H, since rot3(R5b_1) = -R5b_1 contains all three OA. Part N shows that
+//     the memberships of part H use R5b_1.
+//   part R (optional): the list of part H without R7_12, so (i), (ii), (iv), (iv') and R5b_1, 24 relations. The same
+//     question lines, known memberships and controls as part H, and an information line for R7_12.
+// Letters: o1..o6 = OA1, OB12, OA2, OB23, OA3, OB13 (the hexagon of sssec:hexagon), order dp with o1 > ... > o6. The procs
+// hkQc, hkR4, hkOmega, hkA, hkX, hkR123, hkR4all, hkRk, hkS12, hkZhed1, hkRot, hkR7 are copies of the cg procs of
+// code/conjecture/conjecture_modp.sing (prefix cg replaced by hk), which copy those of code/presentation/stepf_rels.sing.
+// hkZhed2 is the second Zhedanov relation of code/presentation/r6.sing (r6Zhed2), and hkR5b and hkR6b are R5b_k and R6b_k of
+// sssec:rels for any order (i, j) of the other two indices.
+//
+// WHAT A PRINTED 1 MEANS. Every element that twostd returns lies in the two-sided ideal of its input, also when the computation
+// is cut at the degree bound. NF(f, G) == 0 writes f as a sum c u g v with g in G, so f lies in the ideal. With EX=0 the
+// coefficients are in F_P at one point (q^{1/4}, theta) = (QV, TV): evidence, not a proof. With EX=1 they are exact, in
+// Q(q^{1/4}, theta) with theta an independent variable, as in code/presentation/r6.sing: then a 1 proves the membership over
+// Q(q^{1/4}, theta), and so for generic t, as q^{1/2}t^{-1}+q^{-1/2}t is transcendental over Q(q^{1/4}). A 0 says only "not
+// found up to DB".
+//
+// CONTROLS (must print 0): in part H, S_12 + 1, S_12 with theta replaced by theta + 1, and the same for R6b_k. In part N, R6b_k
+// for k = 1, 2, 3 (not memberships, see above). TRANSCRIPTION CHECKS (must print 1): (q^{1/2}-q^{-1/2})^2 (iv) equals its
+// expansion by hand, R6b_k = rot3(R6a_k), the identity R6b(j,i) - R6b(i,j) = -[R5b(i,j), OA_k] modulo (i) of eq:swap for
+// k = 1, 2, 3, rot3(R5b_1) = -R5b_1, and the count of OA letters behind the argument of part N.
+// INFORMATION (no expected value): S_12 in part N, R7_12 in part R. Parts H and R have the same controls.
+//
+// SETTINGS, from environment variables: EX = 1 for exact coefficients (default 0, modulo P), DB = degree bound (default 9, the
+// least possible, as (iv') has degree 9), PARTS = parts to run, from H, N, R (default "H,N"), P = prime (default 2147483629),
+// QV, TV = the integers taken as q^{1/4} and theta modulo P (default 123457, 987651, the point of conjecture_modp.sing),
+// PROT = 1 prints the protocol of twostd.
+//
+// HOW TO RUN, from the repository root: Singular -q code/relations/hikami_list.sing (Linux), Singular.cmd -q
+// code/relations/hikami_list.sing (Windows), with the settings in front (Linux: P=268435399 PARTS=H,N,R Singular -q ...) or
+// set before (Windows: set P=268435399, Enter, then the command). The script reads and writes no files.
+//
+// EXPECTED OUTPUT. A line with the settings, five transcription lines ending in 1, for each part a "starting twostd" line and a
+// "twostd" line with time and size, the question lines and known membership lines of part H, the control lines, a summary,
+// and the last lines: "all lines ran, all transcription checks hold, all known memberships found and all controls 0: ..."
+// (must be 1, else the run says nothing) and, for each of parts H and R that ran, "the list of part ... presents A_{q,t} ...
+// (all four found): ..." (1 = yes, 0 = not found up to DB). No line may begin with ? after its leading spaces: that is a Singular error. Time and memory: code/relations/README.md.
+LIB "freegb.lib";
+system("--ticks-per-sec", 10);   // rtimer in tenths of a second
+int hkStart = rtimer;
+string hkEnv;
+int EX = 0; hkEnv = system("getenv", "EX"); if (hkEnv != "") { execute("EX = " + hkEnv + ";"); }
+int DB = 9; hkEnv = system("getenv", "DB"); if (hkEnv != "") { execute("DB = " + hkEnv + ";"); }
+int PROT = 0; hkEnv = system("getenv", "PROT"); if (hkEnv != "") { execute("PROT = " + hkEnv + ";"); }
+string PARTS = "H,N"; hkEnv = system("getenv", "PARTS"); if (hkEnv != "") { PARTS = hkEnv; }
+string PV = "2147483629"; hkEnv = system("getenv", "P"); if (hkEnv != "") { PV = hkEnv; }
+string QV = "123457"; hkEnv = system("getenv", "QV"); if (hkEnv != "") { QV = hkEnv; }
+string TV = "987651"; hkEnv = system("getenv", "TV"); if (hkEnv != "") { TV = hkEnv; }
+if (EX) { "exact over Q(q^(1/4),theta), degree bound:", DB, " parts:", PARTS; }
+else { "modulo a prime, degree bound:", DB, " parts:", PARTS, " prime:", PV, " q^(1/4) =", QV, " theta =", TV; }
+if (DB < 9) { "the degree bound must be at least 9, the degree of (iv'): stopped"; quit; }
+if (EX) { ring r0 = (0,Q,th),(o1,o2,o3,o4,o5,o6),dp; }
+else { execute("ring r0 = " + PV + ",(o1,o2,o3,o4,o5,o6),dp;"); }
+def Rlp = freeAlgebra(r0, DB);
+setring Rlp;
+option(redSB); option(redTail);   // after setring, where they are kept
+if (!EX) { execute("number Q = " + QV + ";"); execute("number th = " + TV + ";"); }
+number hkS = Q^2 - 1/Q^2; number hkB2 = Q^2 + 1/Q^2;
+
+// ---------- copies of the procs of code/conjecture/conjecture_modp.sing (prefix cg replaced by hk) ----------
+// [X,Y]_{q^j} = (Q^j XY - Q^-j YX)/(Q^2 - Q^-2)
+proc hkQc(poly hkx, poly hky, int hkj) {
+  return(((Q^hkj)*hkx*hky - (1/Q^hkj)*hky*hkx)/(Q^2 - 1/Q^2)); }
+// R4(A,B) = A^2B - [2]ABA + BA^2 + (q^(1/2)-q^(-1/2))^2 B
+proc hkR4(poly hka, poly hkb) { number hks = Q^2 - 1/Q^2; number hkb2 = Q^2 + 1/Q^2;
+  return(hka*hka*hkb - hkb2*hka*hkb*hka + hkb*hka*hka + hks^2*hkb); }
+// Omega(A,B) = -q^(1/4) B A c + q^(1/2) B^2 + q^(-1/2) A^2 + q^(1/2) c^2, c = [B,A]_q  (ssec:casimir)
+proc hkOmega(poly hka, poly hkb) { poly hkc = hkQc(hkb, hka, 1);
+  return(-Q*hkb*hka*hkc + Q^2*hkb*hkb + (1/Q^2)*hka*hka + Q^2*hkc*hkc); }
+// OA_i and OB of the pair with third index k: hkA(i), hkX(k) = OB_ij ({i,j,k} = {1,2,3})
+proc hkA(int hki) { if (hki == 1) { return(var(1)); } if (hki == 2) { return(var(3)); } return(var(5)); }
+proc hkX(int hkk) { if (hkk == 1) { return(var(4)); } if (hkk == 2) { return(var(6)); } return(var(2)); }
+// R1-R3: the nine commutations of non-adjacent letters
+proc hkR123() { ideal hkI; int hkm; int hkn;
+  for (hkm = 1; hkm <= 6; hkm++) { for (hkn = hkm + 2; hkn <= 6; hkn++) { if (hkn - hkm != 5) {
+    hkI = hkI + ideal(var(hkm)*var(hkn) - var(hkn)*var(hkm)); } } }
+  return(simplify(hkI, 2)); }
+// R4: twelve elements, R4(A,B) and R4(B,A) for the six intersecting pairs (OA_k, OB with index k)
+proc hkR4all() { ideal hkI; int hkk; int hki;
+  for (hkk = 1; hkk <= 3; hkk++) { for (hki = 1; hki <= 3; hki++) { if (hki != hkk) {
+    hkI = hkI + ideal(hkR4(hkA(hkk), hkX(hki)), hkR4(hkX(hki), hkA(hkk))); } } }
+  return(simplify(hkI, 2)); }
+// R6a_k (kind 3) and R6b_k (kind 4) with i < j the other two indices
+proc hkRk(int hkkind, int hkk) { int hki; int hkj;
+  if (hkk == 1) { hki = 2; hkj = 3; } if (hkk == 2) { hki = 1; hkj = 3; } if (hkk == 3) { hki = 1; hkj = 2; }
+  poly Ai = hkA(hki); poly Aj = hkA(hkj); poly Ak = hkA(hkk); poly Xi = hkX(hki); poly Xj = hkX(hkj); poly Xk = hkX(hkk);
+  number hks = Q^2 - 1/Q^2; number hkb2 = Q^2 + 1/Q^2;
+  if (hkkind == 3) { return(Aj*Xk*Ai*Xk - hkb2*Xk*Ai*Aj*Xk + Xk*Ai*Xk*Aj + hks^2*(hkb2*Ai*Aj - th*Ak)); }
+  if (hkkind == 4) { return(Xj*Ak*Xi*Ak - hkb2*Ak*Xi*Xj*Ak + Ak*Xi*Ak*Xj + hks^2*(hkb2*Xi*Xj - th*Xk)); } }
+// S_12 (sssec:rels): L = Omega(OA1, OB13) - [2], x = OB12, OB_jk = OB23, OB_ik = OB13
+proc hkS12() { number hks = Q^2 - 1/Q^2; number hkb2 = Q^2 + 1/Q^2;
+  poly L = hkOmega(var(1), var(6)) - hkb2; poly x = var(2);
+  return(x*x*L - (Q^4 + 1/Q^4)*x*L*x + L*x*x + (Q^4 - 1/Q^4)^2*L
+    + hks^2*(th*var(4)*var(6)*var(2) - hkb2*(var(6)*var(6) + var(4)*var(4) + th^2 - 4))); }
+// the first Zhedanov relation for the pair (chi, L) over k[u, v] (ssec:piecelist, (iii) and (iv)):
+// [chi,[chi,L]_{q^2}]_{q^{-2}} + [2]^2 L + theta u v chi - [2](u^2 + v^2 + theta^2 - 4)
+proc hkZhed1(poly hkL, poly hkChi, poly hkU, poly hkV) {
+  return(hkQc(hkChi, hkQc(hkChi, hkL, 2), -2) + hkB2^2*hkL + th*hkU*hkV*hkChi - hkB2*(hkU*hkU + hkV*hkV + th^2 - 4)); }
+// O_m -> O_{m+r} in the six letters (r >= 0)
+proc hkRot(poly hkF, int hkR) { poly hkH; int hkI; int hkJ; int hkK; intvec hkE; poly hkW;
+  for (hkI = 1; hkI <= size(hkF); hkI++) { hkE = leadexp(hkF[hkI]); hkW = 1;
+    for (hkJ = 1; hkJ <= deg(hkF[hkI]); hkJ++) { for (hkK = 1; hkK <= 6; hkK++) { if (hkE[(hkJ - 1)*6 + hkK] == 1) {
+      hkW = hkW*var(((hkK + hkR - 1) mod 6) + 1); } } }
+    hkH = hkH + leadcoef(hkF[hkI])*hkW; }
+  return(hkH); }
+// R7_ij = Omega(OA_i, OB_ik) - Omega(OA_j, OB_jk), k the third index: hkX(j) = OB_ik, hkX(i) = OB_jk
+proc hkR7(int hkI, int hkJ) { return(hkOmega(hkA(hkI), hkX(hkJ)) - hkOmega(hkA(hkJ), hkX(hkI))); }
+
+// ---------- relations of this script ----------
+// the second Zhedanov relation for (chi, L) over k[u, v], as r6Zhed2 of code/presentation/r6.sing:
+// [L,[L,chi]_{q^2}]_{q^{-2}} + [2]^2 chi + theta u v L - [2] theta u v
+proc hkZhed2(poly hkL, poly hkChi, poly hkU, poly hkV) {
+  return(hkQc(hkL, hkQc(hkL, hkChi, 2), -2) + hkB2^2*hkChi + th*hkU*hkV*hkL - hkB2*th*hkU*hkV); }
+// R5b and R6b of sssec:rels for the order (i, j) of the two indices other than k, as left side minus right side:
+// R5b(i,j) = OA_i OB_ij OA_j - OA_j OB_ij OA_i - (OB_jk OA_k OB_ik - OB_ik OA_k OB_jk), with OB_ij = hkX(k), OB_jk = hkX(i),
+// OB_ik = hkX(j). R6b(i,j) = OB_ik OA_k OB_jk OA_k - [2] OA_k OB_jk OB_ik OA_k + OA_k OB_jk OA_k OB_ik
+// + (q^(1/2)-q^(-1/2))^2([2] OB_jk OB_ik - theta OB_ij). For i < j these are R5b_k and R6b_k = hkRk(4, k).
+proc hkR5b(int hki, int hkj, int hkk) {
+  return(hkA(hki)*hkX(hkk)*hkA(hkj) - hkA(hkj)*hkX(hkk)*hkA(hki) - hkX(hki)*hkA(hkk)*hkX(hkj) + hkX(hkj)*hkA(hkk)*hkX(hki)); }
+proc hkR6b(int hki, int hkj, int hkk) { poly Ak = hkA(hkk); poly Xi = hkX(hki); poly Xj = hkX(hkj); poly Xk = hkX(hkk);
+  return(Xj*Ak*Xi*Ak - hkB2*Ak*Xi*Xj*Ak + Ak*Xi*Ak*Xj + hkS^2*(hkB2*Xi*Xj - th*Xk)); }
+// the number of the letters OA1, OA2, OA3 (o1, o3, o5) that occur in f
+proc hkNumOA(poly hkF) { int hkI; int hkJ; intvec hkE; intvec hkSeen = 0,0,0;
+  for (hkI = 1; hkI <= size(hkF); hkI++) { hkE = leadexp(hkF[hkI]);
+    for (hkJ = 1; hkJ <= deg(hkF[hkI]); hkJ++) {
+      if (hkE[(hkJ - 1)*6 + 1] == 1) { hkSeen[1] = 1; } if (hkE[(hkJ - 1)*6 + 3] == 1) { hkSeen[2] = 1; }
+      if (hkE[(hkJ - 1)*6 + 5] == 1) { hkSeen[3] = 1; } } }
+  return(hkSeen[1] + hkSeen[2] + hkSeen[3]); }
+
+// L = Omega(OA1, OB13) - [2]
+poly hkL = hkOmega(o1, o6) - hkB2;
+poly hkIV = hkZhed1(hkL, o5, o1, o3);    // (iv): chi = OA3, u v = OA1 OA2
+poly hkIVp = hkZhed2(hkL, o5, o1, o3);   // (iv'): the second relation of the dual sphere for {1,2}
+poly hkR712 = hkR7(1, 2);                // Omega(OA1, OB13) - Omega(OA2, OB23)
+poly hkR5b1 = hkR5b(2, 3, 1);            // OA2 OB23 OA3 - OA3 OB23 OA2 - (OB13 OA1 OB12 - OB12 OA1 OB13)
+
+ideal hkComm = hkR123();
+ideal hkTori = hkComm + hkR4all();
+"generators: (i)", size(hkComm), " (ii)", size(hkR4all()), " deg (iv) =", deg(hkIV), " deg (iv') =", deg(hkIVp),
+  " deg R7_12 =", deg(hkR712), " deg R5b_1 =", deg(hkR5b1), " deg S_12 =", deg(hkS12());
+
+// ---------- reporting ----------
+// kinds: 2 transcription check (must be 1), 1 question (no expected value, all four 1 = the list presents), 3 known
+// membership (must be 1), 0 control (must be 0), 4 information (no expected value)
+int hkNTr; int hkNTrOk; int hkNQ; int hkNQOk; int hkNKn; int hkNKnOk; int hkNCtl; int hkNCtlOk;
+proc hkSay(string hkName, int hkR, int hkKind) {
+  if (hkKind == 2) { "transcription, " + hkName + ":", hkR; hkNTr++; if (hkR) { hkNTrOk++; } }
+  if (hkKind == 1) { "question, " + hkName + ":", hkR; hkNQ++; if (hkR) { hkNQOk++; } }
+  if (hkKind == 3) { "known membership, " + hkName + ":", hkR; hkNKn++; if (hkR) { hkNKnOk++; } }
+  if (hkKind == 0) { "control, must be 0, " + hkName + ":", hkR; hkNCtl++; if (!hkR) { hkNCtlOk++; } }
+  if (hkKind == 4) { "information, " + hkName + ":", hkR; } }
+proc hkReport(string hkName, poly hkF, ideal hkG, int hkKind) { hkSay(hkName, NF(hkF, hkG) == 0, hkKind); }
+// seconds since the start of the script, as a string with one decimal
+proc hkSince() { int hkT = rtimer - hkStart; return(string(hkT div 10) + "." + string(hkT mod 10)); }
+
+// ---------- transcription checks ----------
+int hkK; int hkOk; int hki; int hkj;
+ideal hkGC = twostd(hkComm);
+// s^2 [A,[A,L]_{q^2}]_{q^{-2}} = A^2 L - (q + q^{-1}) A L A + L A^2 and s^2 [2]^2 = (q - q^{-1})^2, by hand
+hkSay("(q^(1/2)-q^(-1/2))^2 (iv) equals its hand expansion",
+  hkS^2*hkIV == o5*o5*hkL - (Q^4 + 1/Q^4)*o5*hkL*o5 + hkL*o5*o5 + (Q^4 - 1/Q^4)^2*hkL
+    + hkS^2*(th*o1*o3*o5 - hkB2*(o1*o1 + o3*o3 + th^2 - 4)), 2);
+// hkOk counts the cases that pass, so a loop stopped by an error gives less than 3
+hkOk = 0; for (hkK = 1; hkK <= 3; hkK++) { if (hkRot(hkRk(3, hkK), 3) == hkRk(4, hkK)) { hkOk++; } }
+hkSay("rot3(R6a_k) = R6b_k, k = 1, 2, 3", hkOk == 3, 2);
+hkOk = 0; for (hkK = 1; hkK <= 3; hkK++) {
+  if (hkK == 1) { hki = 2; hkj = 3; } if (hkK == 2) { hki = 1; hkj = 3; } if (hkK == 3) { hki = 1; hkj = 2; }
+  if ((hkR6b(hki, hkj, hkK) == hkRk(4, hkK))
+    and (NF(hkR6b(hkj, hki, hkK) - hkR6b(hki, hkj, hkK) + hkR5b(hki, hkj, hkK)*hkA(hkK) - hkA(hkK)*hkR5b(hki, hkj, hkK), hkGC) == 0)) {
+    hkOk++; } }
+hkSay("R6b(j,i) - R6b(i,j) = -[R5b(i,j), OA_k] modulo (i) (eq:swap), k = 1, 2, 3", hkOk == 3, 2);
+hkSay("rot3(R5b_1) = -R5b_1", hkRot(hkR5b1, 3) == -hkR5b1, 2);
+// the argument of part N: rot3 of (iv), (iv'), R7_12 contains at most two OA, rot3 of R5b_1 all three
+hkSay("rot3 of (iv), (iv'), R7_12 contains at most two OA, rot3(R5b_1) three",
+  (hkNumOA(hkRot(hkIV, 3)) <= 2) and (hkNumOA(hkRot(hkIVp, 3)) <= 2) and (hkNumOA(hkRot(hkR712, 3)) <= 2)
+  and (hkNumOA(hkRot(hkR5b1, 3)) == 3), 2);
+
+// a Groebner basis cut at DB, with progress, time, size and memory
+proc hkBasis(string hkName, ideal hkI) { int hkT; ideal hkG; int hkM; int hkN;
+  "starting twostd " + hkName + " at " + hkSince() + " s after the start of the script";
+  hkT = rtimer;
+  if (PROT) { option(prot); }
+  hkG = twostd(hkI);
+  if (PROT) { option(noprot); ""; }
+  hkT = rtimer - hkT; for (hkN = 1; hkN <= size(hkG); hkN++) { if (deg(hkG[hkN]) > hkM) { hkM = deg(hkG[hkN]); } }
+  "twostd " + hkName + ": time (s)", string(hkT div 10) + "." + string(hkT mod 10), " basis size", size(hkG),
+    " longest element", hkM, " peak memory so far (MB)", memory(2) div (1024*1024);
+  return(hkG); }
+
+// S_12 and R6b_k with theta replaced by theta + 1, written as differences so that they work in both modes:
+// S_12 has theta in s^2 (theta OB23 OB13 OB12 - [2] theta^2), R6b_k has -s^2 theta OB_ij
+poly hkS12t = hkS12() + hkS^2*(o4*o6*o2 - hkB2*(2*th + 1));
+list hkR6bt; for (hkK = 1; hkK <= 3; hkK++) { hkR6bt[hkK] = hkRk(4, hkK) - hkS^2*hkX(hkK); }
+
+// one question part: the basis of the list hkI, the four memberships that decide the question (S_12, R6b_1..3), the known
+// memberships R6a_k, and the controls. Returns the number of the four memberships found.
+proc hkQuestion(string hkP, ideal hkI) { ideal hkG = hkBasis(hkP, hkI); int hkF; int hkR; int hkK; string hkk;
+  hkR = (NF(hkS12(), hkG) == 0); hkSay("S_12 in " + hkP, hkR, 1); hkF = hkF + hkR;
+  for (hkK = 1; hkK <= 3; hkK++) {
+    hkR = (NF(hkRk(4, hkK), hkG) == 0); hkSay("R6b_" + string(hkK) + " in " + hkP, hkR, 1); hkF = hkF + hkR; }
+  for (hkK = 1; hkK <= 3; hkK++) { hkReport("R6a_" + string(hkK) + " in " + hkP + " (lem:r6pieces)", hkRk(3, hkK), hkG, 3); }
+  hkReport("S_12 + 1 in " + hkP, hkS12() + 1, hkG, 0);
+  hkReport("S_12 with theta + 1 in " + hkP, hkS12t, hkG, 0);
+  for (hkK = 1; hkK <= 3; hkK++) { hkk = string(hkK);
+    hkReport("R6b_" + hkk + " + 1 in " + hkP, hkRk(4, hkK) + 1, hkG, 0);
+    hkReport("R6b_" + hkk + " with theta + 1 in " + hkP, hkR6bt[hkK], hkG, 0); }
+  if (hkP == "R") { hkReport("R7_12 in R", hkR712, hkG, 4); }
+  return(hkF); }
+
+ideal hkG; int hkT0 = rtimer; int hkFH = -1; int hkFR = -1;
+if (find(PARTS, "H")) {
+  ""; "== part H: (i) + (ii) + (iv) + (iv') + R7_12 + R5b_1";
+  hkFH = hkQuestion("H", hkTori + ideal(hkIV, hkIVp, hkR712, hkR5b1)); }
+if (find(PARTS, "N")) {
+  ""; "== part N: (i) + (ii) + (iv) + (iv') + R7_12, without R5b_1";
+  hkG = hkBasis("N", hkTori + ideal(hkIV, hkIVp, hkR712));
+  for (hkK = 1; hkK <= 3; hkK++) {
+    hkReport("R6b_" + string(hkK) + " in N (rem:noomit (b) with R7_12)", hkRk(4, hkK), hkG, 0); }
+  hkReport("S_12 in N", hkS12(), hkG, 4); }
+if (find(PARTS, "R")) {
+  ""; "== part R: (i) + (ii) + (iv) + (iv') + R5b_1, without R7_12";
+  hkFR = hkQuestion("R", hkTori + ideal(hkIV, hkIVp, hkR5b1)); }
+"";
+"total time of the bases (s):", string((rtimer - hkT0) div 10) + "." + string((rtimer - hkT0) mod 10);
+"peak memory (MB):", memory(2) div (1024*1024);
+int hkInH = (find(PARTS, "H") != 0); int hkInN = (find(PARTS, "N") != 0); int hkInR = (find(PARTS, "R") != 0);
+int hkETr = 5; int hkEQ = 4*(hkInH + hkInR); int hkEKn = 3*(hkInH + hkInR); int hkECtl = 8*(hkInH + hkInR) + 3*hkInN;
+"summary: transcription checks", hkNTr, "(holding", string(hkNTrOk) + ", expected " + string(hkETr) + "),",
+  " known memberships", hkNKn, "(found", string(hkNKnOk) + ", expected " + string(hkEKn) + "),",
+  " controls", hkNCtl, "(at 0", string(hkNCtlOk) + ", expected " + string(hkECtl) + "),",
+  " question lines", hkNQ, "(found", string(hkNQOk) + " of " + string(hkEQ) + ")";
+"all lines ran, all transcription checks hold, all known memberships found and all controls 0:",
+  (hkNTr == hkETr) and (hkNKn == hkEKn) and (hkNCtl == hkECtl) and (hkNQ == hkEQ)
+  and (hkNTrOk == hkNTr) and (hkNKnOk == hkNKn) and (hkNCtlOk == hkNCtl);
+string hkWhere = "modulo P at this point"; if (EX) { hkWhere = "over Q(q^(1/4),theta)"; }
+if (hkInH) { "the list of part H presents A_{q,t} " + hkWhere + " (all four found):", hkFH == 4; }
+if (hkInR) { "the list of part R presents A_{q,t} " + hkWhere + " (all four found):", hkFR == 4; }
+quit;

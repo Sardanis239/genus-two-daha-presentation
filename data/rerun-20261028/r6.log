@@ -1,0 +1,22 @@
+letters a1,a3,a2,b13,b12  sphere: dual  bases of 119 and 117 elements in 4 s
+  R6a_2 reduces to 0: 1
+  control, must be 0: 0 0 0
+  R6a_3 reduces to 0: 1
+  control, must be 0: 0 0 0
+letters a1,a3,a2,b13,b23  sphere: dual  bases of 132 and 96 elements in 7 s
+  R6a_1 reduces to 0: 1
+  control, must be 0: 0 0 0
+  R6a_2 reduces to 0: 1
+  control, must be 0: 0 0 0
+letters a1,a3,b13,b12,b23  sphere: sphere  bases of 148 and 88 elements in 7 s
+  R6b_1 reduces to 0: 1
+  control, must be 0: 0 0 0
+  R6b_3 reduces to 0: 1
+  control, must be 0: 0 0 0
+letters a1,a2,b13,b12,b23  sphere: sphere  bases of 122 and 103 elements in 3 s
+  R6b_1 reduces to 0: 1
+  control, must be 0: 0 0 0
+  R6b_2 reduces to 0: 1
+  control, must be 0: 0 0 0
+peak memory (MB): 16
+all six R6 reduce to 0, all checks 1 and all controls 0: 1

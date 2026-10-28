@@ -1,0 +1,24 @@
+degree bound: 11  exact: 1  sets: K  rotations in part R: 0  protocol: 0
+
+== part K   (K = R1-R4, R6, S_12;  R = R1-R8;  R17 = R1-R7)
+relations: 28  generators of the homogenised ideal: 34  built in (s): 0
+twostd time (s): 262  basis size: 4232  peak memory (MB): 61
+  (8b), first expressions (the Setting): does not reduce to 0 up to degree 11  [must not reduce: 1]
+  (8b), second expressions: does not reduce to 0 up to degree 11  [must not reduce: 1]
+  (8b), mean of the two: does not reduce to 0 up to degree 11  [must not reduce: 1]
+  control: (8b) + 1: does not reduce to 0 up to degree 11  [must not reduce: 1]
+  control: (8b) with -O_i^2: does not reduce to 0 up to degree 11  [must not reduce: 1]
+  R8: reduces to 0 at degree 9  [must reduce: 1]
+  R5a_1: reduces to 0 at degree 6  [must reduce: 1]
+  R5a_2: reduces to 0 at degree 6  [must reduce: 1]
+  R5a_3: reduces to 0 at degree 6  [must reduce: 1]
+  R5b_1: reduces to 0 at degree 6  [must reduce: 1]
+  R5b_2: reduces to 0 at degree 6  [must reduce: 1]
+  R5b_3: reduces to 0 at degree 6  [must reduce: 1]
+  R7 (Om form)_1: reduces to 0 at degree 7  [must reduce: 1]
+  R7 (Om form)_2: reduces to 0 at degree 7  [must reduce: 1]
+  R7 (Om form)_3: reduces to 0 at degree 7  [must reduce: 1]
+
+total time (s): 284
+all checks as expected: 1  (a proof needs EX=1 and SETS containing K and R, or SETS=K and DB=12)
+[wall 284.1 s, peak RSS 140 MB, exit 0]

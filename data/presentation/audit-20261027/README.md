@@ -34,7 +34,7 @@ earlier proof of the working note that the paper does not use. A local path in t
 | `data/certificates_*` | `data/presentation/certificates_*` |
 | `data/theorem-4-8-20261027/` | `data/presentation/audit-20261027/` |
 
-"Theorem 4.8" in `run.json` is the presentation theorem of the working note, Theorem 5.1 of the paper. The recorded hashes are
+"Theorem 4.8" in `run.json` is the presentation theorem of the working note, Theorem 1.1 of the paper. The recorded hashes are
 those of the files at the time. Since then `certificates.wl` was changed in its path lines and in the run commands of its
 header comment, `arth_rels.m` in one run command of its header comment, and `code/GenusTwoOperators.wl` in its header
 comment, so their present hashes differ. `verify.sing` and `data/presentation/arth/cert_supports_s5.json` are unchanged, but

@@ -11,15 +11,19 @@
 //
 // How. The script runs r6.sing itself: its text from the line "int r6DB" (after its LIB line) to the comment line "// every run
 // passed", that is its procedures and its four calls of r6Run, with five changes made to the text before it is executed:
-// "twostd(" and "NF(" become "rcTwostd(" and "rcNF(", procedures that record their arguments and compute nothing (rcTwostd
-// returns its argument, rcNF its first argument), and the three statements that print results print "recorded" instead. Each
-// pattern must occur exactly as often as expected (2, 4, 1, 1, 1 times), else the script stops with an ERROR. So the ring,
+// "twostd(" and "NF(" become "rcTwostd(" and "rcNF(", procedures that record their arguments and the field of the ring and
+// compute nothing (rcTwostd returns its argument, rcNF its first argument), and the three statements that print results
+// print "recorded" instead. Each pattern must occur exactly as often as expected (2, 4, 1, 1, 1 times). The text may not
+// touch the names of this script or of the references: it may not contain the letters "rc" at all, every "proc" in it must
+// begin a procedure "r6...", and it must contain "execute(" exactly twice, as r6.sing does. If one of these counts differs,
+// the script prints an error line starting with "?", and its last line prints 0. The references, stepf_rels.sing and the
+// procedures of opcheck_export.sing, are loaded only after the replay, so the replayed text cannot replace them. So the ring,
 // the loop over the pairs, the Zhedanov relations, the ideals and the targets are those that the code of r6.sing computes
 // when it runs. Recorded per run: the characteristic, parameters and letters of its ring, the two ideals given to twostd
 // (with and without the second Zhedanov relation), and for each of its two targets the four polynomials given to NF, with
-// the ideal of each. They are carried over to the free algebra on the six letters by their printed form. For each run the
-// script checks, against the table of Lemma lem:r6pieces:
-//   - the ring is over Q(Q,th), printed "0,Q,th", and has the five letters of the row;
+// the ideal and the field of each. They are carried over to the free algebra on the six letters by their printed form. For
+// each run the script checks, against the table of Lemma lem:r6pieces:
+//   - the ring of every call is over Q(Q,th), printed "0,Q,th", and that of the twostd calls has the five letters of the row;
 //   - the first ideal consists exactly of the R4 (both orders, sfR4) of the pairs of these letters adjacent in the hexagon,
 //     the commutators of the other pairs (up to sign) and the two Zhedanov relations of the row's sphere (ocIII and ocIIIp,
 //     or ocIV and ocIVp), each once and nothing else. The second ideal is the same without the second Zhedanov relation;
@@ -38,20 +42,21 @@
 // Controls, which must print 0: the first ideal of run 1 against the generators with the sphere S_12 in place of the dual
 // sphere, the second ideal of run 3 against the generators with both Zhedanov relations, the first target of run 1 against
 // R6a_1, the third polynomial of run 4 with OB12 in place of OB13 as the letter of theta, R4(OA1,OB12) against R4(OB12,OA1),
-// and Omega(OA1,OB13) against Omega(OB13,OA1). The last line prints 1 only if every pattern had its count, the 40 recorded
-// calls came in the expected order, all 24 check and control lines ran (after an error Singular skips the rest of the
-// statement, so a line that failed is missing from the count), the 18 checks gave 1 and the 6 controls 0.
-// Altered copies of r6.sing, each with one error, all end in 0: data/presentation/r6/r6_compare_mutations.log.
+// and Omega(OA1,OB13) against Omega(OB13,OA1). The last line prints 1 only if every count of the text was as expected, the 40
+// recorded calls came in the expected order, all 24 check and control lines ran (after an error Singular skips the rest of
+// the statement, so a line that failed is missing from the count), the 18 checks gave 1 and the 6 controls 0. The altered
+// copies of r6.sing in data/presentation/r6/r6_compare_mutations.log, each with one or two errors, all end in 0.
 //
 // Run from the repository root (it reads the three files by their paths from there):
 //   Singular -q code/presentation/r6_compare.sing                   (Linux, Mac)
 //   Singular.cmd -q code/presentation/r6_compare.sing               (Windows)
 // The variables R6, RELS and OCX override the paths of r6.sing, stepf_rels.sing and opcheck_export.sing, for the tests with
 // altered copies.
-// Expected output, about 1 s: the line of the pattern counts ending in 1, the twelve lines that the runs of r6.sing print
-// (with "recorded"), between two marker lines, the line "recorded calls: 40 in the expected order: 1", 18 check lines ending
-// in 1, 6 control lines ending in 0, the line "lines run: 24 of 24", and the last line "r6.sing gives twostd and NF what Lemma
-// lem:r6pieces says, all checks 1 and all controls 0: 1". No line may start with "?". Log: data/presentation/r6/r6_compare.log.
+// Expected output, about 1 s: the line of the counts of the text ending in 1, between two marker lines the 20 lines that the
+// runs of r6.sing print (with "recorded"), the line "recorded calls: 40 in the expected order: 1", 18 check lines ending in 1,
+// 6 control lines ending in 0, the line "lines run: 24 of 24", and the last line "r6.sing gives twostd and NF what Lemma
+// lem:r6pieces says, all checks 1 and all controls 0: 1". No line may start with "?" or "// **".
+// Log: data/presentation/r6/r6_compare.log.
 LIB "freegb.lib";
 string rcEnv = system("getenv", "R6"); string rcR6 = "code/presentation/r6.sing"; if (rcEnv != "") { rcR6 = rcEnv; }
 rcEnv = system("getenv", "RELS"); string rcRELS = "code/presentation/stepf_rels.sing"; if (rcEnv != "") { rcRELS = rcEnv; }
@@ -59,7 +64,6 @@ rcEnv = system("getenv", "OCX"); string rcOCX = "code/conjecture/opcheck_export.
 ring rcR0 = (0,Q,th),(o1,o2,o3,o4,o5,o6,h),dp;
 def rcR = freeAlgebra(rcR0, 10);
 setring rcR;
-execute(read(rcRELS));
 
 // ---- text tools ----
 // the number of occurrences of a key in a text
@@ -71,18 +75,12 @@ proc rcReplace(string rcs, string rca, string rcb) { string rco; int rcp = 1; in
     rcq = find(rcs, rca, rcp); }
   if (rcp <= size(rcs)) { rco = rco + rcs[rcp, size(rcs) - rcp + 1]; } return(rco); }
 
-// ---- the procedures of opcheck_export.sing: its text from "number ocS" to its first comparison "poly ocLc". It defines
-// ocIII, ocIIIp, ocIV, ocIVp, the letters A1, ..., B13 and its L = sfOmega(A1, B13) - [2]
-string rcOE = read(rcOCX);
-int rcOE1 = find(rcOE, "number ocS"); int rcOE2 = find(rcOE, "poly ocLc");
-if (rcOE1 == 0 or rcOE2 == 0) { ERROR("opcheck_export.sing does not have the expected lines"); }
-execute(rcOE[rcOE1, rcOE2 - rcOE1]);
-
 // ---- r6.sing, run with recording procedures ----
 list rcCalls;
 proc rcTwostd(ideal rcI) {
   rcCalls = insert(rcCalls, list("twostd", charstr(basering), varstr(basering), string(rcI)), size(rcCalls)); return(rcI); }
-proc rcNF(poly rcf, ideal rcG) { rcCalls = insert(rcCalls, list("NF", string(rcf), string(rcG)), size(rcCalls)); return(rcf); }
+proc rcNF(poly rcf, ideal rcG) {
+  rcCalls = insert(rcCalls, list("NF", string(rcf), string(rcG), charstr(basering)), size(rcCalls)); return(rcf); }
 string rcS = read(rcR6);
 int rcS0 = find(rcS, "int r6DB"); int rcS1 = find(rcS, "// every run passed");
 if (rcS0 == 0 or rcS1 == 0) { ERROR("r6.sing has no line int r6DB or // every run passed"); }
@@ -92,9 +90,10 @@ string rcP3 = "\" bases of\", size(r6G), \"and\", size(r6G1), \"elements in\", r
 string rcP4 = "\" reduces to 0:\", r6c;";
 string rcP5 = "\"  control, must be 0:\", r6k1, r6k2, r6k3;";
 int rcN = (rcCount(rcS, rcP1) == 2) and (rcCount(rcS, rcP2) == 4) and (rcCount(rcS, rcP3) == 1) and (rcCount(rcS, rcP4) == 1)
-  and (rcCount(rcS, rcP5) == 1);
-"patterns in r6.sing found as often as expected (twostd 2, NF 4, the three result statements once each):", rcN;
-if (!rcN) { ERROR("r6.sing does not have the expected patterns"); }
+  and (rcCount(rcS, rcP5) == 1) and (rcCount(rcS, "rc") == 0) and (rcCount(rcS, "proc") == rcCount(rcS, "proc r6"))
+  and (rcCount(rcS, "execute(") == 2);
+"counts in the text of r6.sing as expected (twostd 2, NF 4, the three result statements once each, no rc, only procedures r6..., execute 2):", rcN;
+if (!rcN) { ERROR("r6.sing does not have the expected text"); }
 rcS = rcReplace(rcS, rcP1, "rcTwostd(");
 rcS = rcReplace(rcS, rcP2, "rcNF(");
 rcS = rcReplace(rcS, rcP3, "\" ideals of\", size(r6G), \"and\", size(r6G1), \"generators recorded\";");
@@ -103,6 +102,15 @@ rcS = rcReplace(rcS, rcP5, "\"  its three controls recorded\";");
 "--- the runs of r6.sing, with twostd and NF recording their arguments ---";
 execute(rcS);
 "--- end of the runs of r6.sing ---";
+
+// ---- the references, loaded after the replay ----
+execute(read(rcRELS));
+// the procedures of opcheck_export.sing: its text from "number ocS" to its first comparison "poly ocLc". It defines
+// ocIII, ocIIIp, ocIV, ocIVp, the letters A1, ..., B13 and its L = sfOmega(A1, B13) - [2]
+string rcOE = read(rcOCX);
+int rcOE1 = find(rcOE, "number ocS"); int rcOE2 = find(rcOE, "poly ocLc");
+if (rcOE1 == 0 or rcOE2 == 0) { ERROR("opcheck_export.sing does not have the expected lines"); }
+execute(rcOE[rcOE1, rcOE2 - rcOE1]);
 
 // ---- the expected input, from the table of Lemma lem:r6pieces ----
 // hexagon positions of the names: OA1, OB12, OA2, OB23, OA3, OB13 = o1, ..., o6
@@ -160,13 +168,14 @@ if (rcOrder) { for (rcI = 0; rcI < 4; rcI++) { rcB = 10*rcI;
 "recorded calls:", size(rcCalls), "in the expected order:", rcOrder;
 if (!rcOrder) { ERROR("the recorded calls are not as expected"); }
 
-number rcS2 = (Q^2 - 1/Q^2)^2; poly rcF1; poly rcF2; poly rcF3; poly rcF4; int rcG; list rcRow; int rcKind; int rcK;
+number rcS2 = (Q^2 - 1/Q^2)^2; poly rcF1; poly rcF2; poly rcF3; poly rcF4; int rcG; int rcFld; list rcRow; int rcKind; int rcK;
 ideal rcRun1I1; ideal rcRun3I2; poly rcRun1F1; poly rcRun4F1; poly rcRun4F3; ideal rcI1; ideal rcI2;
 for (rcI = 1; rcI <= 4; rcI++) { rcB = 10*(rcI - 1); rcRow = rcRows[rcI];
   execute("rcI1 = " + rcCalls[rcB + 1][4] + ";"); execute("rcI2 = " + rcCalls[rcB + 2][4] + ";");
-  rcOK = rcOK * rcCheck("run " + string(rcI) + ": its ring is over Q(Q,th) and has the five letters of row " + string(rcI),
-    (rcCalls[rcB + 1][2] == "0,Q,th") and (rcCalls[rcB + 2][2] == "0,Q,th")
-    and rcSameNames(rcNames(rcCalls[rcB + 1][3]), rcRow[1]) and rcSameNames(rcNames(rcCalls[rcB + 2][3]), rcRow[1]));
+  rcFld = (rcCalls[rcB + 1][2] == "0,Q,th") and (rcCalls[rcB + 2][2] == "0,Q,th");
+  for (rcJ = 3; rcJ <= 10; rcJ++) { rcFld = rcFld and (rcCalls[rcB + rcJ][4] == "0,Q,th"); }
+  rcOK = rcOK * rcCheck("run " + string(rcI) + ": its ring is over Q(Q,th) in all ten calls and has the five letters of row " + string(rcI),
+    rcFld and rcSameNames(rcNames(rcCalls[rcB + 1][3]), rcRow[1]) and rcSameNames(rcNames(rcCalls[rcB + 2][3]), rcRow[1]));
   rcOK = rcOK * rcCheck("run " + string(rcI) + ": the ideals given to twostd are the R4, the commutators and both, then the first, Zhedanov relations of the " + rcRow[2] + " of row " + string(rcI),
     rcSame(rcI1, rcExpected(rcRow[1], rcRow[2], 1)) and rcSame(rcI2, rcExpected(rcRow[1], rcRow[2], 0)));
   rcG = 1;

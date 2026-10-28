@@ -1,4 +1,4 @@
-patterns in r6.sing found as often as expected (twostd 2, NF 4, the three result statements once each): 1
+counts in the text of r6.sing as expected (twostd 2, NF 4, the three result statements once each, no rc, only procedures r6..., execute 2): 1
 --- the runs of r6.sing, with twostd and NF recording their arguments ---
 letters a1,a3,a2,b13,b12  sphere: dual  ideals of 16 and 15 generators recorded
   R6a_2 recorded as a target
@@ -22,16 +22,16 @@ letters a1,a2,b13,b12,b23  sphere: sphere  ideals of 16 and 15 generators record
   its three controls recorded
 --- end of the runs of r6.sing ---
 recorded calls: 40 in the expected order: 1
-run 1: its ring is over Q(Q,th) and has the five letters of row 1: 1
+run 1: its ring is over Q(Q,th) in all ten calls and has the five letters of row 1: 1
 run 1: the ideals given to twostd are the R4, the commutators and both, then the first, Zhedanov relations of the dual of row 1: 1
 run 1: the targets are the two R6 of row 1, given to NF with the controls and ideals of r6.sing: 1
-run 2: its ring is over Q(Q,th) and has the five letters of row 2: 1
+run 2: its ring is over Q(Q,th) in all ten calls and has the five letters of row 2: 1
 run 2: the ideals given to twostd are the R4, the commutators and both, then the first, Zhedanov relations of the dual of row 2: 1
 run 2: the targets are the two R6 of row 2, given to NF with the controls and ideals of r6.sing: 1
-run 3: its ring is over Q(Q,th) and has the five letters of row 3: 1
+run 3: its ring is over Q(Q,th) in all ten calls and has the five letters of row 3: 1
 run 3: the ideals given to twostd are the R4, the commutators and both, then the first, Zhedanov relations of the sphere of row 3: 1
 run 3: the targets are the two R6 of row 3, given to NF with the controls and ideals of r6.sing: 1
-run 4: its ring is over Q(Q,th) and has the five letters of row 4: 1
+run 4: its ring is over Q(Q,th) in all ten calls and has the five letters of row 4: 1
 run 4: the ideals given to twostd are the R4, the commutators and both, then the first, Zhedanov relations of the sphere of row 4: 1
 run 4: the targets are the two R6 of row 4, given to NF with the controls and ideals of r6.sing: 1
 r6R4 = sfR4 for the 12 ordered intersecting pairs: 1

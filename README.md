@@ -99,20 +99,21 @@ part R with the rotations of R5 to R8 added, and then part R17, which is part R 
 on the five generators of its row. Each run computes two Gröbner bases up to degree 9, with and without the second Zhedanov
 relation of its sphere. Three controls follow each check and must print `0`: the relation plus 1, the relation with
 $\theta$ replaced by $\theta+1$ in its last term, and the relation modulo the basis without the second Zhedanov relation.
-The last one is not known to be false (Conjecture 6.1 says that it holds): it shows only that at degree bound 9 the
-computation uses the second Zhedanov relation. A misspelled or missing target makes the last line print `0`. Only a last
+The last one is not known to be false (modulo primes the runs of `closure.cpp` at degree 10 find it, as evidence for
+Conjecture 6.1): it shows only that at degree bound 9 the computation uses the second Zhedanov relation. A misspelled or missing target makes the last line print `0`. Only a last
 line ending in `1` is a proof.
 
 ## The transcriptions
 
-The relations are typed in three times: in `arth_rels.m` and `code/presentation/gl.py` from the papers, in
-`stepf_rels.sing` for `stepf.sing`, and in `r6.sing` itself. Three checks tie them together and to the operators.
+The relations are typed in four times: in `arth_rels.m` and `code/presentation/gl.py` from the papers, in
+`stepf_rels.sing` for `stepf.sing`, in `r6.sing` itself, and, for (iii) to (iv'), in `code/conjecture/opcheck_export.sing`.
+Three checks tie them together and to the operators.
 
 | script | what it checks | command | expected output, time | saved output |
 |---|---|---|---|---|
 | `code/presentation/stepf_compare.py` | the relations of `stepf_rels.sing` agree term by term with those of `gl.py`, `cas.py` and `arth_rels.json`, and vanish on the operators of `engine.py`, modulo a prime at a random point. Controls must not agree | `python3 -B code/presentation/stepf_compare.py 11` (Singular must be on the path, or the variable `SINGULAR` set to it) | `term-by-term comparison: all equal`, `all 121 relations vanish: True`, the controls `False`, about 5 s | `data/presentation/stepf/compare_s11.txt`, `compare_s12.txt` |
-| `code/presentation/r6_compare.sing` | exactly over $\mathbb Q(q^{1/4},\theta)$: the relations that `r6.sing` builds, the twelve R4, the commutations, the Casimir, the four Zhedanov relations and the six R6, are those of `stepf_rels.sing` and those typed in `code/conjecture/opcheck_export.sing` from the displays of Section 5.1. It executes the procedures of `r6.sing` and of `opcheck_export.sing` from their text and reads from the text of `r6.sing` the expressions that build the relations, so nothing is typed again. 6 controls | `Singular -q code/presentation/r6_compare.sing` | 16 lines ending in `1`, 6 controls ending in `0`, `lines run: 22 of 22`, and the last line `... all checks 1 and all controls 0: 1`. Under 1 s. Copies of `r6.sing` with one error each all end in `0` | `data/presentation/r6/r6_compare.log`, `r6_compare_mutations.log` |
-| `code/conjecture/opcheck.cpp` with `opcheck_export.sing` | modulo a prime, with its own implementation of the operators (3.1): the 25 relations (i) to (iv'), the R6, both forms of R7, the relations of Theorems 4.1 and 4.2 for every pair, and all relations of `stepf_rels.sing`, among them (3.5), vanish on the operators at both values of $t$ with the given $\theta$. 16 controls must not vanish, and at a wrong $t$ every relation with $\theta$ must fail | the steps in the header of `opcheck.cpp`: build, `scratch/opcheck theta 2147483629 123457 4242`, the two exports, `scratch/opcheck check ...` | `RESULT: PASS`, with 61/61 and 58/58 relations vanishing and all controls non-zero. Under 1 s, the exports about 2 s each | `data/conjecture/opcheck_test_A.log`, `_B.log`, `_C.log` (other points and primes), `opcheck_errors.log` (wrong inputs), `opcheck_mutations.log` (altered copies of the program) |
+| `code/presentation/r6_compare.sing` | the input of `r6.sing`, exactly over $\mathbb Q(q^{1/4},\theta)$. It runs `r6.sing` itself, its procedures and its four runs, with `twostd` and `NF` replaced by procedures that record their arguments and compute nothing. For each run it then checks against the table of Lemma 5.5: the ring is over $\mathbb Q(q^{1/4},\theta)$ with the five letters of the row, the two ideals are exactly the R4 and commutations of these letters and both, then the first, Zhedanov relations of the row's sphere, and the targets are the two R6 of the row, with the controls of `r6.sing`. The relations are those of `stepf_rels.sing`, and (iii) to (iv') those typed in `opcheck_export.sing`. It does not check what `r6.sing` computes from this input, which is its own output. 18 checks, 6 controls | `Singular -q code/presentation/r6_compare.sing` | the twelve lines of the runs of `r6.sing`, marked `recorded`, `recorded calls: 40 in the expected order: 1`, 18 lines ending in `1`, 6 controls ending in `0`, `lines run: 24 of 24`, and the last line `... all checks 1 and all controls 0: 1`. No line starts with `?`. Under 1 s. The 16 altered copies of `r6.sing` in `r6_compare_mutations.log` all end in `0` | `data/presentation/r6/r6_compare.log`, `r6_compare_mutations.log` |
+| `code/conjecture/opcheck.cpp` with `opcheck_export.sing` | modulo a prime, with its own implementation of the operators (3.1): the 25 relations (i) to (iv'), the R6, both forms of R7, the Zhedanov relations of Theorems 4.1 and 4.2 for every pair, the commutations of Theorem 4.1(b) for $\{1,2\}$, and all relations of `stepf_rels.sing`, among them (3.5), vanish on the operators at both values of $t$ with the given $\theta$. 16 controls must not vanish, and at a wrong $t$ every relation with $\theta$ must fail | the steps in the header of `opcheck.cpp`: build, `scratch/opcheck theta 2147483629 123457 4242`, the two exports, `scratch/opcheck check ...` | `RESULT: PASS`, with 61/61 and 58/58 relations vanishing and all controls non-zero. Under 1 s, the exports about 2 s each | `data/conjecture/opcheck_test_A.log`, `_B.log`, `_C.log` (other points and primes), `opcheck_errors.log` (wrong inputs), `opcheck_mutations.log` (altered copies of the program) |
 
 ## Libraries and helper scripts
 
@@ -191,11 +192,13 @@ wolframscript -file code/presentation/certificates.wl R8
   (`arth_rels.m sym` and both parts of `certificates.wl`) and of `verify.sing`, with its own README.
 - `data/operators/`, `data/conjecture/`, `data/relations/`: the outputs of the other checks.
 - `data/rerun-20261028/`: a rerun of the scripts that run in seconds or minutes, from a fresh copy of this repository on
-  Linux, with its own README. It agrees with the saved outputs up to the times.
+  Linux, with its own README, which describes each log. Where it repeats a saved run, it agrees up to the times and the
+  line endings, except the last line of `certs.py` on Linux.
 
 How the logs end. Those of `conjecture_modp.sing` end with a line `// run: ...` giving the settings, the time and the
-memory. Those of `stepf.sing`, `hikami_list.sing`, `r6_compare.sing`, `closure` and `opcheck` end with a line giving the
-wall time, and for the first three the memory, added when they were saved. `closure_exports.log` ends with a command.
+memory. Those of `stepf.sing`, `hikami_list.sing` and `r6_compare.sing` end with a line giving the wall time and the memory,
+added when they were saved. Most logs of `closure` and `opcheck` end with the exit code and the wall time.
+`closure_exports.log` ends with a command.
 
 Line endings. The outputs of the Wolfram scripts and of the Python scripts saved on Windows have Windows line endings:
 `data/operators/*.txt`, `data/presentation/arth/*.txt`, `data/presentation/certificates_*`, and also
@@ -230,8 +233,10 @@ the paper as follows.
 | `ssec:cc1`, `eq:L`, `eq:abcd` | Section 2.2, (2.6), and $e_4=q\kappa^2$ there |
 | `eq:swap` | identities between the R5 and the R6 with the two indices exchanged, used as transcription checks |
 | `sec:signsreadings`, its paragraph "Comparison with Hikami's list" | Remark 5.6 |
-| `rem:firstonly`, `lem:chain` and $T_5$ | a remark of the note on the five letters `12356`, that is $\hat O_{A_1},\hat O_{B_{12}},\hat O_{A_2},\hat O_{A_3},\hat O_{B_{13}}$. Its runs of `closure.cpp` give (iv') in the ideal of (i), (ii), (iv) at degree 10 and not at 9, as Section 6 states |
-| `ssec:a1`, `lem:basis`, `eq:Pplus`, `sec:glued`, `rem:nonsph` | material of the note that the paper does not use. The headers of the scripts say what is checked there |
+| `rem:firstonly`, `lem:chain` and $T_5$ | a remark of the note on the five letters `12356`, that is $\hat O_{A_1},\hat O_{B_{12}},\hat O_{A_2},\hat O_{A_3},\hat O_{B_{13}}$. Its runs of `closure.cpp` give (iv') in the ideal of (i), (ii), (iv), as Section 6 states, at degree 10 and not at 9 (`closure_12356_iv_DB9.log`) |
+| `rem:theta` | that $t$ enters only through $\theta$: Section 1 (Parameters) and Section 3.2 |
+| `sec:g2op`, "g2-Cab" | Section 3.1, (3.1) |
+| `ssec:a1`, `lem:basis`, `eq:Pplus`, `sec:glued`, `rem:nonsph`, `sssec:twoholed`, "Prop. casimirop" | material of the note that the paper does not use. The headers of the scripts say what is checked there |
 
 Older numbers of the note, as they occur in the comments:
 
@@ -240,7 +245,7 @@ Older numbers of the note, as they occur in the comments:
 | "Theorem 3.1(b)", "Theorem 3.1(e)" | Theorem 4.1(a), Theorem 4.1(c) |
 | "Theorem 3.1", "Theorem 3.3" | Theorem 4.1, Theorem 4.2 |
 | "Lemma 1.14" | Lemma 2.4 |
-| "Proposition 1.7", its (c) | Proposition 2.3, its (b) |
+| "Proposition 1.7", its (c) | Proposition 2.3, its (b). Its (b) and (d) are not in the paper |
 | `prop:torus(c)`, `prop:torus(f)` | Proposition 2.3(b), Proposition 2.3(c) |
 | "Section 3.5", "glued-daha.tex 3.5" | Section 3.3 |
 | "section 3.5.3" | Section 5.3 |
@@ -258,11 +263,12 @@ saved outputs, with these exceptions:
   replaced by `<repo>`, so their SHA-256 hashes differ from those recorded in the `run.json` files of the audit.
 - In `data/presentation/audit-20261027/` only the runs that concern the paper are kept, with a new README.
 - The logs of `data/conjecture/` were in `data/conjecture/rewrites-20261027/` there, a path that some headers still name.
+- `data/rerun-20261028/` was made for this repository.
 
 Some paths printed in the logs are those of the time, before the folders took their present names: `data/certificates_*`
 is now `data/presentation/certificates_*`, and `code/r6-rank-one/` and `code/certificates.wl` are now in
 `code/presentation/`. Some headers name files of the development repository that are not included here, among them its
 README files, `firstonly.sing`, `ghost.sing`, `firstonly_modp.sing` and `closure_firstonly_export.sing`. The runs
 `closure_crosscheck_firstonly` and `closure_crosscheck_T5_tori` listed in the header of `closure.cpp` need the last of
-these, and their logs are not included. `opcheck_export.sing` only contains copies of procedures of `firstonly.sing` and
-`ghost.sing`, and reads neither.
+these, and their logs are not included. `opcheck_export.sing` contains copies of four procedures of `firstonly.sing` and
+`ghost.sing` and reads neither file.

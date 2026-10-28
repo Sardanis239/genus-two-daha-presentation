@@ -1,28 +1,50 @@
-D = (iv), E = (iv'): 1 1
-Zd_12_1_1 = (iv), Zd_12_1_2 = (iv'): 1 1
-Zs_12_1_1 = (iii), Zs_12_1_2 = (iii'): 1 1
-read from r6.sing: one L, two Zhedanov relations for each sphere, six targets (and the reset r6rel = 0): 1
-r6R4 = sfR4 for the 12 ordered intersecting pairs, which are the 12 elements of sfR4all, and the 9 commutators are those of sfR123: 1
-r6Om(OA1,OB13) = sfOmega(OA1,OB13): 1
-L of r6Run = L of opcheck_export.sing: 1
-sphere S_12, first relation of r6Run = (iii) of opcheck_export.sing: 1
-sphere S_12, second relation of r6Run = (iii') of opcheck_export.sing: 1
-dual sphere, first relation of r6Run = (iv) of opcheck_export.sing: 1
-dual sphere, second relation of r6Run = (iv') of opcheck_export.sing: 1
-S_12 of stepf_rels.sing = (q^(1/2)-q^(-1/2))^2 (first relation of the sphere of r6Run) modulo (i): 1
-R6a_1 of r6Run = R6a_1 of stepf_rels.sing: 1
-R6a_2 of r6Run = R6a_2 of stepf_rels.sing: 1
-R6a_3 of r6Run = R6a_3 of stepf_rels.sing: 1
-R6b_1 of r6Run = R6b_1 of stepf_rels.sing: 1
-R6b_2 of r6Run = R6b_2 of stepf_rels.sing: 1
-R6b_3 of r6Run = R6b_3 of stepf_rels.sing: 1
-r6Om(OA2,OB23) = sfOmega(OA2,OB23): 1
+patterns in r6.sing found as often as expected (twostd 2, NF 4, the three result statements once each): 1
+--- the runs of r6.sing, with twostd and NF recording their arguments ---
+letters a1,a3,a2,b13,b12  sphere: dual  ideals of 16 and 15 generators recorded
+  R6a_2 recorded as a target
+  its three controls recorded
+  R6a_3 recorded as a target
+  its three controls recorded
+letters a1,a3,a2,b13,b23  sphere: dual  ideals of 16 and 15 generators recorded
+  R6a_1 recorded as a target
+  its three controls recorded
+  R6a_2 recorded as a target
+  its three controls recorded
+letters a1,a3,b13,b12,b23  sphere: sphere  ideals of 16 and 15 generators recorded
+  R6b_1 recorded as a target
+  its three controls recorded
+  R6b_3 recorded as a target
+  its three controls recorded
+letters a1,a2,b13,b12,b23  sphere: sphere  ideals of 16 and 15 generators recorded
+  R6b_1 recorded as a target
+  its three controls recorded
+  R6b_2 recorded as a target
+  its three controls recorded
+--- end of the runs of r6.sing ---
+recorded calls: 40 in the expected order: 1
+run 1: its ring is over Q(Q,th) and has the five letters of row 1: 1
+run 1: the ideals given to twostd are the R4, the commutators and both, then the first, Zhedanov relations of the dual of row 1: 1
+run 1: the targets are the two R6 of row 1, given to NF with the controls and ideals of r6.sing: 1
+run 2: its ring is over Q(Q,th) and has the five letters of row 2: 1
+run 2: the ideals given to twostd are the R4, the commutators and both, then the first, Zhedanov relations of the dual of row 2: 1
+run 2: the targets are the two R6 of row 2, given to NF with the controls and ideals of r6.sing: 1
+run 3: its ring is over Q(Q,th) and has the five letters of row 3: 1
+run 3: the ideals given to twostd are the R4, the commutators and both, then the first, Zhedanov relations of the sphere of row 3: 1
+run 3: the targets are the two R6 of row 3, given to NF with the controls and ideals of r6.sing: 1
+run 4: its ring is over Q(Q,th) and has the five letters of row 4: 1
+run 4: the ideals given to twostd are the R4, the commutators and both, then the first, Zhedanov relations of the sphere of row 4: 1
+run 4: the targets are the two R6 of row 4, given to NF with the controls and ideals of r6.sing: 1
+r6R4 = sfR4 for the 12 ordered intersecting pairs: 1
+r6Om = sfOmega for (OA1,OB13) and (OA2,OB23): 1
 r6Qc = sfQc for (OA1,OB12) and j = 1, 2, -2: 1
-control, must be 0: first relation of the sphere = (iii) at theta + 1: 0
-control, must be 0: second relation of the dual sphere = (iv') with the other sign of its theta term: 0
-control, must be 0: R6a_1 of r6Run = R6a_2 of stepf_rels.sing: 0
+L of opcheck_export.sing = sfOmega(OA1,OB13) - [2]: 1
+S_12 of stepf_rels.sing = (q^(1/2)-q^(-1/2))^2 (iii) of opcheck_export.sing modulo (i): 1
+the R4 and commutators built here for all six letters are the elements of sfR4all and sfR123: 1
+control, must be 0: the first ideal of run 1 against the generators with the sphere S_12 in place of the dual sphere: 0
+control, must be 0: the second ideal of run 3 against the generators with both Zhedanov relations: 0
+control, must be 0: the first target of run 1 against R6a_1: 0
+control, must be 0: the third polynomial of run 4 with OB12 in place of OB13 as the letter of theta: 0
 control, must be 0: r6R4(OA1,OB12) = sfR4(OB12,OA1): 0
 control, must be 0: r6Om(OA1,OB13) = sfOmega(OB13,OA1): 0
-control, must be 0: the S_12 line with 1 added: 0
-lines run: 22 of 22
-the relations of r6.sing are those of stepf_rels.sing and opcheck_export.sing, all checks 1 and all controls 0: 1
+lines run: 24 of 24
+r6.sing gives twostd and NF what Lemma lem:r6pieces says, all checks 1 and all controls 0: 1

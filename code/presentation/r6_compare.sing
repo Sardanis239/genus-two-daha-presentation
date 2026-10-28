@@ -1,45 +1,57 @@
-// r6_compare.sing: a check of the transcription of r6.sing, the script of Lemma lem:r6pieces (sssec:r6pieces of
-// notes/glued-daha.tex, used in the proof of Theorem thm:ghostpres). r6.sing types its relations itself. This script checks,
-// exactly over Q(q^{1/4},theta), that they are the polynomials of two other transcriptions:
-//   - code/presentation/stepf_rels.sing (prefix sf): the twelve R4, the nine commutations, the Casimir Omega(OA1,OB13), the
-//     six R6 and S_12. stepf_compare.py compares them term by term with gl.py, cas.py and arth_rels.json and checks them on
-//     the operators modulo a prime, and opcheck.cpp checks them on the operators modulo a prime as well.
+// r6_compare.sing: a check of the input of r6.sing, the script of Lemma lem:r6pieces (sssec:r6pieces of notes/glued-daha.tex,
+// used in the proof of Theorem thm:ghostpres). r6.sing types its relations itself and builds the ideal of each run by a loop.
+// This script checks, exactly over Q(q^{1/4},theta), that in each of its four runs r6.sing gives to twostd and NF what Lemma
+// lem:r6pieces says, written with the relations of two other transcriptions:
+//   - code/presentation/stepf_rels.sing (prefix sf): the R4, the commutations and the six R6. stepf_compare.py compares them
+//     term by term with gl.py, cas.py and arth_rels.json and checks them on the operators modulo a prime, and opcheck.cpp
+//     checks them on the operators modulo a prime as well.
 //   - code/conjecture/opcheck_export.sing (prefix oc): the four Zhedanov relations (iii), (iii'), (iv), (iv'), typed there
-//     from the displayed formulas of ssec:piecelist. opcheck.cpp checks them on the operators modulo a prime.
-// Nothing is retyped. The script executes the text of r6.sing from its line "int r6DB", after its LIB line, to its first run
-// (the line "list r6done;"), which defines its procedures, and the procedures of opcheck_export.sing (its text from the line
-// "number ocS" to the comment line "// all relations and controls", which also prints three comparisons of its own; there the
-// typed (iv), (iv') and (iii), (iii') are compared with the Zhedanov relations as built by the procedures copied from two
-// other scripts, so these lines now hold exactly, not only modulo a prime). From the text of the procedure r6Run of
-// r6.sing it reads the expressions that build L, the four Zhedanov relations and the six targets R6a_k, R6b_k, and it
-// evaluates them in the free algebra on the six letters. r6Run builds the commutations and the R4 among the five letters of
-// a run by a loop over the pairs: the R4 of the pairs adjacent in the hexagon, in both orders, and the commutators of the
-// other pairs. Here r6R4 is compared with sfR4 for the twelve ordered intersecting pairs, and the commutators of the nine
-// other pairs with the elements of sfR123.
+//     from the displayed formulas of ssec:piecelist, with L = Omega(OA1,OB13) - [2]. opcheck.cpp checks them on the
+//     operators modulo a prime.
 //
-// Why a printed 1 means what it says. Each check compares two polynomials of the free algebra with exact coefficients, so a
-// 1 means that they are equal elements of Q(q^{1/4},theta)<o1,...,o6>. The polynomials of r6.sing live there too: the free
-// algebra on the five letters of a run is a subalgebra, with the same names. S_12 of stepf_rels.sing is
-// (q^{1/2}-q^{-1/2})^2 (iii) only modulo the commutations (i) (its term theta OB23 OB13 OB12 has OB23 and OB13 in the other
-// order), so that line reduces the difference modulo a Groebner basis of (i), which is a proof of membership as in r6.sing.
+// How. The script runs r6.sing itself: its text from the line "int r6DB" (after its LIB line) to the comment line "// every run
+// passed", that is its procedures and its four calls of r6Run, with five changes made to the text before it is executed:
+// "twostd(" and "NF(" become "rcTwostd(" and "rcNF(", procedures that record their arguments and compute nothing (rcTwostd
+// returns its argument, rcNF its first argument), and the three statements that print results print "recorded" instead. Each
+// pattern must occur exactly as often as expected (2, 4, 1, 1, 1 times), else the script stops with an ERROR. So the ring,
+// the loop over the pairs, the Zhedanov relations, the ideals and the targets are those that the code of r6.sing computes
+// when it runs. Recorded per run: the characteristic, parameters and letters of its ring, the two ideals given to twostd
+// (with and without the second Zhedanov relation), and for each of its two targets the four polynomials given to NF, with
+// the ideal of each. They are carried over to the free algebra on the six letters by their printed form. For each run the
+// script checks, against the table of Lemma lem:r6pieces:
+//   - the ring is over Q(Q,th), printed "0,Q,th", and has the five letters of the row;
+//   - the first ideal consists exactly of the R4 (both orders, sfR4) of the pairs of these letters adjacent in the hexagon,
+//     the commutators of the other pairs (up to sign) and the two Zhedanov relations of the row's sphere (ocIII and ocIIIp,
+//     or ocIV and ocIVp), each once and nothing else. The second ideal is the same without the second Zhedanov relation;
+//   - the targets are the two R6 of the row (sfRk). Each is given to NF with the first ideal, then the target plus 1, then
+//     the target minus (q^{1/2}-q^{-1/2})^2 times the letter that theta multiplies in it, with the first ideal, then the
+//     target with the second ideal: the check and the three controls of r6.sing, in this order.
+// It also compares the procedures r6R4, r6Om and r6Qc of r6.sing with sfR4, sfOmega and sfQc, (iii) of opcheck_export.sing
+// with S_12 of stepf_rels.sing, which step (f) uses, and the commutations and R4 built here with sfR123 and sfR4all.
+// What it does not check: the arithmetic that r6.sing does with this input, twostd, NF and the 1s and 0s it prints from their
+// results. That is r6.sing's own output, data/presentation/r6/r6_exact.log.
 //
-// Controls, which must print 0: the first Zhedanov relation of the sphere of r6.sing against (iii) at theta + 1, the second
-// one of the dual sphere against (iv') with the other sign of its theta term, R6a_1 of r6.sing against R6a_2, R4(OA1,OB12)
-// against R4(OB12,OA1), Omega(OA1,OB13) against Omega(OB13,OA1), and the S_12 line with 1 added. The script also counts the
-// expressions it reads (1 L, 2 + 2 Zhedanov relations, 6 targets and the reset r6rel = 0). A count that differs, a missing
-// expression or any other error prints a line starting with "?", and Singular skips the rest of that statement. The last line
-// prints 1 only if all 22 check and control lines ran, the 16 checks gave 1, the 6 controls 0 and the six targets were read.
+// Why a printed 1 means what it says. Each check compares polynomials of the free algebra with exact coefficients, so a 1
+// means that they are equal elements of Q(q^{1/4},theta)<o1,...,o6>. The polynomials of r6.sing live there too: the free
+// algebra on the five letters of a run is a subalgebra, with the same names.
+//
+// Controls, which must print 0: the first ideal of run 1 against the generators with the sphere S_12 in place of the dual
+// sphere, the second ideal of run 3 against the generators with both Zhedanov relations, the first target of run 1 against
+// R6a_1, the third polynomial of run 4 with OB12 in place of OB13 as the letter of theta, R4(OA1,OB12) against R4(OB12,OA1),
+// and Omega(OA1,OB13) against Omega(OB13,OA1). The last line prints 1 only if every pattern had its count, the 40 recorded
+// calls came in the expected order, all 24 check and control lines ran (after an error Singular skips the rest of the
+// statement, so a line that failed is missing from the count), the 18 checks gave 1 and the 6 controls 0.
 // Altered copies of r6.sing, each with one error, all end in 0: data/presentation/r6/r6_compare_mutations.log.
 //
 // Run from the repository root (it reads the three files by their paths from there):
 //   Singular -q code/presentation/r6_compare.sing                   (Linux, Mac)
 //   Singular.cmd -q code/presentation/r6_compare.sing               (Windows)
-// The variables R6, RELS and OCX override the paths of r6.sing, stepf_rels.sing and opcheck_export.sing, for tests with
-// altered copies (data/presentation/r6/r6_compare_mutations.log).
-// Expected output, about 1 s: three lines of opcheck_export.sing ending in "1 1", the line of the counts ending in 1, 16
-// check lines ending in 1, 6 control lines ending in 0, the line "lines run: 22 of 22", and the last line "the relations of
-// r6.sing are those of stepf_rels.sing and opcheck_export.sing, all checks 1 and all controls 0: 1".
-// Log: data/presentation/r6/r6_compare.log.
+// The variables R6, RELS and OCX override the paths of r6.sing, stepf_rels.sing and opcheck_export.sing, for the tests with
+// altered copies.
+// Expected output, about 1 s: the line of the pattern counts ending in 1, the twelve lines that the runs of r6.sing print
+// (with "recorded"), between two marker lines, the line "recorded calls: 40 in the expected order: 1", 18 check lines ending
+// in 1, 6 control lines ending in 0, the line "lines run: 24 of 24", and the last line "r6.sing gives twostd and NF what Lemma
+// lem:r6pieces says, all checks 1 and all controls 0: 1". No line may start with "?". Log: data/presentation/r6/r6_compare.log.
 LIB "freegb.lib";
 string rcEnv = system("getenv", "R6"); string rcR6 = "code/presentation/r6.sing"; if (rcEnv != "") { rcR6 = rcEnv; }
 rcEnv = system("getenv", "RELS"); string rcRELS = "code/presentation/stepf_rels.sing"; if (rcEnv != "") { rcRELS = rcEnv; }
@@ -49,97 +61,155 @@ def rcR = freeAlgebra(rcR0, 10);
 setring rcR;
 execute(read(rcRELS));
 
+// ---- text tools ----
 // the number of occurrences of a key in a text
 proc rcCount(string rcs, string rckey) { int rcn; int rcp = find(rcs, rckey);
-  while (rcp != 0) { rcn = rcn + 1; rcp = find(rcs, rckey, rcp + 1); } return(rcn); }
-// the text after the first occurrence of rckey at or after position rcfrom, up to the next ";" (an ERROR if rckey is absent)
-proc rcExpr(string rcs, string rckey, int rcfrom) { int rcp = find(rcs, rckey, rcfrom);
-  if (rcp == 0) { ERROR("not found in r6.sing: " + rckey); }
-  int rcb = rcp + size(rckey); int rce = find(rcs, ";", rcb); return(rcs[rcb, rce - rcb]); }
+  while (rcp != 0) { rcn = rcn + 1; rcp = find(rcs, rckey, rcp + size(rckey)); } return(rcn); }
+// the text with every occurrence of rca replaced by rcb, scanning from the left
+proc rcReplace(string rcs, string rca, string rcb) { string rco; int rcp = 1; int rcq = find(rcs, rca);
+  while (rcq != 0) { if (rcq > rcp) { rco = rco + rcs[rcp, rcq - rcp]; } rco = rco + rcb; rcp = rcq + size(rca);
+    rcq = find(rcs, rca, rcp); }
+  if (rcp <= size(rcs)) { rco = rco + rcs[rcp, size(rcs) - rcp + 1]; } return(rco); }
 
-// the procedures of opcheck_export.sing: (iii)-(iv') as ocIII, ocIIIp, ocIV, ocIVp, with its L = sfOmega(OA1,OB13) - [2]
+// ---- the procedures of opcheck_export.sing: its text from "number ocS" to its first comparison "poly ocLc". It defines
+// ocIII, ocIIIp, ocIV, ocIVp, the letters A1, ..., B13 and its L = sfOmega(A1, B13) - [2]
 string rcOE = read(rcOCX);
-int rcOE1 = find(rcOE, "number ocS"); int rcOE2 = find(rcOE, "// all relations and controls");
+int rcOE1 = find(rcOE, "number ocS"); int rcOE2 = find(rcOE, "poly ocLc");
 if (rcOE1 == 0 or rcOE2 == 0) { ERROR("opcheck_export.sing does not have the expected lines"); }
 execute(rcOE[rcOE1, rcOE2 - rcOE1]);
 
-// the procedures of r6.sing: its text before the first run, from the line after its LIB line
+// ---- r6.sing, run with recording procedures ----
+list rcCalls;
+proc rcTwostd(ideal rcI) {
+  rcCalls = insert(rcCalls, list("twostd", charstr(basering), varstr(basering), string(rcI)), size(rcCalls)); return(rcI); }
+proc rcNF(poly rcf, ideal rcG) { rcCalls = insert(rcCalls, list("NF", string(rcf), string(rcG)), size(rcCalls)); return(rcf); }
 string rcS = read(rcR6);
-int rcS0 = find(rcS, "int r6DB"); int rcS1 = find(rcS, "list r6done;");
-if (rcS0 == 0 or rcS1 == 0) { ERROR("r6.sing has no line int r6DB or list r6done;"); }
-execute(rcS[rcS0, rcS1 - rcS0]);
+int rcS0 = find(rcS, "int r6DB"); int rcS1 = find(rcS, "// every run passed");
+if (rcS0 == 0 or rcS1 == 0) { ERROR("r6.sing has no line int r6DB or // every run passed"); }
+rcS = rcS[rcS0, rcS1 - rcS0];
+string rcP1 = "twostd("; string rcP2 = "NF(";
+string rcP3 = "\" bases of\", size(r6G), \"and\", size(r6G1), \"elements in\", rtimer - r6t0, \"s\";";
+string rcP4 = "\" reduces to 0:\", r6c;";
+string rcP5 = "\"  control, must be 0:\", r6k1, r6k2, r6k3;";
+int rcN = (rcCount(rcS, rcP1) == 2) and (rcCount(rcS, rcP2) == 4) and (rcCount(rcS, rcP3) == 1) and (rcCount(rcS, rcP4) == 1)
+  and (rcCount(rcS, rcP5) == 1);
+"patterns in r6.sing found as often as expected (twostd 2, NF 4, the three result statements once each):", rcN;
+if (!rcN) { ERROR("r6.sing does not have the expected patterns"); }
+rcS = rcReplace(rcS, rcP1, "rcTwostd(");
+rcS = rcReplace(rcS, rcP2, "rcNF(");
+rcS = rcReplace(rcS, rcP3, "\" ideals of\", size(r6G), \"and\", size(r6G1), \"generators recorded\";");
+rcS = rcReplace(rcS, rcP4, "\" recorded as a target\";");
+rcS = rcReplace(rcS, rcP5, "\"  its three controls recorded\";");
+"--- the runs of r6.sing, with twostd and NF recording their arguments ---";
+execute(rcS);
+"--- end of the runs of r6.sing ---";
 
-// the letters under the names of r6.sing
+// ---- the expected input, from the table of Lemma lem:r6pieces ----
+// hexagon positions of the names: OA1, OB12, OA2, OB23, OA3, OB13 = o1, ..., o6
+proc rcPos(string rcn) { list rcl = "a1", "b12", "a2", "b23", "a3", "b13"; int rci;
+  for (rci = 1; rci <= 6; rci++) { if (rcl[rci] == rcn) { return(rci); } } ERROR("unknown letter " + rcn); }
+// the letters of r6.sing as polynomials of this ring, to read its printed polynomials
 poly a1 = var(1); poly b12 = var(2); poly a2 = var(3); poly b23 = var(4); poly a3 = var(5); poly b13 = var(6);
+// the rows: letters, sphere, the two targets as (kind, k) of sfRk, kind 3 = R6a, 4 = R6b
+list rcRows = list(list("a1", "a2", "a3", "b12", "b13"), "dual", list(list(3, 2), list(3, 3))),
+  list(list("a1", "a2", "a3", "b13", "b23"), "dual", list(list(3, 1), list(3, 2))),
+  list(list("a1", "a3", "b12", "b13", "b23"), "sphere", list(list(4, 1), list(4, 3))),
+  list(list("a1", "a2", "b12", "b13", "b23"), "sphere", list(list(4, 1), list(4, 2)));
+// the expected generators of a row: a list of (polynomial, 1 if it may come with the other sign). Sphere "dual", "sphere"
+// or "none"; with rcsecond = 0 without the second Zhedanov relation
+proc rcExpected(list rclet, string rcsph, int rcsecond) { list rce; int rci; int rcj; int rcpi; int rcpj; int rcd;
+  for (rci = 1; rci <= size(rclet); rci++) { for (rcj = rci + 1; rcj <= size(rclet); rcj++) {
+    rcpi = rcPos(rclet[rci]); rcpj = rcPos(rclet[rcj]); rcd = (rcpi - rcpj + 12) mod 6;
+    if (rcd == 1 or rcd == 5) { rce = rce + list(list(sfR4(var(rcpi), var(rcpj)), 0), list(sfR4(var(rcpj), var(rcpi)), 0)); }
+    else { rce = rce + list(list(var(rcpi)*var(rcpj) - var(rcpj)*var(rcpi), 1)); } } }
+  if (rcsph == "dual") { rce = rce + list(list(ocIV(L, th), 0)); if (rcsecond) { rce = rce + list(list(ocIVp(L, th, 1), 0)); } }
+  if (rcsph == "sphere") { rce = rce + list(list(ocIII(L, th), 0)); if (rcsecond) { rce = rce + list(list(ocIIIp(L, th), 0)); } }
+  return(rce); }
+// 1 if the ideal consists exactly of the expected generators, each once
+proc rcSame(ideal rcI, list rce) { int rci; int rcj; int rcm; ideal rcJ = simplify(rcI, 2);
+  if (size(rcJ) != size(rce)) { return(0); }
+  for (rci = 1; rci <= size(rce); rci++) { rcm = 0;
+    for (rcj = 1; rcj <= size(rcJ); rcj++) {
+      if (rcJ[rcj] == rce[rci][1] or (rce[rci][2] and rcJ[rcj] == -rce[rci][1])) { rcm = rcm + 1; } }
+    if (rcm != 1) { return(0); } }
+  return(1); }
+// the letter that theta multiplies in R6a_k (OA_k) and in R6b_k (OB_ij = sfX(k))
+proc rcThetaLetter(int rckind, int rck) { if (rckind == 3) { return(sfA(rck)); } return(sfX(rck)); }
+// the distinct names in varstr of a letterplace ring, which repeats them for each place
+proc rcNames(string rcv) { list rcl; string rcw; int rci; int rcj; int rcn;
+  rcv = rcv + ","; rci = find(rcv, ",");
+  while (rci != 0) { rcw = rcv[1, rci - 1]; if (rci < size(rcv)) { rcv = rcv[rci + 1, size(rcv) - rci]; } else { rcv = ""; }
+    rcn = 0; for (rcj = 1; rcj <= size(rcl); rcj++) { if (rcl[rcj] == rcw) { rcn = 1; } }
+    if (!rcn) { rcl = insert(rcl, rcw, size(rcl)); } rci = find(rcv, ","); }
+  return(rcl); }
+// 1 if the two lists hold the same names, each once
+proc rcSameNames(list rcx, list rcy) { int rci; int rcj; int rcm; if (size(rcx) != size(rcy)) { return(0); }
+  for (rci = 1; rci <= size(rcx); rci++) { rcm = 0;
+    for (rcj = 1; rcj <= size(rcy); rcj++) { if (rcx[rci] == rcy[rcj]) { rcm = rcm + 1; } }
+    if (rcm != 1) { return(0); } }
+  return(1); }
 
-// the expressions of r6Run
-int rcN = (rcCount(rcS, "poly r6L = ") == 1) and (rcCount(rcS, "r6z1 = ") == 2) and (rcCount(rcS, "r6z2 = ") == 2)
-  and (rcCount(rcS, "r6rel = ") == 7);
-"read from r6.sing: one L, two Zhedanov relations for each sphere, six targets (and the reset r6rel = 0):", rcN;
-if (!rcN) { ERROR("r6.sing does not have the expected expressions"); }
-execute("poly r6L = " + rcExpr(rcS, "poly r6L = ", 1) + ";");
-int rcD = find(rcS, "if (r6sph == \"dual\") { r6z1 = "); int rcE = find(rcS, "else { r6z1 = ", rcD);
-if (rcD == 0 or rcE == 0) { ERROR("r6.sing does not have the two branches of the spheres"); }
-execute("poly rcZ1d = " + rcExpr(rcS, "r6z1 = ", rcD) + ";"); execute("poly rcZ2d = " + rcExpr(rcS, "r6z2 = ", rcD) + ";");
-execute("poly rcZ1s = " + rcExpr(rcS, "r6z1 = ", rcE) + ";"); execute("poly rcZ2s = " + rcExpr(rcS, "r6z2 = ", rcE) + ";");
-list rcNames = "R6a_1", "R6a_2", "R6a_3", "R6b_1", "R6b_2", "R6b_3"; list rcT; int rcI; int rcJ;
-for (rcI = 1; rcI <= 6; rcI++) {
-  rcD = find(rcS, "if (r6t == \"" + rcNames[rcI] + "\")");
-  if (rcD == 0) { ERROR("r6.sing has no target " + rcNames[rcI]); }
-  execute("poly rcTmp = " + rcExpr(rcS, "r6rel = ", rcD) + ";"); rcT = insert(rcT, rcTmp, size(rcT)); kill rcTmp; }
-
-// rcRan counts the check and control lines that ran: after an error Singular skips the rest of the statement and goes on,
-// so a line that failed to run is missing from the count, and the last line then prints 0
-int rcOK = 1; int rcRan;
+// ---- the checks ----
+int rcOK = 1; int rcRan; int rcBad;
 proc rcCheck(string rclab, int rcv) { rclab + ":", rcv; rcRan = rcRan + 1; return(rcv); }
+// the order of the 40 calls: per run twostd twice, then for each of its two targets NF four times
+int rcOrder = (size(rcCalls) == 40); int rcI; int rcJ; int rcT; int rcB;
+if (rcOrder) { for (rcI = 0; rcI < 4; rcI++) { rcB = 10*rcI;
+  if (rcCalls[rcB + 1][1] != "twostd" or rcCalls[rcB + 2][1] != "twostd") { rcOrder = 0; }
+  for (rcJ = 3; rcJ <= 10; rcJ++) { if (rcCalls[rcB + rcJ][1] != "NF") { rcOrder = 0; } } } }
+"recorded calls:", size(rcCalls), "in the expected order:", rcOrder;
+if (!rcOrder) { ERROR("the recorded calls are not as expected"); }
 
-// (ii) and (i): r6R4 for the twelve ordered intersecting pairs, and the commutators of the nine other pairs
-ideal rcR4 = sfR4all(); ideal rcR123 = sfR123(); int rcAll = 1; int rcHit; int rcK; int rcPairs; poly rcF;
-for (rcI = 1; rcI <= 6; rcI++) { for (rcJ = 1; rcJ <= 6; rcJ++) { if (rcI != rcJ) {
-  if (((rcI - rcJ + 12) mod 6) == 1 or ((rcI - rcJ + 12) mod 6) == 5) {
-    rcF = r6R4(var(rcI), var(rcJ)); rcPairs = rcPairs + 1;
-    if (rcF != sfR4(var(rcI), var(rcJ))) { rcAll = 0; }
-    rcHit = 0; for (rcK = 1; rcK <= size(rcR4); rcK++) { if (rcF == rcR4[rcK]) { rcHit = 1; } } if (!rcHit) { rcAll = 0; } }
-  else { if (rcI < rcJ) { rcF = var(rcI)*var(rcJ) - var(rcJ)*var(rcI);
-    rcHit = 0; for (rcK = 1; rcK <= size(rcR123); rcK++) { if (rcF == rcR123[rcK] or rcF == -rcR123[rcK]) { rcHit = 1; } }
-    if (!rcHit) { rcAll = 0; } } } } } }
-rcOK = rcOK * rcCheck("r6R4 = sfR4 for the 12 ordered intersecting pairs, which are the 12 elements of sfR4all, and the 9 commutators are those of sfR123",
-  rcAll and (rcPairs == 12) and (size(rcR4) == 12) and (size(rcR123) == 9));
+number rcS2 = (Q^2 - 1/Q^2)^2; poly rcF1; poly rcF2; poly rcF3; poly rcF4; int rcG; list rcRow; int rcKind; int rcK;
+ideal rcRun1I1; ideal rcRun3I2; poly rcRun1F1; poly rcRun4F1; poly rcRun4F3; ideal rcI1; ideal rcI2;
+for (rcI = 1; rcI <= 4; rcI++) { rcB = 10*(rcI - 1); rcRow = rcRows[rcI];
+  execute("rcI1 = " + rcCalls[rcB + 1][4] + ";"); execute("rcI2 = " + rcCalls[rcB + 2][4] + ";");
+  rcOK = rcOK * rcCheck("run " + string(rcI) + ": its ring is over Q(Q,th) and has the five letters of row " + string(rcI),
+    (rcCalls[rcB + 1][2] == "0,Q,th") and (rcCalls[rcB + 2][2] == "0,Q,th")
+    and rcSameNames(rcNames(rcCalls[rcB + 1][3]), rcRow[1]) and rcSameNames(rcNames(rcCalls[rcB + 2][3]), rcRow[1]));
+  rcOK = rcOK * rcCheck("run " + string(rcI) + ": the ideals given to twostd are the R4, the commutators and both, then the first, Zhedanov relations of the " + rcRow[2] + " of row " + string(rcI),
+    rcSame(rcI1, rcExpected(rcRow[1], rcRow[2], 1)) and rcSame(rcI2, rcExpected(rcRow[1], rcRow[2], 0)));
+  rcG = 1;
+  for (rcT = 1; rcT <= 2; rcT++) { rcKind = rcRow[3][rcT][1]; rcK = rcRow[3][rcT][2]; rcJ = rcB + 2 + 4*(rcT - 1);
+    execute("rcF1 = " + rcCalls[rcJ + 1][2] + ";"); execute("rcF2 = " + rcCalls[rcJ + 2][2] + ";");
+    execute("rcF3 = " + rcCalls[rcJ + 3][2] + ";"); execute("rcF4 = " + rcCalls[rcJ + 4][2] + ";");
+    rcG = rcG and (rcF1 == sfRk(rcKind, rcK)) and (rcF2 == rcF1 + 1) and (rcF1 - rcF3 == rcS2*rcThetaLetter(rcKind, rcK))
+      and (rcF4 == rcF1)
+      and (rcCalls[rcJ + 1][3] == rcCalls[rcB + 1][4]) and (rcCalls[rcJ + 2][3] == rcCalls[rcB + 1][4])
+      and (rcCalls[rcJ + 3][3] == rcCalls[rcB + 1][4]) and (rcCalls[rcJ + 4][3] == rcCalls[rcB + 2][4]);
+    if (rcI == 1 and rcT == 1) { rcRun1F1 = rcF1; }
+    if (rcI == 4 and rcT == 2) { rcRun4F1 = rcF1; rcRun4F3 = rcF3; } }
+  rcOK = rcOK * rcCheck("run " + string(rcI) + ": the targets are the two R6 of row " + string(rcI) + ", given to NF with the controls and ideals of r6.sing", rcG);
+  if (rcI == 1) { rcRun1I1 = rcI1; }
+  if (rcI == 3) { rcRun3I2 = rcI2; } }
 
-// the Casimir and L
-rcOK = rcOK * rcCheck("r6Om(OA1,OB13) = sfOmega(OA1,OB13)", r6Om(a1, b13) == sfOmega(a1, b13));
-rcOK = rcOK * rcCheck("L of r6Run = L of opcheck_export.sing", r6L == L);
-
-// the four Zhedanov relations
-rcOK = rcOK * rcCheck("sphere S_12, first relation of r6Run = (iii) of opcheck_export.sing", rcZ1s == ocIII(L, th));
-rcOK = rcOK * rcCheck("sphere S_12, second relation of r6Run = (iii') of opcheck_export.sing", rcZ2s == ocIIIp(L, th));
-rcOK = rcOK * rcCheck("dual sphere, first relation of r6Run = (iv) of opcheck_export.sing", rcZ1d == ocIV(L, th));
-rcOK = rcOK * rcCheck("dual sphere, second relation of r6Run = (iv') of opcheck_export.sing", rcZ2d == ocIVp(L, th, 1));
-ideal rcG = twostd(rcR123);
-rcOK = rcOK * rcCheck("S_12 of stepf_rels.sing = (q^(1/2)-q^(-1/2))^2 (first relation of the sphere of r6Run) modulo (i)",
-  NF((Q^2 - 1/Q^2)^2*rcZ1s - sfS12(), rcG) == 0);
-
-// the six targets
-for (rcI = 1; rcI <= 3; rcI++) {
-  rcOK = rcOK * rcCheck(rcNames[rcI] + " of r6Run = " + rcNames[rcI] + " of stepf_rels.sing", rcT[rcI] == sfRk(3, rcI)); }
-for (rcI = 1; rcI <= 3; rcI++) {
-  rcOK = rcOK * rcCheck(rcNames[rcI + 3] + " of r6Run = " + rcNames[rcI + 3] + " of stepf_rels.sing", rcT[rcI + 3] == sfRk(4, rcI)); }
-
-// the procedures with other arguments: the R4 of the dual sphere's letters and the Casimir of the other torus at C_12
-rcOK = rcOK * rcCheck("r6Om(OA2,OB23) = sfOmega(OA2,OB23)", r6Om(a2, b23) == sfOmega(a2, b23));
+// the procedures of r6.sing against those of stepf_rels.sing, and the relations built here against the lists there
+int rcAll = 1; int rcPairs;
+for (rcI = 1; rcI <= 6; rcI++) { for (rcJ = 1; rcJ <= 6; rcJ++) {
+  if (((rcI - rcJ + 12) mod 6) == 1 or ((rcI - rcJ + 12) mod 6) == 5) { rcPairs = rcPairs + 1;
+    if (r6R4(var(rcI), var(rcJ)) != sfR4(var(rcI), var(rcJ))) { rcAll = 0; } } } }
+rcOK = rcOK * rcCheck("r6R4 = sfR4 for the 12 ordered intersecting pairs", rcAll and (rcPairs == 12));
+rcOK = rcOK * rcCheck("r6Om = sfOmega for (OA1,OB13) and (OA2,OB23)", (r6Om(a1, b13) == sfOmega(a1, b13)) and (r6Om(a2, b23) == sfOmega(a2, b23)));
 rcOK = rcOK * rcCheck("r6Qc = sfQc for (OA1,OB12) and j = 1, 2, -2",
   (r6Qc(a1, b12, 1) == sfQc(a1, b12, 1)) and (r6Qc(a1, b12, 2) == sfQc(a1, b12, 2)) and (r6Qc(a1, b12, -2) == sfQc(a1, b12, -2)));
+rcOK = rcOK * rcCheck("L of opcheck_export.sing = sfOmega(OA1,OB13) - [2]", L == sfOmega(a1, b13) - (Q^2 + 1/Q^2));
+rcOK = rcOK * rcCheck("S_12 of stepf_rels.sing = (q^(1/2)-q^(-1/2))^2 (iii) of opcheck_export.sing modulo (i)",
+  NF(rcS2*ocIII(L, th) - sfS12(), twostd(sfR123())) == 0);
+rcOK = rcOK * rcCheck("the R4 and commutators built here for all six letters are the elements of sfR4all and sfR123",
+  rcSame(sfR4all() + sfR123(), rcExpected(list("a1", "b12", "a2", "b23", "a3", "b13"), "none", 0)));
 
 // controls, each must print 0
-int rcBad = 0;
-rcBad = rcBad + rcCheck("control, must be 0: first relation of the sphere = (iii) at theta + 1", rcZ1s == ocIII(L, th + 1));
-rcBad = rcBad + rcCheck("control, must be 0: second relation of the dual sphere = (iv') with the other sign of its theta term", rcZ2d == ocIVp(L, th, -1));
-rcBad = rcBad + rcCheck("control, must be 0: R6a_1 of r6Run = R6a_2 of stepf_rels.sing", rcT[1] == sfRk(3, 2));
+rcBad = rcBad + rcCheck("control, must be 0: the first ideal of run 1 against the generators with the sphere S_12 in place of the dual sphere",
+  rcSame(rcRun1I1, rcExpected(rcRows[1][1], "sphere", 1)));
+rcBad = rcBad + rcCheck("control, must be 0: the second ideal of run 3 against the generators with both Zhedanov relations",
+  rcSame(rcRun3I2, rcExpected(rcRows[3][1], "sphere", 1)));
+rcBad = rcBad + rcCheck("control, must be 0: the first target of run 1 against R6a_1", rcRun1F1 == sfRk(3, 1));
+rcBad = rcBad + rcCheck("control, must be 0: the third polynomial of run 4 with OB12 in place of OB13 as the letter of theta",
+  rcRun4F1 - rcRun4F3 == rcS2*b12);
 rcBad = rcBad + rcCheck("control, must be 0: r6R4(OA1,OB12) = sfR4(OB12,OA1)", r6R4(a1, b12) == sfR4(b12, a1));
 rcBad = rcBad + rcCheck("control, must be 0: r6Om(OA1,OB13) = sfOmega(OB13,OA1)", r6Om(a1, b13) == sfOmega(b13, a1));
-rcBad = rcBad + rcCheck("control, must be 0: the S_12 line with 1 added", NF((Q^2 - 1/Q^2)^2*rcZ1s - sfS12() + 1, rcG) == 0);
 
-"lines run:", rcRan, "of 22";
-"the relations of r6.sing are those of stepf_rels.sing and opcheck_export.sing, all checks 1 and all controls 0:",
-  rcOK and (rcBad == 0) and (rcRan == 22) and (size(rcT) == 6);
+"lines run:", rcRan, "of 24";
+"r6.sing gives twostd and NF what Lemma lem:r6pieces says, all checks 1 and all controls 0:",
+  rcN and rcOrder and rcOK and (rcBad == 0) and (rcRan == 24);
 quit;

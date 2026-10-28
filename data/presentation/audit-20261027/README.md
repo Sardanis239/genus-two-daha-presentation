@@ -4,8 +4,8 @@ On 26.10.2026 the Wolfram scripts of the proof, `arth_rels.m sym` and both parts
 check `verify.sing` were run again on a Windows machine, apart from the sessions in which they were written, and their
 outputs were compared with the saved ones. `stepf.sing` and `r6.sing` were written after it, on 27.10.2026, and are not
 part of it. Each command was limited to 4096 MiB of memory, two CPU cores and 300 seconds, or 600 seconds for the second
-attempt of the certificate of R8. The versions were Wolfram Language 14.0.0, Python 3.12.14 with NumPy 2.3.5 for the runner,
-and Singular 4.4.1p5 built under Cygwin. Each folder holds the standard output and the standard error of each command,
+attempt of the certificate of R8. The versions were Wolfram Language 14.0.0, Python 3.12.14 with NumPy 2.3.5 for the jobs (the
+runner itself on Python 3.13.2), and Singular 4.4.1p5 built under Cygwin. Each folder holds the standard output and the standard error of each command,
 except the first attempt at `certificates.wl R8`, and a file `run.json`, which records the limits, the times, the memory and
 the SHA-256 hashes of the scripts and of their inputs.
 

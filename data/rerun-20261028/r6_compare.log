@@ -1,4 +1,4 @@
-counts in the text of r6.sing as expected (twostd 2, NF 4, the three result statements once each, no rc, only procedures r6..., execute 2): 1
+counts in the text of r6.sing as expected (twostd 2, NF 4, the three result statements once each, no rc, only procedures r6..., execute 2 in its two lines, the four runs verbatim, no read, system or < ): 1
 --- the runs of r6.sing, with twostd and NF recording their arguments ---
 letters a1,a3,a2,b13,b12  sphere: dual  ideals of 16 and 15 generators recorded
   R6a_2 recorded as a target

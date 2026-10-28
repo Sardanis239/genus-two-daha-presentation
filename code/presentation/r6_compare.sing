@@ -13,11 +13,15 @@
 // passed", that is its procedures and its four calls of r6Run, with five changes made to the text before it is executed:
 // "twostd(" and "NF(" become "rcTwostd(" and "rcNF(", procedures that record their arguments and the field of the ring and
 // compute nothing (rcTwostd returns its argument, rcNF its first argument), and the three statements that print results
-// print "recorded" instead. Each pattern must occur exactly as often as expected (2, 4, 1, 1, 1 times). The text may not
-// touch the names of this script or of the references: it may not contain the letters "rc" at all, every "proc" in it must
-// begin a procedure "r6...", and it must contain "execute(" exactly twice, as r6.sing does. If one of these counts differs,
-// the script prints an error line starting with "?", and its last line prints 0. The references, stepf_rels.sing and the
-// procedures of opcheck_export.sing, are loaded only after the replay, so the replayed text cannot replace them. So the ring,
+// print "recorded" instead. Each pattern must occur exactly as often as expected (2, 4, 1, 1, 1 times). Further rules on the
+// text: it may not contain the letters "rc" at all, every "proc" in it must begin a procedure "r6...", "execute(" occurs
+// exactly twice, in the two lines of r6.sing that create the ring of a run and name its letters, which must appear verbatim,
+// as must the four calls of r6Run (the table of Lemma lem:r6pieces), and "read(", "system(" and the file operator '< "' do not
+// occur. If one of these counts differs, the script prints an error line starting with "?", and its last line prints 0. The
+// references, stepf_rels.sing and the procedures of opcheck_export.sing, are loaded only after the replay, so the replayed
+// text cannot replace them by reusing a name. These rules stop accidental clashes and the easy routes of a deliberate change,
+// not every deliberate change: code run in the same Singular session can always reach the records. Reading r6.sing remains
+// part of the check. So, unless r6.sing was written to deceive this script, the ring,
 // the loop over the pairs, the Zhedanov relations, the ideals and the targets are those that the code of r6.sing computes
 // when it runs. Recorded per run: the characteristic, parameters and letters of its ring, the two ideals given to twostd
 // (with and without the second Zhedanov relation), and for each of its two targets the four polynomials given to NF, with
@@ -45,7 +49,7 @@
 // and Omega(OA1,OB13) against Omega(OB13,OA1). The last line prints 1 only if every count of the text was as expected, the 40
 // recorded calls came in the expected order, all 24 check and control lines ran (after an error Singular skips the rest of
 // the statement, so a line that failed is missing from the count), the 18 checks gave 1 and the 6 controls 0. The altered
-// copies of r6.sing in data/presentation/r6/r6_compare_mutations.log, each with one or two errors, all end in 0.
+// copies of r6.sing in data/presentation/r6/r6_compare_mutations.log, each with one to three errors, all end in 0.
 //
 // Run from the repository root (it reads the three files by their paths from there):
 //   Singular -q code/presentation/r6_compare.sing                   (Linux, Mac)
@@ -89,10 +93,19 @@ string rcP1 = "twostd("; string rcP2 = "NF(";
 string rcP3 = "\" bases of\", size(r6G), \"and\", size(r6G1), \"elements in\", rtimer - r6t0, \"s\";";
 string rcP4 = "\" reduces to 0:\", r6c;";
 string rcP5 = "\"  control, must be 0:\", r6k1, r6k2, r6k3;";
+// the lines that must appear verbatim: the two execute lines and the four runs of the table of Lemma lem:r6pieces
+list rcV = "execute(\"ring r6r = (0,Q,th),(\" + r6s + \"),dp;\");",
+  "execute(r6let[r6i] + \" = var(\" + string(r6i) + \");\");",
+  "r6done = r6done + r6Run(list(\"a1\", \"a3\", \"a2\", \"b13\", \"b12\"), \"dual\", list(\"R6a_2\", \"R6a_3\"));",
+  "r6done = r6done + r6Run(list(\"a1\", \"a3\", \"a2\", \"b13\", \"b23\"), \"dual\", list(\"R6a_1\", \"R6a_2\"));",
+  "r6done = r6done + r6Run(list(\"a1\", \"a3\", \"b13\", \"b12\", \"b23\"), \"sphere\", list(\"R6b_1\", \"R6b_3\"));",
+  "r6done = r6done + r6Run(list(\"a1\", \"a2\", \"b13\", \"b12\", \"b23\"), \"sphere\", list(\"R6b_1\", \"R6b_2\"));";
+int rcVerb = 1; int rcVi; for (rcVi = 1; rcVi <= size(rcV); rcVi++) { if (rcCount(rcS, rcV[rcVi]) != 1) { rcVerb = 0; } }
 int rcN = (rcCount(rcS, rcP1) == 2) and (rcCount(rcS, rcP2) == 4) and (rcCount(rcS, rcP3) == 1) and (rcCount(rcS, rcP4) == 1)
   and (rcCount(rcS, rcP5) == 1) and (rcCount(rcS, "rc") == 0) and (rcCount(rcS, "proc") == rcCount(rcS, "proc r6"))
-  and (rcCount(rcS, "execute(") == 2);
-"counts in the text of r6.sing as expected (twostd 2, NF 4, the three result statements once each, no rc, only procedures r6..., execute 2):", rcN;
+  and (rcCount(rcS, "execute(") == 2) and rcVerb and (rcCount(rcS, "read(") == 0) and (rcCount(rcS, "system(") == 0)
+  and (rcCount(rcS, "< \"") == 0);
+"counts in the text of r6.sing as expected (twostd 2, NF 4, the three result statements once each, no rc, only procedures r6..., execute 2 in its two lines, the four runs verbatim, no read, system or < ):", rcN;
 if (!rcN) { ERROR("r6.sing does not have the expected text"); }
 rcS = rcReplace(rcS, rcP1, "rcTwostd(");
 rcS = rcReplace(rcS, rcP2, "rcNF(");

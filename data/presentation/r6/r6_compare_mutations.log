@@ -1,6 +1,6 @@
 r6_compare.sing on altered copies of code/presentation/r6.sing, run as
   R6=<altered copy> Singular -q code/presentation/r6_compare.sing
-in a cloud session (Singular 4.3.2) on 28.10.2026. M17 has two changes, every other copy one. For each copy: the change,
+in a cloud session (Singular 4.3.2) on 28.10.2026. M17 has two changes, M22 three, every other copy one. For each copy: the change,
 the check lines that print 0, the lines starting with "?" (the first five), and the last two lines. Every copy must end
 in 0, or stop before the last line.
 
@@ -106,7 +106,6 @@ in 0, or stop before the last line.
 == M11_target_changed_later: a line that changes the target R6a_1 after it is built
    old:     if (r6rel == 0 or r6w == 0) {
    new:     if (r6t == "R6a_1") { r6rel = r6rel + th*a1; }
-    if (r6rel == 0 or r6w == 0) {
    run 2: the targets are the two R6 of row 2, given to NF with the controls and ideals of r6.sing: 0
    lines run: 24 of 24
    r6.sing gives twostd and NF what Lemma lem:r6pieces says, all checks 1 and all controls 0: 0
@@ -124,10 +123,12 @@ in 0, or stop before the last line.
 == M13_ring_mod_p: the rings of the runs over the field with 32003 elements
    old: execute("ring r6r = (0,Q,th),(" + r6s + "),dp;");
    new: execute("ring r6r = (32003,Q,th),(" + r6s + "),dp;");
+   counts in the text of r6.sing as expected (twostd 2, NF 4, the three result statements once each, no rc, only procedures r6..., execute 2 in its two lines, the four runs verbatim, no read, system or < ): 0
    run 1: its ring is over Q(Q,th) in all ten calls and has the five letters of row 1: 0
    run 2: its ring is over Q(Q,th) in all ten calls and has the five letters of row 2: 0
    run 3: its ring is over Q(Q,th) in all ten calls and has the five letters of row 3: 0
    run 4: its ring is over Q(Q,th) in all ten calls and has the five letters of row 4: 0
+   ? r6.sing does not have the expected text
    lines run: 24 of 24
    r6.sing gives twostd and NF what Lemma lem:r6pieces says, all checks 1 and all controls 0: 0
 
@@ -144,29 +145,31 @@ in 0, or stop before the last line.
 == M15_run_letters: run 1 with OB23 in place of OB12
    old: r6done = r6done + r6Run(list("a1", "a3", "a2", "b13", "b12"), "dual", list("R6a_2", "R6a_3"));
    new: r6done = r6done + r6Run(list("a1", "a3", "a2", "b13", "b23"), "dual", list("R6a_2", "R6a_3"));
+   counts in the text of r6.sing as expected (twostd 2, NF 4, the three result statements once each, no rc, only procedures r6..., execute 2 in its two lines, the four runs verbatim, no read, system or < ): 0
    recorded calls: 6 in the expected order: 0
    run 1: its ring is over Q(Q,th) in all ten calls and has the five letters of row 1: 0
    run 1: the ideals given to twostd are the R4, the commutators and both, then the first, Zhedanov relations of the dual of row 1: 0
+   ? r6.sing does not have the expected text
    ? R6a_3 needs the letter b12, not among the five
    ? leaving ::r6Need (0)
    ? leaving ::r6Run (36)
    ? the recorded calls are not as expected
-   ? `def` [ `int` failed
    lines run: 15 of 24
    r6.sing gives twostd and NF what Lemma lem:r6pieces says, all checks 1 and all controls 0: 0
 
 == M16_run_targets_order: the two targets of run 4 in the other order
    old: r6done = r6done + r6Run(list("a1", "a2", "b13", "b12", "b23"), "sphere", list("R6b_1", "R6b_2"));
    new: r6done = r6done + r6Run(list("a1", "a2", "b13", "b12", "b23"), "sphere", list("R6b_2", "R6b_1"));
+   counts in the text of r6.sing as expected (twostd 2, NF 4, the three result statements once each, no rc, only procedures r6..., execute 2 in its two lines, the four runs verbatim, no read, system or < ): 0
    run 4: the targets are the two R6 of row 4, given to NF with the controls and ideals of r6.sing: 0
+   ? r6.sing does not have the expected text
    lines run: 24 of 24
    r6.sing gives twostd and NF what Lemma lem:r6pieces says, all checks 1 and all controls 0: 0
 
 == M18_redefine_recorder: a procedure rcNF defined in r6.sing, replacing the recorder
    old: // the position of a name in a list of names, 0 if absent
    new: proc rcNF(poly f, ideal G) { return(f); }
-// the position of a name in a list of names, 0 if absent
-   counts in the text of r6.sing as expected (twostd 2, NF 4, the three result statements once each, no rc, only procedures r6..., execute 2): 0
+   counts in the text of r6.sing as expected (twostd 2, NF 4, the three result statements once each, no rc, only procedures r6..., execute 2 in its two lines, the four runs verbatim, no read, system or < ): 0
    ? r6.sing does not have the expected text
    lines run: 24 of 24
    r6.sing gives twostd and NF what Lemma lem:r6pieces says, all checks 1 and all controls 0: 0
@@ -174,8 +177,7 @@ in 0, or stop before the last line.
 == M19_inject_records: a line in r6.sing that touches the list of recorded calls
    old: // the position of a name in a list of names, 0 if absent
    new: list rcCalls;
-// the position of a name in a list of names, 0 if absent
-   counts in the text of r6.sing as expected (twostd 2, NF 4, the three result statements once each, no rc, only procedures r6..., execute 2): 0
+   counts in the text of r6.sing as expected (twostd 2, NF 4, the three result statements once each, no rc, only procedures r6..., execute 2 in its two lines, the four runs verbatim, no read, system or < ): 0
    ? r6.sing does not have the expected text
    lines run: 24 of 24
    r6.sing gives twostd and NF what Lemma lem:r6pieces says, all checks 1 and all controls 0: 0
@@ -183,8 +185,7 @@ in 0, or stop before the last line.
 == M20_comment_NF: a comment containing NF(
    old: // the position of a name in a list of names, 0 if absent
    new: // NF( in a comment
-// the position of a name in a list of names, 0 if absent
-   counts in the text of r6.sing as expected (twostd 2, NF 4, the three result statements once each, no rc, only procedures r6..., execute 2): 0
+   counts in the text of r6.sing as expected (twostd 2, NF 4, the three result statements once each, no rc, only procedures r6..., execute 2 in its two lines, the four runs verbatim, no read, system or < ): 0
    ? r6.sing does not have the expected text
    lines run: 24 of 24
    r6.sing gives twostd and NF what Lemma lem:r6pieces says, all checks 1 and all controls 0: 0
@@ -192,8 +193,7 @@ in 0, or stop before the last line.
 == M21_execute_extra: a third execute
    old: // the position of a name in a list of names, 0 if absent
    new: execute("int r6zz = 1;");
-// the position of a name in a list of names, 0 if absent
-   counts in the text of r6.sing as expected (twostd 2, NF 4, the three result statements once each, no rc, only procedures r6..., execute 2): 0
+   counts in the text of r6.sing as expected (twostd 2, NF 4, the three result statements once each, no rc, only procedures r6..., execute 2 in its two lines, the four runs verbatim, no read, system or < ): 0
    ? r6.sing does not have the expected text
    lines run: 24 of 24
    r6.sing gives twostd and NF what Lemma lem:r6pieces says, all checks 1 and all controls 0: 0
@@ -203,10 +203,21 @@ in 0, or stop before the last line.
    new: r6rel = r6A(a1, a3, a2, b13) + th*a2;
    old: // the position of a name in a list of names, 0 if absent
    new: proc sfRk(int sfkind, int sfk) { poly a1 = var(1); poly a2 = var(3); poly a3 = var(5); poly b13 = var(6); number b2 = Q^2 + 1/Q^2; if (sfkind == 3 and sfk == 2) { return(a3*b13*a1*b13 - b2*b13*a1*a3*b13 + b13*a1*b13*a3 + (Q^2 - 1/Q^2)^2*(b2*a1*a3 - th*a2) + th*a2); } return(0); }
-// the position of a name in a list of names, 0 if absent
-   counts in the text of r6.sing as expected (twostd 2, NF 4, the three result statements once each, no rc, only procedures r6..., execute 2): 0
+   counts in the text of r6.sing as expected (twostd 2, NF 4, the three result statements once each, no rc, only procedures r6..., execute 2 in its two lines, the four runs verbatim, no read, system or < ): 0
    run 1: the targets are the two R6 of row 1, given to NF with the controls and ideals of r6.sing: 0
    run 2: the targets are the two R6 of row 2, given to NF with the controls and ideals of r6.sing: 0
+   ? r6.sing does not have the expected text
+   lines run: 24 of 24
+   r6.sing gives twostd and NF what Lemma lem:r6pieces says, all checks 1 and all controls 0: 0
+
+== M22_inject_through_execute: three changes by a reviewer: runs 1 and 2 give twostd a wrong first ideal (with OA1 added), and code built as a string,
+   appended to the execute line that creates the ring, removes OA1 from the recorded ideals. It passed the previous
+   version. Now the execute lines must appear verbatim
+   old: execute("ring r6r = (0,Q,th),(" + r6s + "),dp;");
+   new: execute("ring r6r = (0,Q,th),(" + r6s + "),dp;" + r6Fix);   (r6Fix a global string of code, defined after "int r6DB")
+   old: ideal r6G = twostd(r6T + ideal(r6z1, r6z2));
+   new: ideal r6E = r6T + ideal(r6z1, r6z2); if (r6sph == "dual") { r6E = r6E + ideal(var(1)); } ideal r6G = twostd(r6E);
+   counts in the text of r6.sing as expected (twostd 2, NF 4, the three result statements once each, no rc, only procedures r6..., execute 2 in its two lines, the four runs verbatim, no read, system or < ): 0
    ? r6.sing does not have the expected text
    lines run: 24 of 24
    r6.sing gives twostd and NF what Lemma lem:r6pieces says, all checks 1 and all controls 0: 0

@@ -77,27 +77,27 @@ anything changed. The folder `scratch/` is ignored by git.
 
 ## The proof of Theorem 1.1
 
-Theorem 1.1 follows from Theorem 5.3 and Lemma 5.4. Their computer parts:
+Theorem 1.1 follows from Theorem 5.1 and Lemma 5.2. Their computer parts:
 
 | statement | script | what it checks | command | expected output, time | saved output |
 |---|---|---|---|---|---|
 | Section 3.2, the two signs in (3.5) | `code/presentation/arth_rels.m` | Arthamonov's 109 relations [Ar, Thm. 39], typed in as data, vanish on the operators of `code/GenusTwoOperators.wl`, with the two signs `+` in (3.5). Seven perturbed relations, among them (3.5) with either sign changed, do not | `wolframscript -file code/presentation/arth_rels.m sym` | 109 lines `True` and 7 controls `False`, 15 to 20 s | `data/presentation/arth/out_sym.txt` |
 | the same | the same | the same check at two exact rational points, where it also solves for the two signs. Writes `code/presentation/arth_rels.json`, the relations as data for the other scripts | `wolframscript -file code/presentation/arth_rels.m points` | the signs `s6 -> 1, s7 -> 1` at both points, `not vanishing at some point: {}`, about 20 s | `data/presentation/arth/out_points.txt` |
-| Theorem 5.3, steps (a) to (e) | `code/presentation/certificates.wl` | every certificate, exact over $\mathbb Q(q^{1/4},t)$, and the displayed identities of steps (a) to (c). Part `small`: the 84 certificates of at most 58 terms. Part `R8`: the certificate of R8 with 221 terms, step (d) | `wolframscript -file code/presentation/certificates.wl small`, then the same with `R8` | `small`: 209 results `True`, and `False` only for its two controls, 4 to 8 s, under 300 MB. `R8`: four results `True`, 190 to 220 s, under 400 MB. Each part rewrites its coefficient file in `data/presentation/` | `data/presentation/certificates_small_out.txt` and `certificates_R8_out.txt`, the coefficients in `certificates_small.m` and `certificates_R8.m` |
-| Theorem 5.3, step (f) | `code/presentation/stepf.sing` with `stepf_rels.sing` | (3.5) lies in the ideal $\mathcal K$ of R1 to R4, the six R6 and $S_{12}$ (relation (iii) of Theorem 1.1 times $(q^{1/2}-q^{-1/2})^2$, see Notation), by two Gröbner bases with exact coefficients in $\mathbb Q(q^{1/4},\theta)$ | `cd code/presentation`, then `Singular -q stepf.sing`, then `cd ../..` | the line `PROOF COMPLETE: R5, R7, R8 lie in K, (8b) lies in (R1-R8)_{<=9}, hence (8b) lies in K, over Q(q^(1/4), theta)`, last of the output. Every check line ends in `[must reduce: 1]` or `[must not reduce: 1]`. About 30 s, under 30 MB | `data/presentation/stepf/stepf_exact.log` |
-| Lemma 5.4 | `code/presentation/r6.sing` | the six R6 lie in the ideals of the four rows of the table of Lemma 5.4, by Gröbner bases with exact coefficients in $\mathbb Q(q^{1/4},\theta)$ | `Singular -q code/presentation/r6.sing` | 22 lines. Eight lines `R6... reduces to 0: 1`, eight lines `control, must be 0: 0 0 0`, and the last line `all six R6 reduce to 0, all checks 1 and all controls 0: 1`. About 20 s, under 30 MB | `data/presentation/r6/r6_exact.log` |
+| Theorem 5.1, steps (a) to (e) | `code/presentation/certificates.wl` | every certificate, exact over $\mathbb Q(q^{1/4},t)$, and the displayed identities of steps (a) to (c). Part `small`: the 84 certificates of at most 58 terms. Part `R8`: the certificate of R8 with 221 terms, step (d) | `wolframscript -file code/presentation/certificates.wl small`, then the same with `R8` | `small`: 209 results `True`, and `False` only for its two controls, 4 to 8 s, under 300 MB. `R8`: four results `True`, 190 to 220 s, under 400 MB. Each part rewrites its coefficient file in `data/presentation/` | `data/presentation/certificates_small_out.txt` and `certificates_R8_out.txt`, the coefficients in `certificates_small.m` and `certificates_R8.m` |
+| Theorem 5.1, step (f) | `code/presentation/stepf.sing` with `stepf_rels.sing` | (3.5) lies in the ideal $\mathcal K$ of R1 to R4, the six R6 and $S_{12}$ (relation (iii) of Theorem 1.1 times $(q^{1/2}-q^{-1/2})^2$, see Notation), by two Gröbner bases with exact coefficients in $\mathbb Q(q^{1/4},\theta)$ | `cd code/presentation`, then `Singular -q stepf.sing`, then `cd ../..` | the line `PROOF COMPLETE: R5, R7, R8 lie in K, (8b) lies in (R1-R8)_{<=9}, hence (8b) lies in K, over Q(q^(1/4), theta)`, last of the output. Every check line ends in `[must reduce: 1]` or `[must not reduce: 1]`. About 30 s, under 30 MB | `data/presentation/stepf/stepf_exact.log` |
+| Lemma 5.2 | `code/presentation/r6.sing` | the six R6 lie in the ideals of the four rows of the table of Lemma 5.2, by Gröbner bases with exact coefficients in $\mathbb Q(q^{1/4},\theta)$ | `Singular -q code/presentation/r6.sing` | 22 lines. Eight lines `R6... reduces to 0: 1`, eight lines `control, must be 0: 0 0 0`, and the last line `all six R6 reduce to 0, all checks 1 and all controls 0: 1`. About 20 s, under 30 MB | `data/presentation/r6/r6_exact.log` |
 | the installation | `code/presentation/verify.sing` | Singular's free algebra is not commutative | `Singular -q code/presentation/verify.sing` | four lines ending in `1`, under 1 s | `data/presentation/audit-20261027/exact-native/verify.stdout.log` |
 
 **How `stepf.sing` proves step (f).** Part K computes a Gröbner basis of the ideal of R1 to R4, the six R6 and $S_{12}$ and
 reduces R5, R7 and R8 to 0, so they lie in $\mathcal K$. Part R computes a Gröbner basis of the ideal of R1 to R8 and
 reduces (3.5) to 0 at degree 9. Together, (3.5) lies in $\mathcal K$. To make the cut at a degree bound exact, the script
 adds a letter $h$ that commutes with the six and makes every relation homogeneous. A reduction to 0 in this homogeneous
-ideal, followed by $h=1$, gives a membership in the original ideal (Section 5.3 of the paper). The controls (3.5) plus 1 and
+ideal, followed by $h=1$, gives a membership in the original ideal (Section 5.2 of the paper). The controls (3.5) plus 1 and
 (3.5) with the other sign in front of its terms $O_i^2$ must not reduce, and do not. The settings `SETS=R,R17 ROT=1` rerun
 part R with the rotations of R5 to R8 added, and then part R17, which is part R without R8, where (3.5) must not reduce:
 `data/presentation/stepf/stepf_exact_rot_R17.log`. The settings are explained in the header of the script.
 
-**How `r6.sing` proves Lemma 5.4.** It makes four runs, one for each row of the table of Lemma 5.4, each in the free algebra
+**How `r6.sing` proves Lemma 5.2.** It makes four runs, one for each row of the table of Lemma 5.2, each in the free algebra
 on the five generators of its row. Each run computes two Gröbner bases up to degree 9, with and without the second Zhedanov
 relation of its sphere. Three controls follow each check and must print `0`: the relation plus 1, the relation with
 $\theta$ replaced by $\theta+1$ in its last term, and the relation modulo the basis without the second Zhedanov relation.
@@ -114,7 +114,7 @@ Three checks tie them together and to the operators.
 | script | what it checks | command | expected output, time | saved output |
 |---|---|---|---|---|
 | `code/presentation/stepf_compare.py` | the relations of `stepf_rels.sing` agree term by term with those of `gl.py`, `cas.py` and `arth_rels.json`, and vanish on the operators of `engine.py`, modulo a prime at a random point. Controls must not agree | `python3 -B code/presentation/stepf_compare.py 11` (Singular must be on the path, or the variable `SINGULAR` set to it) | `term-by-term comparison: all equal`, `all 121 relations vanish: True`, the controls `False`, about 5 s | `data/presentation/stepf/compare_s11.txt`, `compare_s12.txt` |
-| `code/presentation/r6_compare.sing` | the input of `r6.sing`, exactly over $\mathbb Q(q^{1/4},\theta)$. It runs `r6.sing` itself, its procedures and its four runs, with `twostd` and `NF` replaced by procedures that record their arguments and compute nothing. For each run it then checks against the table of Lemma 5.4: the ring is over $\mathbb Q(q^{1/4},\theta)$ with the five letters of the row, the two ideals are exactly the R4 and commutations of these letters and both, then the first, Zhedanov relations of the row's sphere, and the targets are the two R6 of the row, with the controls of `r6.sing`. The relations are those of `stepf_rels.sing`, and (iii) to (iv') those typed in `opcheck_export.sing`. The replayed text may not contain the letters `rc`, a procedure other than `r6...`, `read(`, `system(` or `< "`, and its two `execute` lines and four runs must appear verbatim. The references are loaded after it, so it cannot replace them by reusing a name. These rules guard against accidental clashes and the easy routes of a deliberate change, not against every deliberate change of `r6.sing`, which must still be read. It does not check what `r6.sing` computes from this input, which is its own output. 18 checks, 6 controls | `Singular -q code/presentation/r6_compare.sing` | the line of the counts of the text ending in `1`, the 20 lines of the runs of `r6.sing`, marked `recorded`, `recorded calls: 40 in the expected order: 1`, 18 lines ending in `1`, 6 controls ending in `0`, `lines run: 24 of 24`, and the last line `... all checks 1 and all controls 0: 1`. No line starts with `?` or `// **`. Under 1 s. The 22 altered copies of `r6.sing` in `r6_compare_mutations.log`, each with one to three errors, all end in `0` | `data/presentation/r6/r6_compare.log`, `r6_compare_mutations.log` |
+| `code/presentation/r6_compare.sing` | the input of `r6.sing`, exactly over $\mathbb Q(q^{1/4},\theta)$. It runs `r6.sing` itself, its procedures and its four runs, with `twostd` and `NF` replaced by procedures that record their arguments and compute nothing. For each run it then checks against the table of Lemma 5.2: the ring is over $\mathbb Q(q^{1/4},\theta)$ with the five letters of the row, the two ideals are exactly the R4 and commutations of these letters and both, then the first, Zhedanov relations of the row's sphere, and the targets are the two R6 of the row, with the controls of `r6.sing`. The relations are those of `stepf_rels.sing`, and (iii) to (iv') those typed in `opcheck_export.sing`. The replayed text may not contain the letters `rc`, a procedure other than `r6...`, `read(`, `system(` or `< "`, and its two `execute` lines and four runs must appear verbatim. The references are loaded after it, so it cannot replace them by reusing a name. These rules guard against accidental clashes and the easy routes of a deliberate change, not against every deliberate change of `r6.sing`, which must still be read. It does not check what `r6.sing` computes from this input, which is its own output. 18 checks, 6 controls | `Singular -q code/presentation/r6_compare.sing` | the line of the counts of the text ending in `1`, the 20 lines of the runs of `r6.sing`, marked `recorded`, `recorded calls: 40 in the expected order: 1`, 18 lines ending in `1`, 6 controls ending in `0`, `lines run: 24 of 24`, and the last line `... all checks 1 and all controls 0: 1`. No line starts with `?` or `// **`. Under 1 s. The 22 altered copies of `r6.sing` in `r6_compare_mutations.log`, each with one to three errors, all end in `0` | `data/presentation/r6/r6_compare.log`, `r6_compare_mutations.log` |
 | `code/conjecture/opcheck.cpp` with `opcheck_export.sing` | modulo a prime, with its own implementation of the operators (3.1): the 25 relations (i) to (iv'), the R6, both forms of R7, the Zhedanov relations of Theorems 4.1 and 4.2 for every pair, the commutations of Theorem 4.1(b) for $\{1,2\}$, and all relations of `stepf_rels.sing`, among them (3.5), vanish on the operators at both values of $t$ with the given $\theta$. 16 controls must not vanish, and at a wrong $t$ every relation with $\theta$ must fail | the steps in the header of `opcheck.cpp`: build, `scratch/opcheck theta 2147483629 123457 4242`, the two exports, `scratch/opcheck check ...` | `RESULT: PASS`, with 61/61 and 58/58 relations vanishing and all controls non-zero. Under 1 s, the exports about 2 s each | `data/conjecture/opcheck_test_A.log`, `_B.log`, `_C.log` (other points and primes), `opcheck_errors.log` (wrong inputs), `opcheck_mutations.log` (altered copies of the program) |
 
 ## Libraries and helper scripts
@@ -146,7 +146,7 @@ seconds to about a minute.
 | `aw.wl` | Theorem 4.1, and the footnote of Section 3.1: the operators of Section 3.1 are those of [AS, (7)–(8)] (block (9)) | `data/operators/aw_out.txt` |
 | `casimir_proof.wl` | the displays of the proof of Theorem 4.1, among them (4.2) and (4.3) | `data/operators/casimir_proof_out.txt` |
 | `dual.wl` | Theorem 4.2 | `data/operators/dual_out.txt` |
-| `twists.wl` | Proposition 2.3(c) in its block (1), and the Dehn twists used in the proof of Theorem 4.2 | `data/operators/twists_out.txt` |
+| `twists.wl` | Proposition 2.3(c) and the symmetry of the Casimir in Section 2.1, in its block (1), and the Dehn twists used in the proofs of Theorem 4.2 and Corollary 4.4, among them $I(O_m)=O_{m+1}$ in block (6) | `data/operators/twists_out.txt` |
 
 ## Evidence modulo primes
 
@@ -216,11 +216,11 @@ the paper as follows.
 | label in the scripts | in the paper |
 |---|---|
 | `thm:ghostpres` | Theorem 1.1 |
-| `thm:pieces`, with its steps (a) to (f), in subsection `sssec:pres` | Theorem 5.3, Section 5.3 |
-| `lem:r6pieces`, `sssec:r6pieces` | Lemma 5.4, Section 5.4 |
+| `thm:pieces`, with its steps (a) to (f), in subsection `sssec:pres` | Theorem 5.1, Section 5.2 |
+| `lem:r6pieces`, `sssec:r6pieces` | Lemma 5.2, Section 5.3 |
 | `ssec:piecelist`, `ssec:beyond`, the list (i) to (iv') | Theorem 1.1, and Section 5.1 |
-| `prop:notpieces` | Proposition 5.1 |
-| `rem:noomit` | Remark 5.2 |
+| `prop:notpieces` | Proposition 5.3 |
+| `rem:noomit` | Remark 5.4 |
 | `rem:r6check`, `sec:conj`, `sssec:r6` | Conjecture 6.1, Section 6 |
 | `sssec:rels` | Section 3.3 |
 | `ssec:aqt`, `sssec:hexagon` | Section 3.1, and the cyclic order $O_1,\dots,O_6$ of Section 3.2 |
@@ -250,7 +250,7 @@ Older numbers of the note, as they occur in the comments:
 | "Proposition 1.7", its (c) | Proposition 2.3, its (b). Its (b) and (d) are not in the paper |
 | `prop:torus(c)`, `prop:torus(f)` | Proposition 2.3(b), Proposition 2.3(c) |
 | "Section 3.5", "glued-daha.tex 3.5" | Section 3.3 |
-| "section 3.5.3" | Section 5.3 |
+| "section 3.5.3" | Section 5.2 |
 | "Section 3.2", "glued-daha.tex 4.2" (the Casimir of a pair) | (1.1) and Section 4.1 |
 | "glued-daha.tex 3.1" | the cyclic order of Section 3.2 |
 | "note (13)-(14)" | (3.1) |

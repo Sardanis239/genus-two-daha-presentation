@@ -1,8 +1,0 @@
-seed 11: u = q^(1/4) = 971477688, t = 1859167400, theta = 710170547 mod 2147483629; 124 exported relations [1.5s]
-term-by-term comparison: all equal
-  control, must be False: the perturbed R6a_1 export equals gl.R6a k=1: False | (8b) with s6 = -1 equals (8b): False
-  sizes as trace polynomials: R8 69 terms, S_12 26, (8b) first 226, (8b) avg 1505
-operators (engine box 6, two base points): all 121 relations vanish: True; failures: []
-  controls, must be False (do not vanish): {'C8b_first_plus1': False, 'C8b_first_s6minus': False, 'R6a_1_perturbed (theta -> theta - 1)': False}
-  at a wrong t (t+1), coefficients kept: vanish = {'R6a_1_rot0': False, 'R6b_2_rot0': False, 'R8_rot0': False, 'S12': False, 'C8b_first': False, 'R4_1': True, 'R5a_1_rot0': True} (theta-dependent ones must be False, R4 and R5 True)
-[3s]

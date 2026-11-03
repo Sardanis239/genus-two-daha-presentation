@@ -1,9 +1,0 @@
-"Omega_13 computed in "0.1514651" s; shifts "{{0, -1, 0}, {0, 0, 0}, {0, 1, 0}}"; equals casimir(aop1, chi3): "True
-"[W, a1] = 0: "True", [W, a3] = 0: "True", [K, a1] = 0: "True", [W, K] = 0: "False
-"(1a) naive dual R1 holds exactly: "{True, 0}"  ("2.7909765" s)"
-"(1b) naive dual R2 holds exactly: "{True, 0}"  ("3.9777292" s)"
-"(1c) control, perturbed coefficient gives zero: "False
-"     control, W in place of M = W - [2] gives zero: "False
-"(2) k = "1": K = aop["1"], W = Omega from (aop["2"], chi["3"]), shifts "{{-1, 0, 0}, {0, 0, 0}, {1, 0, 0}}": R1 "True", R2 "True
-"(2) k = "3": K = aop["3"], W = Omega from (aop["1"], chi["2"]), shifts "{{0, 0, -1}, {0, 0, 0}, {0, 0, 1}}": R1 "True", R2 "True
-"(3) Omega(aop3, chi1) = Omega(chi1, aop3): "True"; Omega(aop1, chi3) = Omega(chi3, aop1): "True"; Omega(chi1, aop3) = Omega_13: "True

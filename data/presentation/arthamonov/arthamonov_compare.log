@@ -1,0 +1,8 @@
+(1) relations of arthamonov.sing that are multiples of those of arth_rels.json: 109 of 109, relations in the JSON: 109: 1
+(2) cubic relations (ii) equal to those of r6.sing: 12 of 12: 1
+(2) commutations (i) on the nine distinct pairs that r6.sing commutes: 9 of 9: 1
+(2) relation (iii) and the six R6 equal to those of r6.sing: 7 of 7: 1
+control, must be 0: T(23,12) with q^2 replaced by q is a multiple of the JSON relation: 0
+control, must be 0: (8b) with the other sign of its terms O_i^2 is a multiple of the JSON relation: 0
+control, must be 0: R6a_1 of arthamonov.sing equals R6a_2 of r6.sing: 0
+all comparisons as expected: 1

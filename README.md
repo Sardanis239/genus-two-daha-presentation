@@ -3,7 +3,7 @@
 This repository holds the computations of the paper *A presentation of the genus two DAHA by tori and spheres*. The paper
 proves that, for generic $t$, the genus two spherical DAHA $\mathcal A_{q,t}$ of Arthamonov and Shakirov is presented by six
 generators and 25 relations on one-holed tori and four-holed spheres (Theorem 1.1). The proof has two computer steps, one
-script each. The other files check the input of these two scripts, or give the evidence modulo primes for Conjecture 6.1 and
+script each. The other files check the input of these two scripts, or give the evidence modulo primes for Conjecture 5.5 and
 Remark 5.4. Statement numbers are those of the paper.
 
 ## Contents
@@ -13,7 +13,7 @@ Remark 5.4. Statement numbers are those of the paper.
 | `code/presentation/arthamonov.sing`, `r6.sing` | the two computer steps of the proof of Theorem 1.1 |
 | `code/presentation/` (the other files) | the checks of the input of the two steps, and `verify.sing`, a test of the installation |
 | `code/GenusTwoOperators.wl` | the difference operators of Section 3.1 with exact coefficients, for `arth_rels.m` |
-| `code/conjecture/` | evidence for Conjecture 6.1 modulo two primes, and `opcheck.cpp`, which checks relations on the operators modulo a prime |
+| `code/conjecture/` | evidence for Conjecture 5.5 modulo two primes, and `opcheck.cpp`, which checks relations on the operators modulo a prime |
 | `code/relations/` | evidence for Remark 5.4 modulo two primes |
 | `data/` | the saved outputs, in subfolders named like those of `code/` |
 
@@ -44,12 +44,12 @@ Both are exact over $\mathbb Q(q^{1/4},\theta)$, with $\theta$ an independent va
 
 ## Evidence modulo primes
 
-These results are not proofs. They support Conjecture 6.1 and Remark 5.4.
+These results are not proofs. They support Conjecture 5.5 and Remark 5.4.
 
 | statement | script | what it checks | command | expected output | saved output |
 |---|---|---|---|---|---|
-| Conjecture 6.1 | `code/conjecture/conjecture_modp.sing` | at $q^{1/4}=123457$, $\theta=987651$ modulo 2147483629 (or the prime set by `P`): $\mathrm{R6a}_k$ in the ideal of (i), (ii), (iv) (part A), $\mathrm{R6b}_k$ in that of (i), (ii), (iii) (part B), by Gröbner bases cut at degree 10, and none of them with (i), (ii) alone (part T). Controls and transcription checks | `PARTS=A Singular -q code/conjecture/conjecture_modp.sing`, then `B` and `T`, and the same with `P=268435399` | the last line `all lines ran, ... and all controls 0: 1`. Parts A and B take 7 to 10 minutes each. At degree bound 9 (`DB=9`) every membership prints `0`, in about 1 s | `data/conjecture/conjecture_modp_*_DB10_*.log`, `*_DB9_*.log` |
-| Conjecture 6.1 | `code/conjecture/closure.cpp` with `closure_export.sing` | a second method: the closure of a Macaulay matrix at degree 10, modulo 268435399, one run repeated modulo 2147483629, on five generators at a time. Controls in every run | the commands in the header of `closure.cpp` | `tags as expected: n of n` | `data/conjecture/closure_*.log` |
+| Conjecture 5.5 | `code/conjecture/conjecture_modp.sing` | at $q^{1/4}=123457$, $\theta=987651$ modulo 2147483629 (or the prime set by `P`): $\mathrm{R6a}_k$ in the ideal of (i), (ii), (iv) (part A), $\mathrm{R6b}_k$ in that of (i), (ii), (iii) (part B), by Gröbner bases cut at degree 10, and none of them with (i), (ii) alone (part T). Controls and transcription checks | `PARTS=A Singular -q code/conjecture/conjecture_modp.sing`, then `B` and `T`, and the same with `P=268435399` | the last line `all lines ran, ... and all controls 0: 1`. Parts A and B take 7 to 10 minutes each. At degree bound 9 (`DB=9`) every membership prints `0`, in about 1 s | `data/conjecture/conjecture_modp_*_DB10_*.log`, `*_DB9_*.log` |
+| Conjecture 5.5 | `code/conjecture/closure.cpp` with `closure_export.sing` | a second method: the closure of a Macaulay matrix at degree 10, modulo 268435399, one run repeated modulo 2147483629, on five generators at a time. Controls in every run | the commands in the header of `closure.cpp` | `tags as expected: n of n` | `data/conjecture/closure_*.log` |
 | Remark 5.4 | `code/relations/hikami_list.sing` | at the same point: the ideal of (i), (ii), (iv), (iv'), $\mathrm{R5b}_1$ contains (iii), the three $\mathrm{R6b}_k$ and the equality of the Casimirs at $C_{12}$. Without $\mathrm{R5b}_1$ no $\mathrm{R6b}_k$ is found | `PARTS=H,N,R Singular -q code/relations/hikami_list.sing`, and with `P=268435399` | `all lines ran, ...: 1` | `data/relations/hikami_list_p*.log` |
 
 ## Notation in the code
@@ -123,6 +123,6 @@ The comments of the scripts name statements of the working note from which the p
 | `ssec:casimir`, `thm:casimir`, `thm:dual`, `prop:torus` | Section 4.1, Theorem 4.1, Theorem 4.2, Proposition 2.3 |
 | `prop:notpieces`, `rem:noomit` | Proposition 5.2, Remark 5.3 |
 | `sec:signsreadings` ("Comparison with Hikami's list") | Remark 5.4 |
-| `rem:r6check`, `sec:conj`, `sssec:r6` | Conjecture 6.1, Section 6 |
+| `rem:r6check`, `sec:conj`, `sssec:r6` | Conjecture 5.5, Section 5.4 |
 | `sssec:twoholed` | the two-holed tori of Remark 5.1 |
 | `rem:firstonly`, `lem:chain`, `eq:swap` | material of the working note that the paper does not use |

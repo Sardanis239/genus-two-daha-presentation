@@ -131,8 +131,8 @@ proc drBelow() {
     drX(345, 234, 3, 1, 2, 1, 23, 3, 12, 123, 5, 2);
   return(T); }
 
-// the q-Casimir [Ar, (8b)], eq. arthcas of the paper, with all indices modulo 6 and O456 = O123, O567 = O234, O612 = O345.
-// sg is the sign in front of the terms O_i^2 (+1 in the paper) and cst a constant added (0 in the paper): other values are
+// the q-Casimir [Ar, (8b)], with all indices modulo 6 and O456 = O123, O567 = O234, O612 = O345.
+// sg is the sign in front of the terms O_i^2 (+1 in the relation) and cst a constant added (0 in the relation): other values are
 // controls. The bracket (3/4) is written (Q^3) so that Singular does not read Q^3/6 as Q^(3/6).
 proc drPair(int i) { int k = ((i + 59) mod 6) + 1; if (k == 6) { return(61); } return(11*k + 1); }
 proc drTriple(int i) { int k = ((i + 59) mod 3) + 1; if (k == 1) { return(123); } if (k == 2) { return(234); } return(345); }

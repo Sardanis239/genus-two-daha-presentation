@@ -57,8 +57,8 @@ These results are not proofs. They support Conjecture 5.5 and Remark 5.4.
 The six generators in Arthamonov's cyclic order are $O_1,\dots,O_6=\hat O_{A_1},\hat O_{B_{12}},\hat O_{A_2},\hat
 O_{B_{23}},\hat O_{A_3},\hat O_{B_{13}}$ (Section 3.2). The scripts call them `a1`, `b12`, `a2`, `b23`, `a3`, `b13`, or `o1`,
 ..., `o6`, or `aop[k]` and `chi[k]` for $\hat O_{A_k}$ and $X_k+X_k^{-1}$ (Wolfram Language). They write `Q` or `p` for
-$q^{1/4}$ and `th` for $\theta=q^{1/2}t^{-1}+q^{-1/2}t$. Arthamonov's q-Casimir, (3.5) of the paper, is called (8b), its number
-in his paper. Some comments use R1 to R8: R1 to R3 are the commutations (i), R4 the cubic relations (ii), R5 and R6 those of
+$q^{1/4}$ and `th` for $\theta=q^{1/2}t^{-1}+q^{-1/2}t$. Arthamonov's q-Casimir is called (8b), its number in his
+paper. Some comments use R1 to R8: R1 to R3 are the commutations (i), R4 the cubic relations (ii), R5 and R6 those of
 Sections 5.3 and 5.2, R7 the equalities of the Casimirs of Theorem 4.1(a), and R8 a relation of an earlier proof, not used by
 the paper. $S_{12}$ is $(q^{1/2}-q^{-1/2})^2$ times (iii) with $\hat O_{B_{13}}\hat O_{B_{23}}$ written in the other order.
 

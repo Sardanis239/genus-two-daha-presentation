@@ -119,7 +119,7 @@ The comments of the scripts name statements of the working note from which the p
 | `ssec:piecelist`, `ssec:beyond`, the list (i) to (iv') | Theorem 1.1 and Section 5.1 |
 | `thm:pieces`, `sssec:pres` | an earlier proof that Arthamonov's relations lie in the ideal of (i), (ii), the six R6 and $S_{12}$, replaced in the paper by step (ii) |
 | `sssec:rels` | the relations R1 to R8 (see "Notation in the code") |
-| `sssec:hexagon`, `ssec:aqt`, `sec:g2op`, `rem:theta` | Section 3.2 (the hexagon, $t$ only through $\theta$) and Section 3.1 |
+| `sssec:hexagon`, `ssec:aqt`, `sec:g2op`, `rem:theta` | Section 3.2 (the cyclic order $O_1,\dots,O_6$ of the generators, which the scripts call the hexagon, and $t$ only through $\theta$) and Section 3.1 |
 | `ssec:casimir`, `thm:casimir`, `thm:dual`, `prop:torus` | Section 4.1, Theorem 4.1, Theorem 4.2, Proposition 2.3 |
 | `prop:notpieces`, `rem:noomit` | Proposition 5.2, Remark 5.3 |
 | `sec:signsreadings` ("Comparison with Hikami's list") | Remark 5.4 |

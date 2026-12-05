@@ -59,7 +59,8 @@
 //
 // HOW TO RUN on Windows (Singular 4.4.1p5 installed as Singular.cmd). Run the three parts one after the other, each alone:
 //   1. Open the Start menu, type cmd and press Enter. A black window opens.
-//   2. Type cd /d, a space and the path of the repository folder, for example cd /d D:\genus-two-daha-presentation, and Enter.
+//   2. Type cd /d, a space and the path of the repository folder, and press Enter. For example:
+//      cd /d D:\genus-two-daha-presentation
 //   3. Type mkdir scratch and press Enter. This makes the folder scratch for the logs (it is not tracked by git). If the window
 //      says that it already exists, that is fine.
 //   4. Type set PARTS=A and press Enter. Nothing is printed.

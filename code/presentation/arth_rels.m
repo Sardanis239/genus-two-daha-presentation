@@ -14,10 +14,11 @@
 	Six-letter form: O_{i,i+1} -> [O_i,O_{i+1}]_q (5b); O_{i,i+1,i+2} -> the FIRST expression of (5c),
 	O123 -> [O12,O3]_q, O234 -> [O23,O4]_q, O345 -> [O34,O5]_q; the second one gives the relations E123, E234, E345.
 	Run from the repository root:  wolframscript -file code/presentation/arth_rels.m points > scratch/out_points.txt
-	(exact rationals at two points, solves for s6, s7, rewrites code/presentation/arth_rels.json, which
-	arthamonov_compare.sing reads, 20 s)  |  ... arth_rels.m sym > scratch/out_sym.txt
-	(exact symbolic in X1, X2, X3, p, t, plus perturbed controls that must fail, 15 s). The saved outputs are
-	data/presentation/arth/out_points.txt and out_sym.txt. *)
+	Exact rationals at two points. It solves for s6, s7 and rewrites code/presentation/arth_rels.json, which
+	arthamonov_compare.sing reads. 20 s.
+	Or:  wolframscript -file code/presentation/arth_rels.m sym > scratch/out_sym.txt
+	Exact and symbolic in X1, X2, X3, p, t, plus perturbed controls that must fail. 15 s.
+	The saved outputs are data/presentation/arth/out_points.txt and out_sym.txt. *)
 
 SetOptions[$Output, FormatType -> InputForm, PageWidth -> Infinity];
 $HistoryLength = 0;

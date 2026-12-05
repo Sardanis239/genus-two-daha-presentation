@@ -43,11 +43,12 @@
 // code/relations/hikami_list.sing (Windows), with the settings in front (Linux: P=268435399 PARTS=H,N,R Singular -q ...) or
 // set before (Windows: set P=268435399, Enter, then the command). The script reads and writes no files.
 //
-// EXPECTED OUTPUT. A line with the settings, five transcription lines ending in 1, for each part a "starting twostd" line and a
-// "twostd" line with time and size, the question lines and known membership lines of part H, the control lines, a summary,
-// and the last lines: "all lines ran, all transcription checks hold, all known memberships found and all controls 0: ..."
-// (must be 1, else the run says nothing) and, for each of parts H and R that ran, "the list of part ... presents A_{q,t} ...
-// (all four found): ..." (1 = yes, 0 = not found up to DB). No line may begin with ? after its leading spaces: that is a Singular error.
+// EXPECTED OUTPUT. A line with the settings, a line with the numbers and degrees of the generators, five transcription lines
+// ending in 1, for each part a "starting twostd" line and a "twostd" line with time and size, the question lines and known
+// membership lines of part H, the control lines, a summary, and the last lines: "all lines ran, all transcription checks
+// hold, all known memberships found and all controls 0: ..." (must be 1, else the run says nothing) and, for each of parts H
+// and R that ran, "the list of part ... presents A_{q,t} ... (all four found): ..." (1 = yes, 0 = not found up to DB). No
+// line may begin with ? after its leading spaces: that is a Singular error.
 // TIME AND MEMORY with PARTS=H,N,R (Singular 4.3.2): 2 to 3.5 minutes (197 s and 199 s in the saved logs), peak resident memory
 // 142 MB (132 MB by memory(2)).
 LIB "freegb.lib";

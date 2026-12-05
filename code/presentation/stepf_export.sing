@@ -1,5 +1,6 @@
 // stepf_export.sing: writes the relations of stepf_rels.sing modulo p = 2147483629 at one point (Q, th) = (QV, TV), for the
-// comparison with the Python code of code/presentation (stepf_compare.py in this folder, which runs this script). One line per term:
+// comparison with the Python code of code/presentation (stepf_compare.py, which runs this script) and for
+// code/conjecture/opcheck.cpp. One line per term:
 //   label|coefficient|letters      (letters = hexagon indices 1..6 of the word, empty for the constant term)
 // Run from this folder (it reads stepf_rels.sing from the current folder):
 //   QV=<q^(1/4) mod p> TV=<theta mod p> OUT=<file> Singular -q stepf_export.sing

@@ -1,5 +1,7 @@
 // stepf_rels.sing: the relations of glued-daha.tex for step (f) of Theorem thm:pieces (subsection
-// sssec:pres), in Singular's letterplace free algebra. Read by stepf.sing and stepf_export.sing with < "stepf_rels.sing"; from the current folder, so they run from this folder.
+// sssec:pres), in Singular's letterplace free algebra. Read by stepf.sing and stepf_export.sing from the current folder
+// (< "stepf_rels.sing", so they run in this folder), and by r6_compare.sing, opcheck_export.sing and closure_export.sing
+// by its path from the repository root.
 // Not meant to be run on its own.
 // Letters: o1..o6 = O_1..O_6 = OA1, OB12, OA2, OB23, OA3, OB13 (the hexagon of sssec:hexagon), and h, a central letter used
 // only to make relations homogeneous. The basering must be freeAlgebra(r0, DB) with r0 = (0,Q,th),(o1,..,o6,h),dp

@@ -49,7 +49,7 @@
 // sigma maps R7Om_1 to R7Om_2 and R7_23 to R7_13 exactly.
 //
 // RUN from the repository root (it reads code/presentation/stepf_rels.sing, RELS overrides that path). Windows cmd, each line
-// followed by Enter (P, QV, TV may be left unset: the defaults are those of firstonly_modp.sing):
+// followed by Enter (P, QV, TV may be left unset: the defaults are 268435399 and the point 123457, 987651):
 //   set OUT=scratch/closure_rels.txt
 //   Singular.cmd -q code/conjecture/closure_export.sing
 // For the second prime:
@@ -58,7 +58,9 @@
 //   set TV=98765431
 //   set OUT=scratch/closure_rels_p2147483629.txt
 //   Singular.cmd -q code/conjecture/closure_export.sing
-// Linux: P=268435399 QV=123457 TV=987651 OUT=scratch/closure_rels.txt Singular -q code/conjecture/closure_export.sing
+// Linux, the same two exports (a setting written in front of a command holds for that command only):
+//   OUT=scratch/closure_rels.txt Singular -q code/conjecture/closure_export.sing
+//   P=2147483629 QV=1234577 TV=98765431 OUT=scratch/closure_rels_p2147483629.txt Singular -q code/conjecture/closure_export.sing
 // Variables: P the prime (default 268435399, below 2^31), QV = q^(1/4), TV = theta (defaults 123457, 987651, the point of
 // code/conjecture/firstonly_modp.sing), OUT the output file (default scratch/closure_rels.txt, the folder scratch must exist).
 // Expected output, under 1 s:

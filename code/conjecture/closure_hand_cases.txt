@@ -1,5 +1,5 @@
 # p=268435399  hand cases for closure.cpp, same format as closure_export.sing (label|coefficient|letters).
-# The runs on them are listed in the header of closure.cpp, their log is data/conjecture/rewrites-20261027/closure_hand_cases.log.
+# The runs on them are listed in the header of closure.cpp, their log is closure_hand_cases.log under data/conjecture/.
 # Case A, letters 1,3 (OA1 = x, OA2 = y commute): f1 = xy - x, f2 = xy - y. The ideal is (x - y, x^2 - x).
 # x - y = f2 - f1 lies in V at DB 2. x^2 - x lies in the ideal, but not in V at DB 2 = span{f1, f2}: the closure gets it at DB 2
 # from y - x (degree 1 < DB) times x. At DB 3 it already lies in V: x^2 - x = x f2 - x f1 + f1.

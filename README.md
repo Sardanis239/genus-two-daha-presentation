@@ -26,9 +26,10 @@ and its Step 3 that each R6 lies in the ideal of the 25 relations.
 | step | script | what it checks | command | expected output, time | saved output |
 |---|---|---|---|---|---|
 | Step 2 | `code/presentation/arthamonov.sing` | Arthamonov's 109 relations, written in the layout of his Table 1, reduce to 0 modulo one two-sided Gröbner basis of $\mathcal K$ cut at degree 9. So do the six relations R5 of Section 5.3. Four controls, among them the six entries (3.4) of Table 1 modulo the basis of (i), (ii), (iii) alone | `Singular -q code/presentation/arthamonov.sing` | `Arthamonov's relations: 109 of 109 reduce to 0 ...`, `... R5b_k of Section 5.3 that reduce to 0 as well: 6 of 6`, four control lines ending in `0`, last line `PROOF COMPLETE: ...`. About 20 s, 50 MB | `data/presentation/arthamonov/arthamonov_exact.log` |
-| Step 3 | `code/presentation/r6.sing` | four runs on five generators, as in the table of Step 3: in each, two R6 reduce to 0 modulo the basis of the commutations and cubic relations among the five and the two Zhedanov relations of one sphere. Three controls per R6, among them the R6 modulo the basis without the second Zhedanov relation | `Singular -q code/presentation/r6.sing` | eight lines `R6... reduces to 0: 1`, eight lines `control, must be 0: 0 0 0`, last line `all six R6 reduce to 0, all checks 1 and all controls 0: 1`. About 16 s, 30 MB | `data/presentation/r6/r6_exact.log` |
+| Step 3 | `code/presentation/r6.sing` | four runs on five generators, as in the table of Step 3: in each, two R6 reduce to 0 modulo the basis of the commutations and cubic relations among the five and the two Zhedanov relations of one sphere. Three controls per R6, among them the R6 modulo the basis without the second Zhedanov relation | `Singular -q code/presentation/r6.sing` | eight lines `R6... reduces to 0: 1`, eight lines `control, must be 0: 0 0 0`, last line `all six R6 reduce to 0, all checks 1 and all controls 0: 1`. About 16 s, 16 MB | `data/presentation/r6/r6_exact.log` |
 
 Both are exact over $\mathbb Q(q^{1/4},\theta)$, with $\theta$ an independent variable, and do not make the relations homogeneous.
+The memory is the peak that Singular reports in its output. The whole process needs about 61 MB and 28 MB.
 
 ## The input of the two steps
 
@@ -46,11 +47,11 @@ Both are exact over $\mathbb Q(q^{1/4},\theta)$, with $\theta$ an independent va
 
 These results are not proofs. They support Conjecture 5.5 and Remark 5.4.
 
-| statement | script | what it checks | command | expected output | saved output |
+| statement | script | what it checks | command | expected output, time | saved output |
 |---|---|---|---|---|---|
-| Conjecture 5.5 | `code/conjecture/conjecture_modp.sing` | at $q^{1/4}=123457$, $\theta=987651$ modulo 2147483629 (or the prime set by `P`): $\mathrm{R6a}_k$ in the ideal of (i), (ii), (iv) (part A), $\mathrm{R6b}_k$ in that of (i), (ii), (iii) (part B), by Gröbner bases cut at degree 10, and none of them with (i), (ii) alone (part T). Controls and transcription checks | `PARTS=A Singular -q code/conjecture/conjecture_modp.sing`, then `B` and `T`, and the same with `P=268435399` | the last line `all lines ran, ... and all controls 0: 1`. Parts A and B take 7 to 10 minutes each. At degree bound 9 (`DB=9`) every membership prints `0`, in about 1 s | `data/conjecture/conjecture_modp_*_DB10_*.log`, `*_DB9_*.log` |
-| Conjecture 5.5 | `code/conjecture/closure.cpp` with `closure_export.sing` | a second method: the closure of a Macaulay matrix at degree 10, modulo 268435399, one run repeated modulo 2147483629, on five generators at a time. Controls in every run | the commands in the header of `closure.cpp` | `tags as expected: n of n` | `data/conjecture/closure_*.log` |
-| Remark 5.4 | `code/relations/hikami_list.sing` | at the same point: the ideal of (i), (ii), (iv), (iv'), $\mathrm{R5b}_1$ contains (iii), the three $\mathrm{R6b}_k$ and the equality of the Casimirs at $C_{12}$. Without $\mathrm{R5b}_1$ no $\mathrm{R6b}_k$ is found | `PARTS=H,N,R Singular -q code/relations/hikami_list.sing`, and with `P=268435399` | `all lines ran, ...: 1` | `data/relations/hikami_list_p*.log` |
+| Conjecture 5.5 | `code/conjecture/conjecture_modp.sing` | at $q^{1/4}=123457$, $\theta=987651$ modulo 2147483629 (or the prime set by `P`): $\mathrm{R6a}_k$ in the ideal of (i), (ii), (iv) (part A), $\mathrm{R6b}_k$ in that of (i), (ii), (iii) (part B), by Gröbner bases cut at degree 10, and none of them with (i), (ii) alone (part T). Controls and transcription checks | `PARTS=A Singular -q code/conjecture/conjecture_modp.sing`, then `B` and `T`, and the same with `P=268435399` | the last line `all lines ran, ... and all controls 0: 1`. Part A takes about 7 minutes and 435 MB, part B about 9 minutes and 716 MB, part T 1 s. At degree bound 9 (`DB=9`, about 1 s) every membership prints `0`, and so does the last line, as each membership first appears at degree 10 | `data/conjecture/conjecture_modp_*_DB10_*.log`, `*_DB9_*.log` |
+| Conjecture 5.5 | `code/conjecture/closure.cpp` with `closure_export.sing` | a second method: the closure of a Macaulay matrix at degree 10, modulo 268435399, one run repeated modulo 2147483629, on five generators at a time. Controls in every run | the commands in the header of `closure.cpp` | `tags as expected: n of n`. A run at degree 10 takes about a minute and 0.2 GB, the others under 2 s | `data/conjecture/closure_*.log` |
+| Remark 5.4 | `code/relations/hikami_list.sing` | at the same point: the ideal of (i), (ii), (iv), (iv'), $\mathrm{R5b}_1$ contains (iii), the three $\mathrm{R6b}_k$ and the equality of the Casimirs at $C_{12}$. Without $\mathrm{R5b}_1$ no $\mathrm{R6b}_k$ is found | `PARTS=H,N,R Singular -q code/relations/hikami_list.sing`, and with `P=268435399` | `all lines ran, ...: 1`, then two lines ending in `1`. 2 to 3.5 minutes, 142 MB | `data/relations/hikami_list_p*.log` |
 
 ## Notation in the code
 
@@ -83,7 +84,8 @@ A first test of the installation, from the repository folder: `Singular -q code/
 lines ending in `1`. They state that Singular's free algebra is not commutative. All commands are typed in the repository
 folder. To compare a new run with a saved one, write its output to a file outside `data/`, for example
 `mkdir -p scratch` once and then `... > scratch/r6.log`, and compare with `diff --strip-trailing-cr`. The folder `scratch/`
-is ignored by git.
+is ignored by git. On Linux or a Mac, a setting written in front of a command, as in `PARTS=A Singular ...`, holds for that
+command only. The headers of `opcheck.cpp` and `closure.cpp` give their Linux commands in full.
 
 ## On Windows, step by step
 
@@ -103,10 +105,20 @@ is ignored by git.
 ## Saved outputs
 
 `data/presentation/` holds the outputs of the two steps and of the checks of their input, `data/conjecture/` and
-`data/relations/` those of the evidence modulo primes. On 03.11.2026 `verify.sing` and the four Singular scripts of the two steps and their checks were
-rerun from this repository, and agree with the saved logs up to the times. The outputs of `arth_rels.m`
-(`data/presentation/arth/*.txt`) and `code/presentation/arth_rels.json` have Windows line endings, and the file
-`.gitattributes` keeps every file byte for byte.
+`data/relations/` those of the evidence modulo primes. On 05.12.2026 every script was rerun from this repository, except
+`arth_rels.m` (no Wolfram Language there) and parts A and B of `conjecture_modp.sing` at degree 10. Every run agrees with
+its saved log up to the times and the lines below.
+
+- Some logs hold lines that the script does not print. The logs of the evidence modulo primes and `r6_compare.log` end
+  with a line on the run (settings, exit code, time, memory: `// run: ...`, `[run: ...]`, `wall ...` or `exit ...`). The
+  logs of `opcheck.cpp` and `closure_exports.log` are transcripts, with each command after `$`.
+- In `opcheck_test_A.log`, `_B.log` and `_C.log` the output of `scratch/opcheck theta ...` has no line `command: ...`. The
+  current `opcheck.cpp` prints its command line in that mode too.
+- `r6_compare_mutations.log` gives each altered copy of `r6.sing` by its old and new lines. M11 inserts its new line before
+  the old one instead of replacing it. The code that M22 injects, the string `r6Fix`, is not given, so M22 cannot be
+  rebuilt from the log.
+- The outputs of `arth_rels.m` (`data/presentation/arth/*.txt`) and `code/presentation/arth_rels.json` have Windows line
+  endings, and the file `.gitattributes` keeps every file byte for byte.
 
 ## Labels in the comments
 
@@ -126,3 +138,23 @@ The comments of the scripts name statements of the working note from which the p
 | `rem:r6check`, `sec:conj`, `sssec:r6` | Conjecture 5.5, Section 5.4 |
 | `sssec:twoholed` | the two-holed tori of Remark 5.1 |
 | `rem:firstonly`, `lem:chain`, `eq:swap` | material of the working note that the paper does not use |
+| `eq. OmegaMN`, `eq. g2-OA`, `eq. g2-Cab`, `eq. arthgen`, `eq. artht` | equations (1.1), (3.1), (3.1), (3.3), (3.4) |
+| `eq. arth-cas`, (8b) | Arthamonov's q-Casimir, [Ar, (8b)], cited in Section 3.2 |
+
+## Files named in the comments but not included
+
+Some comments name files of the working repository from which this one was made. None of them is needed to run anything
+here, and none of the paper's statements rests on them.
+
+| file | what it was |
+|---|---|
+| `notes/glued-daha.tex` | the working note, whose labels the comments cite (table above) |
+| `code/presentation/README.md`, `code/relations/README.md` | per-folder READMEs, replaced by this file |
+| `stepf.sing`, `stepf_compare.py`, `gl.py`, `cas.py`, `engine.py` | the earlier proof by step (f) (`stepf.sing`), and Python code modulo a prime that checked `stepf_rels.sing` against other transcriptions and on the operators |
+| `firstonly.sing`, `firstonly_modp.sing`, `ghost.sing` | scripts of the working note on the two-holed tori and on Conjecture 5.5, from which `opcheck_export.sing` and `closure_export.sing` copy procedures |
+| `closure_firstonly_export.sing`, `closure_crosscheck_firstonly.log`, `closure_crosscheck_T5_tori.log` | a cross-check of the input of `closure.cpp` against `firstonly_modp.sing`, run by the last two commands of `closure_exports.log`. The other checks of that input are included: `closure_crosscheck_S12.log`, the three checks of sigma printed by `closure_export.sing`, and the relabelling check in the header of `closure.cpp` |
+| `rels.py`, `closure.py`, `gen_sing.py` | lost scripts of the working note, rewritten as `opcheck.cpp`, `closure.cpp` and `conjecture_modp.sing` |
+
+## License
+
+The repository is under the MIT license, see `LICENSE`.

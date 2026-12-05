@@ -59,7 +59,7 @@
 //
 // HOW TO RUN on Windows (Singular 4.4.1p5 installed as Singular.cmd). Run the three parts one after the other, each alone:
 //   1. Open the Start menu, type cmd and press Enter. A black window opens.
-//   2. Type cd followed by a space and the path of the repository folder, for example cd C:\Users\me\glued-daha, press Enter.
+//   2. Type cd /d, a space and the path of the repository folder, for example cd /d D:\genus-two-daha-presentation, and Enter.
 //   3. Type mkdir scratch and press Enter. This makes the folder scratch for the logs (it is not tracked by git). If the window
 //      says that it already exists, that is fine.
 //   4. Type set PARTS=A and press Enter. Nothing is printed.
@@ -94,7 +94,7 @@
 // process peaked at 435 MB. The whole run at DB = 10 as one process was never tested: it would exceed the 10 minute limit of
 // the session. Its time is estimated as the sum of the parts, about 16 minutes. Its memory is not known: if the memory of part
 // A is not reused for part B, it could reach about 1.1 GB. Running the parts separately avoids the question. With more load on
-// the machine a part can take longer. Saved logs: data/conjecture/rewrites-20261027/.
+// the machine a part can take longer. Saved logs: conjecture_modp_*.log under data/conjecture/.
 LIB "freegb.lib";
 system("--ticks-per-sec", 10);   // rtimer in tenths of a second
 int cgStart = rtimer;

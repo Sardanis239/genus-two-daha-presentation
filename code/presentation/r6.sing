@@ -41,7 +41,7 @@
 //
 // Run from the repository root:
 //   Singular -q code/presentation/r6.sing                       (Linux, Mac)
-//   Singular.cmd -q code/presentation/r6.sing                   (the user's Windows machine)
+//   Singular.cmd -q code/presentation/r6.sing                   (Windows)
 // Expected output: 22 lines. Each run prints a line "letters ... bases of ... elements in ... s", then for each of its two
 // targets a line "R6... reduces to 0: 1" and a line "control, must be 0: 0 0 0". Then "peak memory (MB): ..." and the last
 // line "all six R6 reduce to 0, all checks 1 and all controls 0: 1". Measured in a cloud session (Singular 4.3.2): about 16 s.

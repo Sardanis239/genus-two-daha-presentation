@@ -37,7 +37,7 @@
 // controls are flagged "not homogeneous"). The grading does not split the work: multiplying by a letter changes the class, so
 // every class feeds the class of the target. The work is kept small by the letters instead: each membership is tried on five
 // letters that contain the target and the Zhedanov relation, as in the runs 1 to 4 of Lemma lem:r6pieces
-// (code/presentation/README.md, r6.sing). No run needs all six letters:
+// (code/presentation/r6.sing). No run needs all six letters:
 //   - R7_13 and its Om form R7Om_2 have the letters 1, 2, 4, 5, and (iv) the letters 1, 3, 5, 6. It is reached on the letters
 //     12345 with the generator iv_sigma = sigma(iv), sigma the transposition 1 <-> 2 of the indices (closure_export.sing).
 //     iv_sigma itself reduces on the letters 13456 with (iv), so it lies in the ideal of (i), (ii), (iv), and so does R7_13.
@@ -55,9 +55,9 @@
 // with known answers: closure_hand_cases.txt. The last line counts the tags: "tags as expected: n of n". A target too long
 // for DB, or missing, counts as a failed tag. Labels may not contain "," or "~" or start with "!" or "=" (checked on reading).
 //
-// BUILD AND RUN on Windows, step by step (Linux: the same with / for \ and without .exe and .cmd).
-//  1. Open cmd, type cd followed by the path of the repository folder, press Enter. Type mkdir scratch and press Enter (once).
-//  2. The relations, each line followed by Enter (the defaults are the prime 268435399 and the point of firstonly_modp.sing):
+// BUILD AND RUN on Windows, step by step. The same on Linux follows step 4.
+//  1. Open cmd, type cd /d and the path of the repository folder, press Enter. Type mkdir scratch and press Enter (once).
+//  2. The relations, each line followed by Enter (the defaults are the prime 268435399 and the point 123457, 987651):
 //       set OUT=scratch/closure_rels.txt
 //       Singular.cmd -q code/conjecture/closure_export.sing
 //     It prints a line ending in "1 1 1" and "written scratch/closure_rels.txt lines 1055" within a few seconds. For the second
@@ -70,6 +70,13 @@
 //       scratch\closure.exe scratch/closure_rels.txt 12356 10 R4,iv =R6a_2,=ivp > scratch\closure_test.log
 //     then  type scratch\closure_test.log . The first line repeats the command, the last lines are "R6a_2: reduces to 0
 //     [must reduce: 1]", "ivp: reduces to 0  [must reduce: 1]", "tags as expected: 3 of 3" and the total time.
+// On Linux, steps 1 to 4 in the repository folder. A setting written in front of a command holds for that command only:
+//       mkdir -p scratch
+//       OUT=scratch/closure_rels.txt Singular -q code/conjecture/closure_export.sing
+//       P=2147483629 QV=1234577 TV=98765431 OUT=scratch/closure_rels_p2147483629.txt Singular -q code/conjecture/closure_export.sing
+//       g++ -O2 -std=c++17 -o scratch/closure code/conjecture/closure.cpp
+//       scratch/closure scratch/closure_rels.txt 12356 10 R4,iv =R6a_2,=ivp > scratch/closure_test.log
+//       cat scratch/closure_test.log
 //   closure <relations file> <letters> <DB> <generators> <targets> [options]
 //   <letters>     hexagon indices, e.g. 123456 (all six) or 12356 (T_5 of Lemma lem:chain: OA1, OB12, OA2, OA3, OB13)
 //   <generators>  comma list of labels, R4 = every R4_* among the letters, "none" for no generator. (i) is built in
@@ -83,7 +90,7 @@
 //            --progress N   a progress line every N new rows (default 200000)
 //            --every S      a progress line every S seconds (default 30), with the rows of degree < DB still to multiply
 //
-// THE TESTS AND THE MEMBERSHIPS, as run for data/conjecture/rewrites-20261027/ (log name: arguments of closure after the
+// THE TESTS AND THE MEMBERSHIPS, as run for the logs under data/conjecture/ (log name: arguments of closure after the
 // program name, R = scratch/closure_rels.txt, R2 = scratch/closure_rels_p2147483629.txt, F = R followed by the output of
 // closure_firstonly_export.sing, H = code/conjecture/closure_hand_cases.txt). Measured on Linux, 4 cores shared, at most two
 // runs at a time, so one run alone is faster. Every run of closure in these logs ends with "tags as expected: n of n", except
@@ -118,6 +125,7 @@
 // free memory and up to an hour. After steps 1 to 3, the command (one line):
 //   scratch\closure.exe scratch/closure_rels.txt 123456 10 R4,iv =R6a_1,=R6a_2,=R6a_3,=R7_12,=R7_13,=R7_23,!R6b_1,!R6b_2,!R6b_3,R6a_1_plus1,R6a_2_thpert,R6a_3_topplus1 --ckpt scratch/closure_six.ckpt > scratch\closure_six_iv_DB10.log
 // It prints nothing on the screen. Type  type scratch\closure_six_iv_DB10.log  to see the progress lines (one every 30 s).
+// On Linux: scratch/closure in place of scratch\closure.exe, / in place of \, and cat in place of type.
 // Expected end: the six "=" targets "reduces to 0  [must reduce: 1]", the R6b "does not reduce", "tags as expected: 13 of 13".
 // If the run is interrupted, run the same command with --resume in place of --ckpt and a new log name: it continues from
 // the last checkpoint (a file of about 1.5 GB, written every 10 minutes).

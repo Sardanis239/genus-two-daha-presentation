@@ -31,7 +31,7 @@
 // Why the output means what it says: the file is only a transcription, the check is opcheck.cpp. Singular pitfalls handled:
 // proc and variable names carry the prefix oc (stepf_rels.sing uses sf), powers are bracketed before a division.
 //
-// RUN, from the repository root, after choosing theta with opcheck.cpp (step 2 of its header: for p = 2147483629,
+// RUN, from the repository root, after choosing theta with opcheck.cpp (step 3 of its header: for p = 2147483629,
 // q^(1/4) = 123457, t = 4242 it prints theta = 1919541246, the defaults below). Windows cmd, each line followed by Enter:
 //   set P=2147483629
 //   set QV=123457
@@ -44,7 +44,7 @@
 // at theta (default scratch/opcheck_pieces.txt, the folder scratch must exist), OUT1 the output file at theta + 1 (default:
 // OUT with "_th1" before ".txt"), RELS the path of stepf_rels.sing (default code/presentation/stepf_rels.sing, read with
 // execute(read(...)) so that the script runs from the repository root).
-// Expected screen output, about 1.5 s, under 20 MB (data/conjecture/rewrites-20261027/opcheck_test_A.log):
+// Expected screen output, about 1.5 s, under 20 MB (opcheck_test_A.log under data/conjecture/):
 //   D = (iv), E = (iv'): 1 1
 //   Zd_12_1_1 = (iv), Zd_12_1_2 = (iv'): 1 1
 //   Zs_12_1_1 = (iii), Zs_12_1_2 = (iii'): 1 1

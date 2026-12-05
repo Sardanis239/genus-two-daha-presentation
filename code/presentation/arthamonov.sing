@@ -30,7 +30,7 @@
 // that they agree with it.
 //
 // Run from the repository root:
-//   Singular.cmd -q code/presentation/arthamonov.sing      (Windows, see "Before you start" in code/presentation/README.md)
+//   Singular.cmd -q code/presentation/arthamonov.sing      (Windows, see the README for the steps)
 //   Singular -q code/presentation/arthamonov.sing          (Linux, Mac)
 // Expected output: the counts, the line "basis of K: 266 elements in ... s", "Arthamonov's relations: 109 of 109 reduce
 // to 0 ...", "... R5b_k of Section 5.3 that reduce to 0 as well: 6 of 6", four control lines ending in 0, and the last line

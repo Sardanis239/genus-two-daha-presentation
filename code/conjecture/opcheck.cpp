@@ -46,14 +46,14 @@
 // CONTROLS THAT MUST FAIL. (1) The controls of the input files: labels starting with CTRL, and the labels of
 // stepf_export.sing containing "plus1", "s6minus" or "perturbed". They must not vanish. (2) A wrong t: t + 1 in the
 // operators (its theta is checked to differ). Every theta-dependent relation must fail there, every theta-free one must still
-// vanish. (3) The deliberately broken copies of opcheck.cpp of data/conjecture/rewrites-20261027/opcheck_mutations.log, all
+// vanish. (3) The deliberately broken copies of opcheck.cpp in opcheck_mutations.log (under data/conjecture/), all
 // of which end in "RESULT: FAIL" except words_reversed (see WHAT IS NOT TESTED). A mismatch prints "MISMATCH" on the
 // relation's line and the last line is "RESULT: FAIL".
 // EMPTY OR CUT-OFF INPUT. A file pair with no relation or no control gives "FAIL: ..." and "RESULT: FAIL". A file written by
 // opcheck_export.sing (it has the header) must end in the line "# end: 61 relations, 13 controls", and opcheck stops with an
 // error if that line is missing or its counts differ from the labels read, so a file cut off anywhere is refused. The
 // exports of stepf_export.sing have no end line: opcheck prints a note, and their counts are to be compared with the
-// expected output below. These cases are in data/conjecture/rewrites-20261027/opcheck_errors.log.
+// expected output below. These cases are in opcheck_errors.log (under data/conjecture/).
 // DUPLICATES. A relation that is a scalar multiple of an earlier one in the same file is printed as "duplicate of ..." and is
 // not counted in the summary. opcheck_export.sing writes none (it checks its duplicates on its own screen instead).
 //
@@ -62,10 +62,10 @@
 // relations. So vanishing cannot test the order of application. opcheck uses the order of the free algebra stated above.
 //
 // BUILD AND RUN on Windows, step by step. A C++ compiler with g++ (MinGW-w64 or MSYS2. Visual C++ lacks unsigned __int128).
-//   1. Open cmd, type cd followed by the path of the repository folder, press Enter. Type mkdir scratch and Enter (once).
+//   1. Open cmd, type cd /d and the path of the repository folder, press Enter. Type mkdir scratch and Enter (once).
 //   2. Build:  g++ -O2 -std=c++17 -o scratch\opcheck.exe code/conjecture/opcheck.cpp   (a few seconds, prints nothing)
 //   3. Choose a point:  scratch\opcheck.exe theta 2147483629 123457 4242
-//      It prints "theta = 1919541246" (p = 2147483629, q^(1/4) = 123457, t = 4242). theta + 1 = 1919541247.
+//      It prints the command, then "theta = 1919541246" (p = 2147483629, q^(1/4) = 123457, t = 4242). theta + 1 = 1919541247.
 //   4. Export the pieces (both files, at theta and at theta + 1), each line followed by Enter:
 //        set P=2147483629
 //        set QV=123457
@@ -84,8 +84,18 @@
 //   6. Check (one line):
 //        scratch\opcheck.exe check 2147483629 123457 1919541246 scratch/opcheck_pieces.txt scratch/opcheck_pieces_th1.txt scratch/opcheck_stepf.txt scratch/opcheck_stepf_th1.txt > scratch\opcheck_check.log
 //      Type  type scratch\opcheck_check.log  to see the result.
-// On Linux: g++ -O2 -std=c++17 -o scratch/opcheck code/conjecture/opcheck.cpp, and the variables before the command, e.g.
+// On Linux, steps 1 to 6 in the repository folder. A setting written in front of a command holds for that command only, so
+// QV and TV are repeated in step 5 (without them stepf_export.sing takes its default point, and the check fails):
+//   mkdir -p scratch
+//   g++ -O2 -std=c++17 -o scratch/opcheck code/conjecture/opcheck.cpp
+//   scratch/opcheck theta 2147483629 123457 4242
 //   P=2147483629 QV=123457 TV=1919541246 OUT=scratch/opcheck_pieces.txt Singular -q code/conjecture/opcheck_export.sing
+//   cd code/presentation
+//   QV=123457 TV=1919541246 OUT=../../scratch/opcheck_stepf.txt Singular -q stepf_export.sing
+//   QV=123457 TV=1919541247 OUT=../../scratch/opcheck_stepf_th1.txt Singular -q stepf_export.sing
+//   cd ../..
+//   scratch/opcheck check 2147483629 123457 1919541246 scratch/opcheck_pieces.txt scratch/opcheck_pieces_th1.txt scratch/opcheck_stepf.txt scratch/opcheck_stepf_th1.txt > scratch/opcheck_check.log
+//   cat scratch/opcheck_check.log
 // Any prime p < 2^31 works for steps 3, 4, 6 (Singular's limit). theta must come from step 3: for a theta with theta^2 - 4
 // not a square mod p no t exists, and opcheck stops with an error saying so.
 //   opcheck theta <p> <q^(1/4)> <t>
@@ -93,7 +103,7 @@
 // Options: --points N (random points X^0 per value of t, default 3), --seed S (default 1), --quiet (print only mismatches,
 // duplicates and the summary).
 //
-// EXPECTED OUTPUT (measured on Linux, g++ 13.3, Singular 4.3.2: data/conjecture/rewrites-20261027/opcheck_test_A.log). The
+// EXPECTED OUTPUT (measured on Linux, g++ 13.3, Singular 4.3.2: opcheck_test_A.log under data/conjecture/). The
 // first line repeats the command, then two notes on the step (f) files (no header line, no end line). Then one line per
 // relation: label, number of terms, degree, at how many of the N points it is non-zero at t, at q/t and at the wrong t,
 // what is expected, and OK or MISMATCH. Every line ends in OK. Then, per file:
